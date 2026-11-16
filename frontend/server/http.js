@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
-import { isIP } from "node:net";
-import { limiter, sameOrigin } from "../../shared/security.js";
+import { limiter, sameOrigin, trustedClientAddress } from "../../shared/security.js";
 
 export const json = (body, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 export const rate = limiter();
 export function requestAddress(request) {
   // The configured edge must overwrite X-Real-IP with the verified client address.
-  const address = process.env.TRUST_PROXY === "1" && request.headers.get("x-real-ip");
-  return address && isIP(address) ? address : "direct";
+  return trustedClientAddress(request.headers.get("x-real-ip")) ?? "direct";
 }
 export const originAllowed = (request) => sameOrigin(request.headers.get("origin"),
   request.headers.get("host"), new URL(request.url).protocol === "https:");

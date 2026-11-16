@@ -7,6 +7,7 @@ import { Arena } from "./arena";
 import { Lobby } from "./lobby";
 import { message } from "./messages";
 import { useLive } from "../hooks/use-live";
+import { useRoomChat } from "./room-chat";
 import { Robot } from "./robot";
 
 const seats = Array.from({ length: 19 }, (_, i) => i + 2);
@@ -55,6 +56,7 @@ function Home({ busy, join, invite, reduced }) {
 export default function Arcade() {
   const live = useLive();
   const { room, status, command, error, setError, identity, connection } = live;
+  const chat = useRoomChat(room, live);
   const [page, setPage] = useState("home");
   const [info, setInfo] = useState({ loading: true, user: null, accounts: false, google: false });
   const [invite, setInvite] = useState("");
@@ -73,6 +75,7 @@ export default function Arcade() {
         setInvite(code);
         setAutoInvite({ code, mode: query.get("join") === "public" ? "public" : "private" });
       }
+      if (query.has("signin")) setPage("account");
       if (query.has("error")) { setPage("account"); setError("ACCOUNT_UNAVAILABLE"); }
     });
     fetch("/api/identity", { signal: stop.signal }).then((response) => response.json())
@@ -97,7 +100,7 @@ export default function Arcade() {
   // A room invite should join immediately without a second click. Run at most
   // once per page navigation, even if the socket publishes a new room state.
   useEffect(() => {
-    if (!autoInvite || autoJoinAttempted.current || room) return;
+    if (!autoInvite || autoJoinAttempted.current || room || page !== "home" || status === "connecting") return;
     autoJoinAttempted.current = true;
     join(autoInvite).then((result) => {
       setAutoInvite(null);
@@ -105,13 +108,14 @@ export default function Arcade() {
         setInvite("");
         const url = new URL(window.location.href);
         url.searchParams.delete("room");
+        url.searchParams.delete("signin");
         if (url.searchParams.get("join") === "public") url.searchParams.delete("join");
         window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
       }
     });
-    // The invite code is the only trigger; state changes must never retry a join.
+    // The ref prevents retries while waiting for the account panel or a connection restore.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoInvite]);
+  }, [autoInvite, page, room, status]);
   function toggleMotion(event) {
     const enabled = event.target.checked;
     setReduced(enabled);
@@ -125,7 +129,7 @@ export default function Arcade() {
       </button>
       <nav aria-label="Player controls">
         {identity && <span className="identity"><span className="dot" /> {identity.name}</span>}
-        {!room && <button className="button secondary header-button" disabled={info.loading} onClick={() => setPage(page === "account" ? "home" : "account")}><UserRound size={17} /> {info.user ? "Profile" : "Sign in"}</button>}
+        {!room && <button className="button secondary header-button" disabled={info.loading || busy || status === "connecting"} onClick={() => setPage(page === "account" ? "home" : "account")}><UserRound size={17} /> {info.user ? "Profile" : "Sign in"}</button>}
         <button className="icon-button" aria-label="Settings" aria-pressed={page === "settings"} onClick={() => setPage(page === "settings" ? "home" : "settings")}><Settings2 size={18} /></button>
       </nav>
     </header>
@@ -140,10 +144,12 @@ export default function Arcade() {
         <label className="setting"><span><strong>Reduce motion</strong><small>Disable transitions and animated effects.</small></span><input type="checkbox" checked={reduced} onChange={toggleMotion} /></label>
         <button className="button secondary" onClick={() => setPage("home")}>Done</button>
       </section>}
-      {page === "account" && !room && <Account info={info} close={() => setPage("home")} />}
+      {page === "account" && !room && <Account info={info} close={() => setPage("home")}
+        disconnectIdle={live.disconnectIdle} onNameChange={(name) => setInfo((current) =>
+          current.user ? { ...current, user: { ...current.user, name } } : current)} />}
       {room && <div className={page === "settings" ? "behind-settings" : ""} hidden={page === "settings"}>
-        {room.match ? <Arena key={room.match.id} {...{ room, connection, issue, reduced }} online={status === "online"} />
-          : <Lobby key={room.id} {...{ room, issue, reduced }} online={status === "online"} />}
+        {room.match ? <Arena key={room.match.id} {...{ room, connection, issue, reduced, chat }} online={status === "online"} />
+          : <Lobby key={room.id} {...{ room, issue, reduced, chat }} online={status === "online"} />}
       </div>}
       {!room && page === "home" && <Home busy={busy || status === "connecting"} {...{ join, invite, reduced }} />}
     </main>

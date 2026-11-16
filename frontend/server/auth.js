@@ -5,13 +5,11 @@ import argon2 from "argon2";
 import { z } from "zod";
 import { database } from "../../shared/db.js";
 import { requestAddress } from "./http.js";
-import { cleanName, limiter } from "../../shared/security.js";
+import { limiter } from "../../shared/security.js";
 import { configureAuthSecret } from "../auth-environment.js";
+import { nameSchema, passwordSchema, usernameSchema } from "./account-validation.js";
 
 export const googleEnabled = () => Boolean(process.env.DATABASE_URL && process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
-export const usernameSchema = z.string().trim().min(3).max(24).regex(/^[a-zA-Z0-9_]+$/u).transform((value) => value.toLowerCase());
-export const passwordSchema = z.string().min(12).max(128);
-export const nameSchema = z.string().max(100).regex(/^[^\p{Cc}\p{Cf}]+$/u).transform(cleanName).pipe(z.string().min(2).max(32));
 const throttle = limiter();
 let dummyHash;
 
@@ -40,7 +38,6 @@ const { handlers, auth } = NextAuth(() => {
   configureAuthSecret();
   return {
   secret: process.env["AUTH_SECRET"] || process.env["NEXTAUTH_SECRET"],
-  trustHost: true,
   session: { strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
   pages: { signIn: "/", error: "/" },
   providers: [
@@ -61,6 +58,16 @@ const { handlers, auth } = NextAuth(() => {
     ...(googleEnabled() ? [Google] : []),
   ],
   callbacks: {
+    redirect({ url, baseUrl }) {
+      // NextRequest normalizes numeric loopback to localhost. Keep the configured
+      // browser origin so a successful login can return to its original invite.
+      const origin = new URL(process.env.AUTH_URL ?? process.env.NEXTAUTH_URL ?? baseUrl).origin;
+      try {
+        const target = new URL(url, origin);
+        if (target.origin === origin) return target.href;
+      } catch { /* Fall back to the configured game origin. */ }
+      return origin;
+    },
     async jwt({ token, user, account, profile }) {
       if (account?.provider === "google") {
         const entry = await googleUser(account, profile);

@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./presentation.css";
+import "./chat.css";
 
 export const metadata = {
   title: "Word Survival",

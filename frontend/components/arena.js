@@ -8,6 +8,7 @@ import { Timer, useTime } from "./timer";
 import { AIOpponents } from "./ai-roster";
 import { Robot, RobotAvatar } from "./robot";
 import { RoundPresentation } from "./round-presentation";
+import { RoomChat } from "./room-chat";
 import { useAnnouncementAudio } from "../hooks/use-announcement-audio";
 import { MAX_ANSWER_LENGTH } from "../../shared/answers";
 
@@ -127,7 +128,7 @@ function Reveal({ round, name }) {
   </>;
 }
 
-export function Arena({ room, online, connection, issue, reduced }) {
+export function Arena({ room, online, connection, issue, reduced, chat }) {
   const [dismissedNotice, setDismissedNotice] = useState(null);
   const [returning, setReturning] = useState(false);
   const { match } = room;
@@ -155,7 +156,7 @@ export function Arena({ room, online, connection, issue, reduced }) {
         <div className="section-label"><Activity size={16} /> {round ? "Round " + round.number : "Match"} {round && <span className={"phase " + round.phase}>{round.phase}</span>}</div>
         {!me?.alive && !result && <span className="spectator"><Eye size={16} /> Spectating</span>}
       </div>
-      {presenting && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, audio }} />}
+      {presenting && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, audio, chat }} />}
       {["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"].includes(state) && <Special key={round.id + state} {...{ room, match, name, online, issue }} />}
       {playable.includes(state) && round.category && <>
         {round.event?.notice && dismissedNotice !== round.id && <div className="notice" role="status">
@@ -201,6 +202,8 @@ export function Arena({ room, online, connection, issue, reduced }) {
       </>}
       {!presenting && <EventCard event={round?.event} name={name} />}
     </section>
+    <div className="game-rail">
+    {!presenting && <RoomChat chat={chat} />}
     <aside className="panel roster">
       <div className="section-label"><Users size={16} /> Survivors <b>{survivors}/{roster.length}</b></div>
       <ul>{roster.map(({ key, name: label, connected, alive, quit }) => <li key={key} className={alive ? "" : "eliminated"}>
@@ -213,5 +216,6 @@ export function Arena({ room, online, connection, issue, reduced }) {
         <DoorOpen size={17} /> {result ? (room.mode === "private" ? "Leave room" : "Back to home") : "Leave match"}
       </button>
     </aside>
+    </div>
   </div>;
 }

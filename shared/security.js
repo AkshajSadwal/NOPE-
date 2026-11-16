@@ -1,4 +1,9 @@
 import { SignJWT, jwtVerify } from "jose";
+import { isIP } from "node:net";
+
+export function trustedClientAddress(value) {
+  return process.env.TRUST_PROXY === "1" && typeof value === "string" && isIP(value) ? value : null;
+}
 
 export function limiter(maxKeys = 10000) {
   const entries = new Map();

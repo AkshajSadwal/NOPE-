@@ -169,6 +169,8 @@ footer span:last-child { display: flex; align-items: center; gap: .5rem; }
 .corner { position: absolute; right: .75rem; top: .75rem; }
 .form { display: grid; gap: .8rem; }
 .form label { display: grid; gap: .35rem; }
+.account-password { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .5rem; }
+.account-password input { width: 100%; }
 .stats { display: grid; gap: .4rem; grid-template-columns: repeat(3, 1fr); }
 .stats div { background: #1a271b; padding: .5rem; display: grid; border-radius: 7px; text-align: center; }
 .stats strong { color: var(--lime); font-size: 1.2rem; }

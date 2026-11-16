@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion, useServerTime } from "../hooks/use-presentation-clock";
 import { progress, visibleDescription, WHEEL_SEGMENTS, wheelAngle, wheelPopup } from "../lib/round-presentation";
 import { Robot } from "./robot";
+import { RoomChat } from "./room-chat";
 
 const radius = 95;
 const edge = 22.5 * Math.PI / 180;
@@ -64,7 +65,7 @@ function Announcement({ room, timeline, now, reduced, audio }) {
   </div>;
 }
 
-export function RoundPresentation({ room, round, reduced, leave, online, audio }) {
+export function RoundPresentation({ room, round, reduced, leave, online, audio, chat }) {
   const element = useRef(null);
   const still = useReducedMotion(reduced);
   const { spin, announcement } = round;
@@ -80,10 +81,13 @@ export function RoundPresentation({ room, round, reduced, leave, online, audio }
   return <dialog ref={element} className="round-modal" aria-labelledby="round-presentation-title"
     style={{ opacity, transform: pose ? `scale(${pose.scale})` : undefined }}
     aria-describedby="round-presentation-status" onCancel={(event) => event.preventDefault()}>
-    {spin
-      ? <Wheel room={room} spin={spin} now={now} round={round.number} reduced={still} />
-      : <Announcement room={room} timeline={announcement} now={now} reduced={still} audio={audio} />}
-    {!spin && audio?.canResume && <button className="button secondary" type="button" onClick={audio.resume}>Play announcement</button>}
-    <button className="presentation-leave" type="button" onClick={leave} disabled={!online}>Leave match</button>
+    <div className="round-modal-main">
+      {spin
+        ? <Wheel room={room} spin={spin} now={now} round={round.number} reduced={still} />
+        : <Announcement room={room} timeline={announcement} now={now} reduced={still} audio={audio} />}
+      {!spin && audio?.canResume && <button className="button secondary" type="button" onClick={audio.resume}>Play announcement</button>}
+      <button className="presentation-leave" type="button" onClick={leave} disabled={!online}>Leave match</button>
+    </div>
+    {chat && <RoomChat chat={chat} compact />}
   </dialog>;
 }

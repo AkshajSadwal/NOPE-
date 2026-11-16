@@ -2,14 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { signIn, signOut } from "next-auth/react";
-import { LogOut, UserRound, X } from "lucide-react";
+import { Eye, EyeOff, LogOut, UserRound, X } from "lucide-react";
 import { message } from "./messages";
 
-export function Account({ info, close }) {
+function redirectAfterAuth() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("signin");
+  url.searchParams.delete("error");
+  return url.pathname + url.search;
+}
+
+export function Account({ info, close, disconnectIdle, onNameChange }) {
   const [tab, setTab] = useState("signin");
   const [profile, setProfile] = useState(null);
   const [alert, setAlert] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const signingUp = !info.user && tab === "signup";
   useEffect(() => {
     if (!info.user) return;
     const stop = new AbortController();
@@ -30,48 +39,85 @@ export function Account({ info, close }) {
         const result = await response.json();
         if (!response.ok) setAlert(message(result.error));
         else {
-          setProfile({ ...profile, name: result.name });
+          setProfile((current) => ({ ...current, name: result.name }));
+          onNameChange(result.name);
+          disconnectIdle();
           setAlert("Display name saved.");
         }
         return;
       }
-      if (tab === "signup") {
-        if (!values.name) delete values.name;
+      if (!disconnectIdle()) { setAlert("Leave your room before changing accounts."); return; }
+      if (signingUp) {
+        if (values.password !== values.confirmPassword) { setAlert(message("CONFIRM_PASSWORD")); return; }
         const response = await fetch("/api/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
         if (!response.ok) { setAlert(message((await response.json()).error)); return; }
       }
-      const result = await signIn("credentials", { username: values.username, password: values.password, redirect: false });
-      if (result?.error) setAlert("Couldn’t sign in. Check your credentials and try again.");
-      else window.location.assign(window.location.pathname + window.location.search);
+      const result = await signIn("credentials", { username: values.username, password: values.password,
+        redirect: false, redirectTo: redirectAfterAuth() });
+      if (!result?.ok || result.error) {
+        if (signingUp) setTab("signin");
+        setAlert(signingUp ? "Account created. Sign in with your new credentials." : "Couldn’t sign in. Check your credentials and try again.");
+      } else window.location.replace(redirectAfterAuth());
     } catch { setAlert("The account service couldn’t complete your request."); }
     finally { setBusy(false); }
   }
+
+  async function changeSession(google) {
+    if (!disconnectIdle()) { setAlert("Leave your room before changing accounts."); return; }
+    setBusy(true);
+    setAlert("");
+    try {
+      if (google) await signIn("google", { redirectTo: redirectAfterAuth() });
+      else {
+        await signOut({ redirect: false, redirectTo: redirectAfterAuth() });
+        const response = await fetch("/api/auth/session", { cache: "no-store" });
+        if (!response.ok || (await response.json())?.user) throw new Error("Session still active");
+        window.location.replace(redirectAfterAuth());
+      }
+    } catch {
+      setAlert(google ? "Google sign-in couldn’t start." : "Couldn’t confirm sign-out. Try again.");
+    } finally { setBusy(false); }
+  }
   return <section className="panel account-panel">
-    <button className="icon-button corner" onClick={close} aria-label="Close account"><X size={19} /></button>
+    <button className="icon-button corner" onClick={close} disabled={busy} aria-label="Close account"><X size={19} /></button>
     <UserRound className="accent" size={24} />
     <h1>{info.user ? "Your profile" : tab === "signup" ? "Create account" : "Sign in"}</h1>
     {!info.accounts && !info.user ? <p className="muted">Accounts are unavailable on this server. Guest play is open.</p> : null}
-    {info.accounts && <form key={info.user ? profile?.name : tab} onSubmit={submit} className="form">
+    {info.accounts && !info.loading && <form key={info.user ? profile?.name : tab} onSubmit={submit} className="form" aria-busy={busy}>
       {info.user ? <>
-        <label>Display name<input name="name" defaultValue={profile?.name ?? info.user.name} minLength={2} maxLength={32} required /></label>
+        {profile?.username && <p className="muted">Username <strong>@{profile.username}</strong></p>}
+        <label>Nickname<input name="name" autoComplete="nickname" defaultValue={profile?.name ?? info.user.name} minLength={2} maxLength={32} required /></label>
         <div className="stats">
           {["WIN", "DRAW", "LOSS"].map((key) => <div key={key}><strong>{profile?.stats ? profile.stats[key] ?? 0 : "—"}</strong><span>{key === "LOSS" ? "Losses" : key === "WIN" ? "Wins" : "Draws"}</span></div>)}
         </div>
       </> : <>
         <label>Username<input name="username" autoComplete="username" minLength={3} maxLength={24} pattern="[a-zA-Z0-9_]+" required /></label>
-        {tab === "signup" && <label>Display name <span className="muted">(optional)</span><input name="name" maxLength={32} /></label>}
-        <label>Password<input name="password" type="password" minLength={12} maxLength={128} autoComplete={tab === "signup" ? "new-password" : "current-password"} required /></label>
+        {signingUp && <label>Nickname<input name="name" autoComplete="nickname" minLength={2} maxLength={32} required /></label>}
+        <div className="account-password">
+          <label>Password<input name="password" type={showPassword ? "text" : "password"} minLength={signingUp ? 12 : undefined}
+            maxLength={128} autoComplete={signingUp ? "new-password" : "current-password"}
+            aria-describedby={signingUp ? "password-requirements" : undefined} required /></label>
+          <button className="icon-button" type="button" aria-label={showPassword ? "Hide passwords" : "Show passwords"}
+            aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>
+            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </div>
+        {signingUp && <>
+          <p id="password-requirements" className="muted">Use at least 12 characters.</p>
+          <label>Confirm password<input name="confirmPassword" type={showPassword ? "text" : "password"}
+            minLength={12} maxLength={128} autoComplete="new-password" required /></label>
+        </>}
       </>}
-      <button className="button primary" disabled={busy}>{info.user ? "Save profile" : tab === "signup" ? "Create account" : "Sign in"}</button>
+      <button className="button primary" disabled={busy}>{busy ? "Please wait…" : info.user ? "Save nickname" : signingUp ? "Create account" : "Sign in"}</button>
     </form>}
     {alert && <p className="inline-status" role="status">{alert}</p>}
-    {info.user ? <button className="button secondary" onClick={() => signOut({ redirectTo: "/" })}><LogOut size={16} /> Sign out</button>
+    {info.user ? <button className="button secondary" disabled={busy} onClick={() => changeSession(false)}><LogOut size={16} /> Sign out</button>
       : info.accounts && <>
-        {info.google && <button className="button secondary" onClick={() => signIn("google", { redirectTo: window.location.pathname + window.location.search })}>Continue with Google</button>}
-        <button className="text-button" onClick={() => { setTab(tab === "signup" ? "signin" : "signup"); setAlert(""); }}>
+        {info.google && <button className="button secondary" disabled={busy} onClick={() => changeSession(true)}>Continue with Google</button>}
+        <button className="text-button" disabled={busy} onClick={() => { setTab(tab === "signup" ? "signin" : "signup"); setAlert(""); setShowPassword(false); }}>
           {tab === "signup" ? "Already have an account? Sign in" : "New player? Create an account"}
         </button>
       </>}
-    {!info.user && <button className="text-button" onClick={close}>Continue as guest</button>}
+    {!info.user && <button className="text-button" disabled={busy} onClick={close}>Continue as guest</button>}
   </section>;
 }

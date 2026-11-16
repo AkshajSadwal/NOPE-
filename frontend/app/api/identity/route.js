@@ -6,8 +6,14 @@ import { json, originAllowed, rate, requestAddress } from "../../../server/http"
 import { issue, verify } from "../../../../shared/security.js";
 
 // The Auth.js wrapper forwards Set-Cookie, including deletion of unreadable session chunks.
-export const GET = withSession((request) =>
-  json({ user: request.auth?.user ?? null, accounts: Boolean(process.env.DATABASE_URL), google: googleEnabled() }));
+export const GET = withSession(async (request) => {
+  const db = database();
+  const sessionUser = request.auth?.user;
+  const record = sessionUser?.id && db ? await db.user.findUnique({ where: { id: sessionUser.id },
+    select: { displayName: true } }) : null;
+  const user = record ? { ...sessionUser, name: record.displayName } : null;
+  return json({ user, accounts: Boolean(db), google: googleEnabled() });
+});
 
 const createIdentity = withSession(async (request) => {
   const session = request.auth;
@@ -25,7 +31,7 @@ const createIdentity = withSession(async (request) => {
     if (!guest) guestCookie = await issue(identity.id, "guest", { name: identity.name }, "30d");
   }
   const token = await issue(identity.id, "socket", { name: identity.name, type: identity.type }, "3m");
-  const response = json({ token, socketUrl: socketOrigin(), identity: { name: identity.name, type: identity.type } });
+  const response = json({ token, socketUrl: socketOrigin(), identity });
   if (guestCookie) response.cookies.set("ws-guest", guestCookie, {
     httpOnly: true, sameSite: "lax", path: "/", secure: (process.env.APP_ORIGIN || request.url).startsWith("https:"),
     maxAge: 30 * 24 * 60 * 60,

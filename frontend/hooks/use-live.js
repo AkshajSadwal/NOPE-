@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
+import { CHAT_HISTORY_LIMIT } from "../../shared/chat";
 
 export function useLive() {
   const socket = useRef(null);
@@ -12,6 +13,7 @@ export function useLive() {
   const [identity, setIdentity] = useState(null);
   const [error, setError] = useState(null);
   const [connection, setConnection] = useState(0);
+  const [chat, setChat] = useState(null);
 
   const connect = useCallback(async () => {
     if (socket.current?.connected) return socket.current;
@@ -21,10 +23,19 @@ export function useLive() {
       const getToken = () => fetch("/api/identity", { method: "POST" }).then(async (response) => {
         const body = await response.json();
         if (!response.ok) throw Error(body.error || "ACCOUNT_UNAVAILABLE");
-        setIdentity(body.identity);
         return body;
       });
-      const { token, socketUrl } = await getToken();
+      const { token, socketUrl, identity: ticketIdentity } = await getToken();
+      const previous = sessionStorage.getItem("ws-room-identity");
+      if (previous && previous !== ticketIdentity.id) {
+        sessionStorage.removeItem("ws-room");
+        sessionStorage.removeItem("ws-room-identity");
+        socket.current?.disconnect();
+        setRoom(null);
+        setIdentity(null);
+        throw Error("IDENTITY_CHANGED");
+      }
+      setIdentity(ticketIdentity);
       return new Promise((resolve, reject) => {
         socket.current?.disconnect();
         const client = io(socketUrl, { autoConnect: false, auth: { token }, timeout: 7000 });
@@ -50,13 +61,30 @@ export function useLive() {
         client.on("state", ({ room, boot: serverBoot }) => {
           if (boot.current && boot.current !== serverBoot && sessionStorage.getItem("ws-room")) setError("SERVER_INTERRUPTED");
           boot.current = serverBoot;
-          if (room) sessionStorage.setItem("ws-room", serverBoot);
-          else sessionStorage.removeItem("ws-room");
+          if (room) {
+            sessionStorage.setItem("ws-room", serverBoot);
+            sessionStorage.setItem("ws-room-identity", ticketIdentity.id);
+          } else {
+            sessionStorage.removeItem("ws-room");
+            sessionStorage.removeItem("ws-room-identity");
+          }
           setRoom(room ? { ...room, socketUrl, clientTime: performance.now() } : null);
+          setChat((current) => !room ? null : current?.roomId === room.id ? current : { roomId: room.id, messages: [] });
+        });
+        client.on("chat:history", ({ roomId, messages }) => {
+          setChat((current) => current?.roomId === roomId ? { roomId, messages } : current);
+        });
+        client.on("chat:message", (message) => {
+          setChat((current) => {
+            if (current?.roomId !== message.roomId || (current.messages.at(-1)?.sequence ?? 0) >= message.sequence) return current;
+            return { ...current, messages: [...current.messages, message].slice(-CHAT_HISTORY_LIMIT) };
+          });
         });
         client.on("replaced", () => {
           sessionStorage.removeItem("ws-room");
+          sessionStorage.removeItem("ws-room-identity");
           setRoom(null);
+          setChat(null);
           setStatus("offline");
           setError("SESSION_REPLACED");
         });
@@ -65,7 +93,19 @@ export function useLive() {
           if (event.message === "INVALID_SESSION" && !first && !refreshing) {
             refreshing = true;
             try {
-              client.auth = { token: (await getToken()).token };
+              const next = await getToken();
+              if (socket.current !== client) return;
+              if (next.identity.id !== ticketIdentity.id) {
+                client.disconnect();
+                sessionStorage.removeItem("ws-room");
+                sessionStorage.removeItem("ws-room-identity");
+                setRoom(null);
+                setChat(null);
+                setIdentity(null);
+                setError("IDENTITY_CHANGED");
+                return;
+              }
+              client.auth = { token: next.token };
               if (socket.current === client) client.connect();
             } catch {
               setError("ACCOUNT_UNAVAILABLE");
@@ -97,5 +137,14 @@ export function useLive() {
       return { error: event.message?.match(/^[A-Z_]+$/u) ? event.message : "CONNECTION" };
     }
   }, [connect]);
-  return { room, status, identity, error, setError, command, connection, connect };
+  function disconnectIdle() {
+    if (room || waiting.current || sessionStorage.getItem("ws-room")) return false;
+    const client = socket.current;
+    socket.current = null;
+    client?.disconnect();
+    setIdentity(null);
+    setStatus("idle");
+    return true;
+  }
+  return { room, status, identity, error, setError, command, connection, connect, disconnectIdle, chat };
 }

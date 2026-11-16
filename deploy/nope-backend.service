@@ -1,0 +1,17 @@
+[Unit]
+Description=NOPE! multiplayer backend
+After=network.target postgresql.service
+
+[Service]
+User=nope
+Group=nope
+WorkingDirectory=/opt/nope/backend
+EnvironmentFile=/etc/nope/nope.env
+ExecStart=/usr/bin/env node index.js
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

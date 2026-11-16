@@ -2,14 +2,17 @@ import { randomUUID } from "node:crypto";
 import { Server } from "socket.io";
 import { z } from "zod";
 import { Rooms } from "../game/rooms.js";
-import { limiter, verify } from "../../shared/security.js";
+import { limiter, trustedClientAddress, verify } from "../../shared/security.js";
 import { frontendOrigin } from "../../shared/origins.js";
 import { MAX_ANSWER_LENGTH } from "../../shared/answers.js";
+import { CHAT_LIMIT } from "../../shared/chat.js";
+import { normalizeChat } from "../game/chat.js";
 
 const cap = z.int().min(2).max(20);
 const id = z.string().max(80).min(1);
 const room = z.object({ roomId: id });
 const round = z.object({ roundId: id });
+const chatMessage = room.extend({ text: z.string().max(CHAT_LIMIT) }).strict();
 const commands = {
   join: z.discriminatedUnion("mode", [
     z.object({ mode: z.literal("public"), code: z.string().trim().toUpperCase().regex(/^[A-F0-9]{8}$/u).optional() }),
@@ -40,12 +43,27 @@ export function realtime(http, { clock, settings, catalog, audit }) {
     allowRequest(request, done) {
       const { origin, "sec-fetch-site": site } = request.headers;
       const allowed = origin ? origin === allowedOrigin : site !== "cross-site";
-      done(null, allowed && addresses(request.socket.remoteAddress || "local", 200, 60_000));
+      const address = trustedClientAddress(request.headers["x-real-ip"]) ?? request.socket.remoteAddress ?? "local";
+      done(null, allowed && addresses(address, 200, 60_000));
     },
   });
   const rooms = new Rooms({
     clock, settings, catalog, audit,
-    publish: (id, value) => sockets.get(id)?.emit("state", { boot, room: value }),
+    publish(id, value) {
+      const socket = sockets.get(id);
+      if (!socket) return;
+      socket.emit("state", { boot, room: value });
+      const roomId = value?.id ?? null;
+      if (socket.data.chatRoom === roomId) return;
+      socket.data.chatRoom = roomId;
+      if (roomId) socket.emit("chat:history", { roomId, messages: rooms.rooms.get(roomId).chat.messages });
+    },
+    publishChat(room, message) {
+      for (const id of room.roster.keys()) {
+        const socket = sockets.get(id);
+        if (socket?.data.chatRoom === room.id) socket.emit("chat:message", message);
+      }
+    },
   });
 
   io.use(async (socket, next) => {
@@ -99,6 +117,23 @@ export function realtime(http, { clock, settings, catalog, audit }) {
       replaced.disconnect();
     }
     rooms.connection(identity.id, true);
+    socket.on("chat:send", (body, ack) => {
+      if (typeof ack !== "function") return;
+      if (sockets.get(identity.id) !== socket) return ack({ error: "SESSION_REPLACED" });
+      if (!rates(identity.id + ":chat", 4, 5000)) return ack({ error: "CHAT_RATE_LIMIT" });
+      const parsed = chatMessage.safeParse(body);
+      const text = parsed.success && normalizeChat(parsed.data.text);
+      if (!text) return ack({ error: "INVALID_CHAT" });
+      const current = rooms.members.get(identity.id);
+      const seat = current?.roster.get(identity.id);
+      if (!seat?.connected || current.id !== parsed.data.roomId || !rooms.rooms.has(current.id)) {
+        return ack({ error: "STALE_ROOM" });
+      }
+      // The nickname comes from the current server-issued ticket. The public
+      // sender identifier is the room seat key, never an account or guest ID.
+      current.chat.append(text, { key: seat.key, name: identity.name });
+      return ack({ ok: true });
+    });
     for (const [name, schema] of Object.entries(commands)) {
       socket.on(name, (body, ack) => {
         if (typeof ack !== "function") return;

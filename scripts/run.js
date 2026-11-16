@@ -9,7 +9,7 @@ loadEnvironment();
 if (mode === "start") process.env.NODE_ENV ||= "production";
 configureAuthSecret();
 // Both children must share the socket signing key.
-process.env.SOCKET_SECRET ||= randomBytes(48).toString("base64url");
+if (mode === "dev") process.env.SOCKET_SECRET ||= randomBytes(48).toString("base64url");
 requireSecret("SOCKET_SECRET");
 const { result } = concurrently([
   { command: `npm run ${mode} --workspace=@word-survival/frontend`, name: "frontend", prefixColor: "green" },

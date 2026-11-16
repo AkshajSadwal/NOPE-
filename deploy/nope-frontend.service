@@ -1,0 +1,17 @@
+[Unit]
+Description=NOPE! Next.js frontend
+After=network.target postgresql.service
+
+[Service]
+User=nope
+Group=nope
+WorkingDirectory=/opt/nope/frontend
+EnvironmentFile=/etc/nope/nope.env
+ExecStart=/usr/bin/env node next-cli.js start
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

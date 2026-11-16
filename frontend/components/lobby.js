@@ -4,8 +4,9 @@ import { Check, Copy, DoorOpen, Radio, Users, X, Zap } from "lucide-react";
 import { useState } from "react";
 import { Timer } from "./timer";
 import { AIOpponents } from "./ai-roster";
+import { RoomChat } from "./room-chat";
 
-export function Lobby({ room, issue, online, reduced }) {
+export function Lobby({ room, issue, online, reduced, chat }) {
   const [copied, setCopied] = useState("");
   const isPrivate = room.mode === "private";
   const host = room.host === room.me;
@@ -58,6 +59,8 @@ export function Lobby({ room, issue, online, reduced }) {
         </div>}
       </>}
     </section>
+    <div className="game-rail">
+    <RoomChat chat={chat} />
     <aside className="panel roster">
       <div className="section-label"><Users size={16} /> Players <b>{room.roster.length}/{room.capacity}</b></div>
       <ul>{room.roster.map(({ key, name, connected }) => <li key={key}>
@@ -67,5 +70,6 @@ export function Lobby({ room, issue, online, reduced }) {
       <AIOpponents entries={[{ status: "waiting" }]} reduced={reduced} cue={room.roster.length} />
       <button className="button secondary" onClick={() => issue("leave", inputs)} disabled={!online}><DoorOpen size={17} /> Leave lobby</button>
     </aside>
+    </div>
   </div>;
 }

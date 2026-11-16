@@ -59,24 +59,38 @@ async function ok(actor, name, body) {
 
 async function account() {
   const request = browser();
-  const { accounts } = await (await request("/api/identity")).json();
+  const { accounts, google } = await (await request("/api/identity")).json();
+  const providers = await (await request("/api/auth/providers")).json();
+  assert.equal(Boolean(providers.google), google);
   if (!accounts) return null;
   const username = "qa_" + randomBytes(5).toString("hex");
   const password = randomBytes(24).toString("hex");
-  const signUp = (value) => request("/api/signup", {
+  const signUp = (value, confirmPassword = password) => request("/api/signup", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username: value, password }),
+    body: JSON.stringify({ username: value, name: "Original Nickname", password, confirmPassword }),
   });
+  assert.equal((await signUp(username, password + "!")).status, 400);
   assert.equal((await signUp(username)).status, 201);
   assert.equal((await signUp(username.toUpperCase())).status, 409);
-  const { csrfToken } = await (await request("/api/auth/csrf")).json();
-  const authResponse = await request("/api/auth/callback/credentials", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Auth-Return-Redirect": "1" },
-    body: new URLSearchParams({ csrfToken, username: username.toUpperCase(), password, callbackUrl: origin }),
-  });
+  const authPost = async (path, fields = {}) => {
+    const { csrfToken } = await (await request("/api/auth/csrf")).json();
+    return request("/api/auth/" + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Auth-Return-Redirect": "1" },
+      body: new URLSearchParams({ csrfToken, callbackUrl: origin, ...fields }),
+    });
+  };
+  const badLogin = await authPost("callback/credentials", { username, password: password + "!" });
+  assert.match((await badLogin.json()).url, /error=CredentialsSignin/u);
+  assert.equal((await (await request("/api/identity")).json()).user, null);
+  const callbackUrl = origin + "/?room=AB12CD34";
+  const authResponse = await authPost("callback/credentials", { username: username.toUpperCase(), password, callbackUrl });
   assert.equal(authResponse.status, 200);
+  assert.equal((await authResponse.json()).url, callbackUrl);
   assert.equal((await (await request("/api/identity")).json()).user.kind, "credentials");
+  const profile = await (await request("/api/profile")).json();
+  assert.equal(profile.username, username);
+  assert.equal(profile.name, "Original Nickname");
   assert.equal((await request("/api/profile", { method: "PATCH", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: "Smoke Player" }) })).status, 200);
   const actor = await player(request);
@@ -89,6 +103,15 @@ async function account() {
       await delay(100);
     }
     throw Error("The account's draw statistic was not recorded");
+  };
+  actor.verifySignOut = async () => {
+    actor.socket.disconnect();
+    assert.equal((await authPost("signout")).status, 200);
+    assert.equal((await (await request("/api/identity")).json()).user, null);
+    assert.equal((await request("/api/profile")).status, 401);
+    const guest = await player(request);
+    assert.equal(guest.identity.type, "guest");
+    assert.notEqual(guest.identity.id, actor.identity.id);
   };
   return actor;
 }
@@ -106,7 +129,7 @@ async function privateMatch(host, guest) {
   guest.socket.io.engine.close();
   const rejoined = await guest.wait((room) => room?.match?.round?.spin, "wheel snapshot after reconnect");
   assert.deepEqual(rejoined.match.round.spin, firstSpin);
-  const current = await host.wait((room) => room?.match?.state === "INPUT", "input opens");
+  const current = await host.wait((room) => room?.match?.state === "INPUT", "input opens", 15_000);
   const roundId = current.match.round.id;
   assert.equal(current.match.round.ai, null);
   await ok(host, "assist", { roundId });
@@ -161,8 +184,9 @@ try {
   });
   assert.equal(wrongOrigin.status, 403);
   await Promise.all([privateMatch(host, guest), publicRoom()]);
+  await signedIn?.verifySignOut();
   console.log("Smoke passed: separate HTTP and socket origins, two simultaneous rooms, synchronized wheel, vote grace, private assist, reconnect, and final draw.");
-  if (signedIn) console.log("PostgreSQL credentials, case-insensitive uniqueness, profile edits, and persisted draw passed.");
+  if (signedIn) console.log("PostgreSQL signup, password checks, case-insensitive uniqueness, invite callback, profile edits, persisted draw, and guest access after sign-out passed.");
 } finally {
   for (const socket of sockets) socket.disconnect();
 }

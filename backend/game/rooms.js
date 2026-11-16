@@ -1,12 +1,13 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { Match } from "./match.js";
+import { RoomChat } from "./chat.js";
 
 const countdownStates = ["COUNTDOWN_VOTE", "COUNTDOWN_FULL"];
 const threshold = (occupancy) => Math.ceil(occupancy * 0.75);
 const code = () => randomBytes(5).toString("hex").slice(0, 8).toUpperCase();
 
 export class Lobby {
-  constructor({ mode, capacity, clock, settings, onChange, onStart, audit }) {
+  constructor({ mode, capacity, clock, settings, onChange, onStart, audit, publishChat = () => {} }) {
     this.id = randomUUID();
     this.mode = mode;
     this.capacity = capacity;
@@ -17,6 +18,7 @@ export class Lobby {
     this.onStart = onStart;
     this.audit = audit;
     this.roster = new Map();
+    this.chat = new RoomChat(this.id, clock, (message) => publishChat(this, message));
     this.status = "WAITING";
     this.host = null;
     this.generation = 0;
@@ -80,6 +82,7 @@ export class Lobby {
     if (!this.accepting) return { error: "ROOM_CLOSED" };
     const seat = { ...identity, key: randomUUID(), connected: true, yes: false };
     this.roster.set(identity.id, seat);
+    this.chat.append(seat.name + " joined the lobby.");
     if (this.mode === "private" && !this.host) this.host = seat.key;
     if (this.status === "COUNTDOWN_VOTE" && this.size < this.capacity && this.yes < threshold(this.size)) {
       this.transition("COUNTDOWN_GRACE", this.settings.graceMs, "JOIN_DILUTED_VOTE");
@@ -95,6 +98,8 @@ export class Lobby {
     if (!seat) return;
     this.clock.clear(seat.disconnectTimer);
     this.roster.delete(id);
+    if (this.roster.size) this.chat.append(seat.name + (this.match ? " left the match." : " left the lobby."));
+    else this.chat.clear();
     if (this.match) this.match.forfeit(seat.key);
     else {
       if (seat.key === this.host) this.host = [...this.roster.values()].find(({ connected }) => connected)?.key ??
@@ -167,8 +172,8 @@ export class Lobby {
 }
 
 export class Rooms {
-  constructor({ clock, settings, catalog, audit, publish }) {
-    Object.assign(this, { clock, settings, catalog, audit, publish });
+  constructor({ clock, settings, catalog, audit, publish, publishChat }) {
+    Object.assign(this, { clock, settings, catalog, audit, publish, publishChat });
     this.rooms = new Map();
     this.members = new Map();
     this.codes = new Map();
@@ -177,7 +182,7 @@ export class Rooms {
   }
 
   create(mode, capacity) {
-    const room = new Lobby({ mode, capacity, clock: this.clock, settings: this.settings, audit: this.audit,
+    const room = new Lobby({ mode, capacity, clock: this.clock, settings: this.settings, audit: this.audit, publishChat: this.publishChat,
       onStart: (current) => this.start(current), onChange: (current) => this.changed(current) });
     room.onDeparture = (id, current) => { if (this.members.get(id) === current) this.leave(id); };
     // Public lobbies have codes too: invitations target the current waiting room.
@@ -313,6 +318,7 @@ export class Rooms {
       notify: () => this.changed(room),
     });
     for (const seat of room.roster.values()) this.clock.clear(seat.disconnectTimer);
+    room.chat.append("The match has begun.");
     this.rebalance();
     try { room.match.start(); }
     catch (error) {
@@ -336,6 +342,7 @@ export class Rooms {
     this.clock.clear(room.match?.timer);
     this.clock.clear(room.cleanup);
     this.rooms.delete(room.id);
+    room.chat.clear();
     if (room.code) this.codes.delete(room.code);
     for (const [id, seat] of room.roster) {
       this.clock.clear(seat.disconnectTimer);
