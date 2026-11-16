@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String           @id @default(uuid())
+  displayName String
+  createdAt   DateTime         @default(now())
+  credentials Credential?
+  google      GoogleAccount?
+  results     PlayerResult[]
+}
+
+model Credential {
+  username     String @id
+  passwordHash String
+  userId       String @unique
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model GoogleAccount {
+  sub         String  @id
+  email       String  @unique
+  profileName String
+  verified    Boolean
+  userId      String  @unique
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Match {
+  id        String         @id
+  status    String
+  startedAt DateTime
+  endedAt   DateTime?
+  meta      Json
+  rounds    RoundRecord[]
+  results   PlayerResult[]
+
+  @@index([status])
+}
+
+model RoundRecord {
+  matchId String
+  number  Int
+  data    Json
+  match   Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@id([matchId, number])
+}
+
+model PlayerResult {
+  matchId String
+  userId  String
+  result  String
+  match   Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([matchId, userId])
+  @@index([userId])
+}
+
+model LobbyRecord {
+  id        String   @id
+  roomId    String
+  timestamp DateTime
+  data      Json
+
+  @@index([roomId, timestamp])
+}

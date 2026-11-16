@@ -1,0 +1,35 @@
+{
+  "version": "sample-1",
+  "categories": [
+    {
+      "id": "months",
+      "title": "Months of the Gregorian Year",
+      "topic": "Calendar",
+      "answers": ["January", "February", "March", "April", "May", "June", "July", "August", "September", {"text":"October","aliases":["Oct"]}, "November", "December"]
+    },
+    {
+      "id": "planets",
+      "title": "Planets in the Solar System",
+      "topic": "Science",
+      "answers": ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]
+    },
+    {
+      "id": "weekdays",
+      "title": "Days of the Week",
+      "topic": "Calendar",
+      "answers": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    },
+    {
+      "id": "vowels",
+      "title": "English Vowels (A, E, I, O, U Convention)",
+      "topic": "Language",
+      "answers": ["A", "E", "I", "O", "U"]
+    },
+    {
+      "id": "coin",
+      "title": "Faces of a Coin",
+      "topic": "Everyday Life",
+      "answers": ["Heads", "Tails"]
+    }
+  ]
+}

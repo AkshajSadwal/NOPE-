@@ -1,0 +1,115 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "THE DEAD HAVE WIFI",
+      "description": "Apparently, elimination comes with a return policy! One randomly selected eliminated player gets a second shot at glory. Who said dead men tell no tales?"
+    },
+    {
+      "id": 2,
+      "title": "THE CHOSEN ONE",
+      "description": "Someone's got Gojo privileges! One lucky player is safe from matching-answer elimination this round because of infinity but anyone who matches it get eliminated . Protection has its limits!"
+    },
+    {
+      "id": 3,
+      "title": "THE KILLER WORD",
+      "description": "There's a snake in the answer pool! One secretly marked answer will eliminate anyone who dares to choose it. Match or no match, you're doomed just like your future!"
+    },
+    {
+      "id": 4,
+      "title": "THINK OUTSIDE THE BOX! NAH INCREASE BOX",
+      "description": "We're feeling generous! This round has bonus valid answers. Imagine still getting eliminated!"
+    },
+    {
+      "id": 5,
+      "title": "TIGHT SQUEEZE",
+      "description": "The answer pool just got smaller just like your attention span!"
+    },
+    {
+      "id": 6,
+      "title": "THE CURSED ONE",
+      "description": "Someone's got Sukuna privileges! One player has awakened Sukuna-level perception and can see everyone's answers this round. While everyone else is racing against time, they've got an extra 6.7 seconds to submit their answer. The King of Curses doesn't play fair!"
+    },
+    {
+      "id": 7,
+      "title": "EXTRA BREATH",
+      "description": "AQI has gone down take your time to breath! Everyone gets an extra five seconds to think."
+    },
+    {
+      "id": 8,
+      "title": "THE SIDEEFFECT",
+      "description": "The clock just got a caffeine overdose! Five seconds have vanished from the timer. Think faster, type faster, regret faster!"
+    },
+    {
+      "id": 9,
+      "title": "AIHOOD",
+      "description": "AI called his brother for help . Best of luck!"
+    },
+    {
+      "id": 10,
+      "title": "LEAKED INTEL",
+      "description": "Somebody forgot to secure the servers! One answer that AI definitely won't choose has been leaked to everyone. Free insider information!"
+    },
+    {
+      "id": 11,
+      "title": "MONKEY SEE, MONKEY DO",
+      "description": "Everyone can see each other answer live."
+    },
+    {
+      "id": 12,
+      "title": "THE GAMBLER",
+      "description": "Before the round starts, everyone predicts how many valid answer r in next category. Whoever gets closest will win jackpot. Following a jackpot, that person is effectively immortal for this round because an infinite supply of cursed energy automatically triggers a reflexive Reverse Cursed Technique"
+    },
+    {
+      "id": 13,
+      "title": "TOUCH GRASS",
+      "description": "The AI has finally decided to touch grass! It's taking the round off, meaning no AI answer will be submitted. Even AI touches the Grass!"
+    },
+    {
+      "id": 14,
+      "title": "THE MENTALIST",
+      "description": "Everyone thinks they genius after watching Mentalist and somehow everyone gets a sneak peek at the first character of the AI's answer. Now go forth and pretend you're psychic!"
+    },
+    {
+      "id": 15,
+      "title": "THE PARROT",
+      "description": "The AI has run out of original thoughts! This round, it'll copy one randomly selected player's answer. Congratulations, someone might have just signed their own death warrant!"
+    },
+    {
+      "id": 16,
+      "title": "TRUST ISSUES",
+      "description": "The game has officially stopped communicating! No validity feedback until the timer ends. Now you can doubt yourself in peace!"
+    },
+    {
+      "id": 17,
+      "title": "TIME THIEF",
+      "description": "Someone just stole 2 seconds from your future! All answers will be locked second seconds before the timer ends. Hope you weren't planning to procrastinate!"
+    },
+    {
+      "id": 18,
+      "title": "THE TWISTED FATE",
+      "description": "The universe has favourites, and apparently it's not you! eliminated player will take another player down with them. Misery loves company!(Voting soon begins)"
+    },
+    {
+      "id": 19,
+      "title": "THE SPIES",
+      "description": "Everyone has eyes on your answer! Every player gets a peek at a single random player's live response."
+    },
+    {
+      "id": 20,
+      "title": "OUT OF INDIA",
+      "description": "Democracy has entered the chat! Two equally sized categories are up for grabs, and YOU get to decide which battlefield we're fighting on. Choose wisely, blame everyone else later!"
+    },
+    {
+      "id": 21,
+      "title": "THE LOTTERY OF DOOM",
+      "description": "Everybody loses, but somebody wins! If all players get eliminated, one lucky soul will be randomly selected as the champion. Skill was optional all along!"
+    },
+    {
+      "id": 22,
+      "title": "AI-FREE ZONE",
+      "description": "Two answer are protected from the AI! The announced answer cannot cause an AI-match elimination, but humans can still match it and get eliminated."
+    }
+  ],
+  "tie": "You couldn't even agree on ONE category? Absolutely embarrassing! God has officially lost patience and chosen the category with fewer valid answers for you. Enjoy your limited options, sinners! Should've learned to compromise."
+}

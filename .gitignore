@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.npm-cache/
+.local-data/
+.env*
+!.env.example
+data/categories.json
+*.log
+coverage/
