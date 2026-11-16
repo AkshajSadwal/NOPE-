@@ -1,0 +1,1047 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "solar-system-planets",
+      "title": "Name any one of the eight planets in our solar system",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Mercury",
+          "aliases": [
+            "Budh",
+            "Budha",
+            "Budh Graha"
+          ]
+        },
+        {
+          "text": "Venus",
+          "aliases": [
+            "Shukra",
+            "Shukra Graha"
+          ]
+        },
+        {
+          "text": "Earth",
+          "aliases": [
+            "Prithvi",
+            "Bhoomi",
+            "Dharti"
+          ]
+        },
+        {
+          "text": "Mars",
+          "aliases": [
+            "Mangal",
+            "Mangal Graha"
+          ]
+        },
+        {
+          "text": "Jupiter",
+          "aliases": [
+            "Brihaspati",
+            "Guru",
+            "Guru Graha"
+          ]
+        },
+        {
+          "text": "Saturn",
+          "aliases": [
+            "Shani",
+            "Shani Graha"
+          ]
+        },
+        {
+          "text": "Uranus",
+          "aliases": [
+            "Arun",
+            "Aruna"
+          ]
+        },
+        {
+          "text": "Neptune",
+          "aliases": [
+            "Varun",
+            "Varuna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iau-recognised-dwarf-planets",
+      "title": "Name any one of the five officially recognised dwarf planets in our solar system",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Ceres",
+        "Pluto",
+        "Haumea",
+        "Makemake",
+        "Eris"
+      ]
+    },
+    {
+      "id": "inner-planets",
+      "title": "Name any one of the four inner planets",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Mars"
+      ]
+    },
+    {
+      "id": "outer-planets",
+      "title": "Name any one of the four outer planets",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune"
+      ]
+    },
+    {
+      "id": "eight-moon-phases",
+      "title": "Name any one of the eight main phases of the Moon",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "New Moon",
+          "aliases": [
+            "New moon phase",
+            "Amavasya",
+            "Amavasya Moon"
+          ]
+        },
+        "Waxing Crescent",
+        "First Quarter",
+        "Waxing Gibbous",
+        {
+          "text": "Full Moon",
+          "aliases": [
+            "Full moon phase",
+            "Purnima",
+            "Poornima",
+            "Pournami"
+          ]
+        },
+        "Waning Gibbous",
+        {
+          "text": "Third Quarter",
+          "aliases": [
+            "Last Quarter"
+          ]
+        },
+        "Waning Crescent"
+      ]
+    },
+    {
+      "id": "traditional-rainbow-colours",
+      "title": "Name any one of the seven traditional colours of a rainbow",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Red",
+        "Orange",
+        "Yellow",
+        "Green",
+        "Blue",
+        "Indigo",
+        "Violet"
+      ]
+    },
+    {
+      "id": "primary-colours-of-light",
+      "title": "Name any one of the three primary colours of light",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Red",
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "id": "school-model-states-of-matter",
+      "title": "Name any one of the three states of matter in the basic school model",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Solid",
+        "Liquid",
+        "Gas"
+      ]
+    },
+    {
+      "id": "five-human-senses",
+      "title": "Name any one of the five human senses",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Sight",
+          "aliases": [
+            "Vision"
+          ]
+        },
+        {
+          "text": "Hearing",
+          "aliases": [
+            "Audition"
+          ]
+        },
+        {
+          "text": "Smell",
+          "aliases": [
+            "Olfaction"
+          ]
+        },
+        {
+          "text": "Taste",
+          "aliases": [
+            "Gustation"
+          ]
+        },
+        {
+          "text": "Touch",
+          "aliases": [
+            "Somatosensation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-sense-organs",
+      "title": "Name any one of the five sense organs taught in basic science",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Eyes",
+          "aliases": [
+            "Eye"
+          ]
+        },
+        {
+          "text": "Ears",
+          "aliases": [
+            "Ear"
+          ]
+        },
+        {
+          "text": "Nose",
+          "aliases": [
+            "Nasal organ"
+          ]
+        },
+        {
+          "text": "Tongue",
+          "aliases": [
+            "Lingual organ"
+          ]
+        },
+        {
+          "text": "Skin",
+          "aliases": [
+            "Integument"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-types-of-human-teeth",
+      "title": "Name any one of the four types of human teeth",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Incisors",
+          "aliases": [
+            "Incisor"
+          ]
+        },
+        {
+          "text": "Canines",
+          "aliases": [
+            "Canine teeth",
+            "Cuspids",
+            "Eyeteeth",
+            "Eye teeth"
+          ]
+        },
+        {
+          "text": "Premolars",
+          "aliases": [
+            "Premolar",
+            "Bicuspids",
+            "Bicuspid teeth"
+          ]
+        },
+        {
+          "text": "Molars",
+          "aliases": [
+            "Molar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abo-blood-groups",
+      "title": "Name any one of the four ABO blood groups",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "A",
+        "B",
+        "AB",
+        "O"
+      ]
+    },
+    {
+      "id": "four-main-blood-components",
+      "title": "Name any one of the four main components of blood",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Plasma",
+          "aliases": [
+            "Blood plasma"
+          ]
+        },
+        {
+          "text": "Red blood cells",
+          "aliases": [
+            "Red cells",
+            "RBC",
+            "RBCs",
+            "Erythrocytes"
+          ]
+        },
+        {
+          "text": "White blood cells",
+          "aliases": [
+            "White cells",
+            "WBC",
+            "WBCs",
+            "Leukocytes",
+            "Leucocytes"
+          ]
+        },
+        {
+          "text": "Platelets",
+          "aliases": [
+            "Thrombocytes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-simple-machines",
+      "title": "Name any one of the six simple machines",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Lever",
+        {
+          "text": "Wheel and axle",
+          "aliases": [
+            "Wheel-and-axle"
+          ]
+        },
+        "Pulley",
+        {
+          "text": "Inclined plane",
+          "aliases": [
+            "Ramp"
+          ]
+        },
+        "Wedge",
+        "Screw"
+      ]
+    },
+    {
+      "id": "four-main-earth-layers",
+      "title": "Name any one of the four main layers of Earth",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Crust",
+          "aliases": [
+            "Earth's crust",
+            "Earth crust"
+          ]
+        },
+        "Mantle",
+        {
+          "text": "Outer core",
+          "aliases": [
+            "Earth outer core"
+          ]
+        },
+        {
+          "text": "Inner core",
+          "aliases": [
+            "Earth inner core"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-atmosphere-layers",
+      "title": "Name any one of the five main layers of Earth’s atmosphere",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere",
+        "Exosphere"
+      ]
+    },
+    {
+      "id": "three-rock-types",
+      "title": "Name any one of the three main types of rock",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Igneous",
+        "Sedimentary",
+        "Metamorphic"
+      ]
+    },
+    {
+      "id": "three-muscle-types",
+      "title": "Name any one of the three types of muscle tissue in the human body",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Skeletal muscle",
+          "aliases": [
+            "Voluntary muscle"
+          ]
+        },
+        {
+          "text": "Smooth muscle",
+          "aliases": [
+            "Unstriated muscle"
+          ]
+        },
+        {
+          "text": "Cardiac muscle",
+          "aliases": [
+            "Heart muscle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-atom-particles",
+      "title": "Name any one of the three main particles in the basic model of an atom",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Proton",
+          "aliases": [
+            "Protons"
+          ]
+        },
+        {
+          "text": "Neutron",
+          "aliases": [
+            "Neutrons"
+          ]
+        },
+        {
+          "text": "Electron",
+          "aliases": [
+            "Electrons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-main-flower-parts",
+      "title": "Name any one of the four main parts of a complete flower in a basic school diagram",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Sepals",
+          "aliases": [
+            "Sepal"
+          ]
+        },
+        {
+          "text": "Petals",
+          "aliases": [
+            "Petal"
+          ]
+        },
+        {
+          "text": "Stamens",
+          "aliases": [
+            "Stamen",
+            "Male part of the flower"
+          ]
+        },
+        {
+          "text": "Pistil",
+          "aliases": [
+            "Carpel",
+            "Carpels",
+            "Female part of the flower"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-water-cycle-stages",
+      "title": "Name any one of the four stages in the basic water-cycle model",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Evaporation",
+        "Condensation",
+        "Precipitation",
+        {
+          "text": "Collection",
+          "aliases": [
+            "Accumulation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "butterfly-life-cycle",
+      "title": "Name any one of the four stages in a butterfly’s life cycle",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Egg",
+        {
+          "text": "Larva",
+          "aliases": [
+            "Caterpillar"
+          ]
+        },
+        {
+          "text": "Pupa",
+          "aliases": [
+            "Chrysalis"
+          ]
+        },
+        {
+          "text": "Adult",
+          "aliases": [
+            "Imago"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-frog-life-cycle",
+      "title": "Name any one of the four stages in the basic frog life cycle",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Egg",
+        {
+          "text": "Tadpole",
+          "aliases": [
+            "Polliwog"
+          ]
+        },
+        {
+          "text": "Froglet",
+          "aliases": [
+            "Young frog"
+          ]
+        },
+        {
+          "text": "Adult frog",
+          "aliases": [
+            "Frog"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-eclipse-types",
+      "title": "Name either of the two main types of eclipse",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Solar eclipse",
+          "aliases": [
+            "Sun eclipse"
+          ]
+        },
+        {
+          "text": "Lunar eclipse",
+          "aliases": [
+            "Moon eclipse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middle-ear-bones",
+      "title": "Name any one of the three tiny bones in the human middle ear",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Malleus",
+          "aliases": [
+            "Hammer"
+          ]
+        },
+        {
+          "text": "Incus",
+          "aliases": [
+            "Anvil"
+          ]
+        },
+        {
+          "text": "Stapes",
+          "aliases": [
+            "Stirrup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thirteen-vitamins",
+      "title": "Name any one of the 13 vitamins recognised in human nutrition",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Vitamin A",
+          "aliases": [
+            "Retinol"
+          ]
+        },
+        {
+          "text": "Vitamin C",
+          "aliases": [
+            "Ascorbic acid"
+          ]
+        },
+        {
+          "text": "Vitamin D",
+          "aliases": [
+            "Calciferol"
+          ]
+        },
+        {
+          "text": "Vitamin E",
+          "aliases": [
+            "Tocopherol"
+          ]
+        },
+        {
+          "text": "Vitamin K",
+          "aliases": [
+            "Phylloquinone",
+            "Menaquinone"
+          ]
+        },
+        {
+          "text": "Vitamin B1 (Thiamin)",
+          "aliases": [
+            "Vitamin B1",
+            "Thiamine",
+            "Thiamin",
+            "B1"
+          ]
+        },
+        {
+          "text": "Vitamin B2 (Riboflavin)",
+          "aliases": [
+            "Vitamin B2",
+            "Riboflavin",
+            "B2"
+          ]
+        },
+        {
+          "text": "Vitamin B3 (Niacin)",
+          "aliases": [
+            "Vitamin B3",
+            "Niacin",
+            "Nicotinic acid",
+            "B3"
+          ]
+        },
+        {
+          "text": "Vitamin B5 (Pantothenic acid)",
+          "aliases": [
+            "Vitamin B5",
+            "Pantothenate",
+            "B5"
+          ]
+        },
+        {
+          "text": "Vitamin B6",
+          "aliases": [
+            "Pyridoxine",
+            "B6"
+          ]
+        },
+        {
+          "text": "Vitamin B7 (Biotin)",
+          "aliases": [
+            "Vitamin B7",
+            "Vitamin H",
+            "B7"
+          ]
+        },
+        {
+          "text": "Vitamin B9 (Folate)",
+          "aliases": [
+            "Vitamin B9",
+            "Folic acid",
+            "B9"
+          ]
+        },
+        {
+          "text": "Vitamin B12 (Cobalamin)",
+          "aliases": [
+            "Vitamin B12",
+            "Cobalamin",
+            "B12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-si-base-units",
+      "title": "Name any one of the seven SI base units",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "second",
+          "aliases": [
+            "seconds",
+            "s",
+            "sec"
+          ]
+        },
+        {
+          "text": "metre",
+          "aliases": [
+            "meter",
+            "m"
+          ]
+        },
+        {
+          "text": "kilogram",
+          "aliases": [
+            "kilograms",
+            "kg"
+          ]
+        },
+        {
+          "text": "ampere",
+          "aliases": [
+            "amperes",
+            "amp",
+            "A"
+          ]
+        },
+        {
+          "text": "kelvin",
+          "aliases": [
+            "K"
+          ]
+        },
+        {
+          "text": "mole",
+          "aliases": [
+            "moles",
+            "mol"
+          ]
+        },
+        {
+          "text": "candela",
+          "aliases": [
+            "cd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-structural-joint-types",
+      "title": "Name any one of the three structural types of joints in the human body",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Fibrous",
+        "Cartilaginous",
+        "Synovial"
+      ]
+    },
+    {
+      "id": "seven-electromagnetic-spectrum-bands",
+      "title": "Name any one of the seven broad bands of the electromagnetic spectrum",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Radio waves",
+          "aliases": [
+            "Radio wave",
+            "Radiofrequency waves",
+            "RF waves"
+          ]
+        },
+        {
+          "text": "Microwaves",
+          "aliases": [
+            "Microwave",
+            "Microwave radiation"
+          ]
+        },
+        {
+          "text": "Infrared",
+          "aliases": [
+            "Infrared radiation",
+            "Infrared rays",
+            "IR"
+          ]
+        },
+        {
+          "text": "Visible light",
+          "aliases": [
+            "Visible spectrum",
+            "Visible radiation"
+          ]
+        },
+        {
+          "text": "Ultraviolet",
+          "aliases": [
+            "Ultraviolet radiation",
+            "Ultraviolet rays",
+            "UV",
+            "UV rays"
+          ]
+        },
+        {
+          "text": "X-rays",
+          "aliases": [
+            "X ray",
+            "X ray waves",
+            "X radiation"
+          ]
+        },
+        {
+          "text": "Gamma rays",
+          "aliases": [
+            "Gamma ray",
+            "Gamma radiation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-human-heart-chambers",
+      "title": "Name any one of the four chambers of the human heart",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Right atrium",
+        "Left atrium",
+        "Right ventricle",
+        "Left ventricle"
+      ]
+    },
+    {
+      "id": "three-regions-of-the-ear",
+      "title": "Name any one of the three main regions of the human ear",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Outer ear",
+          "aliases": [
+            "External ear"
+          ]
+        },
+        {
+          "text": "Middle ear",
+          "aliases": [
+            "Middle ear cavity"
+          ]
+        },
+        {
+          "text": "Inner ear",
+          "aliases": [
+            "Internal ear",
+            "Labyrinth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-main-parts-of-a-tooth",
+      "title": "Name any one of the three main parts of a tooth in a basic anatomy diagram",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Crown",
+        "Neck",
+        "Root"
+      ]
+    },
+    {
+      "id": "two-types-of-pollination",
+      "title": "Name either of the two main types of pollination taught in school science",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Self-pollination",
+        "Cross-pollination"
+      ]
+    },
+    {
+      "id": "two-types-of-reproduction",
+      "title": "Name either of the two main types of reproduction taught in basic biology",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Sexual reproduction",
+        "Asexual reproduction"
+      ]
+    },
+    {
+      "id": "three-basic-school-soil-types",
+      "title": "Name any one of the three soil types in the basic school classification",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Sandy soil",
+          "aliases": [
+            "Sand"
+          ]
+        },
+        {
+          "text": "Clayey soil",
+          "aliases": [
+            "Clay soil"
+          ]
+        },
+        {
+          "text": "Loamy soil",
+          "aliases": [
+            "Loam",
+            "Loamy earth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-insect-body-regions",
+      "title": "Name any one of the three main body regions of an insect",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Head",
+        "Thorax",
+        "Abdomen"
+      ]
+    },
+    {
+      "id": "three-blood-vessel-types",
+      "title": "Name any one of the three main types of blood vessel",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Arteries",
+          "aliases": [
+            "Artery"
+          ]
+        },
+        {
+          "text": "Veins",
+          "aliases": [
+            "Vein"
+          ]
+        },
+        {
+          "text": "Capillaries",
+          "aliases": [
+            "Capillary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-basic-root-systems",
+      "title": "Name either of the two main root systems taught in school science",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Taproot system",
+        "Fibrous root system"
+      ]
+    },
+    {
+      "id": "four-basic-computer-functions",
+      "title": "Name any one of the four basic functions in the input-process-output-storage model of a computer",
+      "topic": "Technology",
+      "difficulty": "easy",
+      "answers": [
+        "Input",
+        "Processing",
+        "Output",
+        "Storage"
+      ]
+    },
+    {
+      "id": "four-basic-electric-circuit-parts",
+      "title": "Name any one of the four parts in a simple school electric-circuit model",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Cell or battery",
+          "aliases": [
+            "Cell",
+            "Battery"
+          ]
+        },
+        {
+          "text": "Connecting wires",
+          "aliases": [
+            "Connecting wire",
+            "Wires",
+            "Wire"
+          ]
+        },
+        "Switch",
+        {
+          "text": "Bulb",
+          "aliases": [
+            "Light bulb",
+            "Lamp"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,10 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { projectRoot } from "../../shared/environment.js";
 import { pick } from "./random.js";
 import { LIMIT } from "./settings.js";
+import { MAX_ANSWER_LENGTH } from "../../shared/answers.js";
 
 export function normalize(text) {
   return text.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase();
@@ -23,8 +24,8 @@ function compile(category, version, fixture = false) {
   const index = new Map();
   const answers = category.answers.map((value, i) => {
     const { text, aliases = [] } = typeof value === "string" ? { text: value } : (value ?? {});
-    if (!validText(text, 96) || !Array.isArray(aliases) || aliases.length > 20 ||
-        !aliases.every((alias) => validText(alias, 96))) throw new Error("Invalid answer in " + id);
+    if (!validText(text, MAX_ANSWER_LENGTH) || !Array.isArray(aliases) || aliases.length > 20 ||
+        !aliases.every((alias) => validText(alias, MAX_ANSWER_LENGTH))) throw new Error("Invalid answer in " + id);
     const answer = { id: id + "." + (i + 1), text: text.trim() };
     for (const spelling of [text, ...aliases]) {
       const key = normalize(spelling);
@@ -78,6 +79,25 @@ export function makeCatalog(source, { numericFallback = true } = {}) {
 
 export function loadCatalog(settings) {
   const custom = process.env.CATEGORY_CATALOG;
+  if (!custom) {
+    const folder = new URL("../data/categories/", import.meta.url);
+    let files;
+    try { files = readdirSync(folder, { withFileTypes: true }); }
+    catch (error) { if (error.code !== "ENOENT") throw error; files = []; }
+    const names = files.filter((file) => file.isFile() && /\.json$/iu.test(file.name)).map(({ name }) => name).sort();
+    if (names.length) {
+      const categories = [];
+      const hash = createHash("sha256");
+      for (const name of names) {
+        const content = readFileSync(new URL(encodeURIComponent(name), folder), "utf8");
+        const source = JSON.parse(content.replace(/^\uFEFF/u, ""));
+        if (!identifier(source?.version) || !Array.isArray(source.categories)) throw new Error("Invalid category catalog: " + name);
+        hash.update(content).update("\0");
+        categories.push(...source.categories);
+      }
+      return makeCatalog({ version: "library-" + hash.digest("hex").slice(0, 16), categories }, settings);
+    }
+  }
   const file = custom ? resolve(projectRoot, custom) : new URL("../data/categories.json", import.meta.url);
   let json;
   try {

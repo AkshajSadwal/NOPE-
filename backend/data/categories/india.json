@@ -1,0 +1,1023 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "india-states",
+      "title": "Name any one of the 28 states of India",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chhattisgarh",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        {
+          "text": "Odisha",
+          "aliases": [
+            "Orissa"
+          ]
+        },
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ]
+    },
+    {
+      "id": "india-union-territories",
+      "title": "Name any one of the eight Union Territories of India",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Andaman and Nicobar Islands",
+          "aliases": [
+            "Andaman & Nicobar Islands",
+            "A and N Islands",
+            "A&N Islands"
+          ]
+        },
+        "Chandigarh",
+        {
+          "text": "Dadra and Nagar Haveli and Daman and Diu",
+          "aliases": [
+            "Dadra and Nagar Haveli & Daman and Diu",
+            "Dadra Nagar Haveli and Daman Diu"
+          ]
+        },
+        {
+          "text": "Delhi",
+          "aliases": [
+            "National Capital Territory of Delhi",
+            "NCT of Delhi"
+          ]
+        },
+        {
+          "text": "Jammu and Kashmir",
+          "aliases": [
+            "Jammu & Kashmir",
+            "J&K"
+          ]
+        },
+        "Ladakh",
+        "Lakshadweep",
+        {
+          "text": "Puducherry",
+          "aliases": [
+            "Pondicherry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-eighth-schedule-languages",
+      "title": "Name any one of the 22 languages in the Eighth Schedule of the Indian Constitution",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Assamese",
+          "aliases": [
+            "Asamiya"
+          ]
+        },
+        {
+          "text": "Bengali",
+          "aliases": [
+            "Bangla"
+          ]
+        },
+        {
+          "text": "Bodo",
+          "aliases": [
+            "Boro"
+          ]
+        },
+        "Dogri",
+        {
+          "text": "Gujarati",
+          "aliases": [
+            "Gujrati"
+          ]
+        },
+        "Hindi",
+        {
+          "text": "Kannada",
+          "aliases": [
+            "Kanarese"
+          ]
+        },
+        {
+          "text": "Kashmiri",
+          "aliases": [
+            "Koshur",
+            "Kashur"
+          ]
+        },
+        {
+          "text": "Konkani",
+          "aliases": [
+            "Konknni"
+          ]
+        },
+        "Maithili",
+        "Malayalam",
+        {
+          "text": "Manipuri",
+          "aliases": [
+            "Meitei",
+            "Meithei"
+          ]
+        },
+        "Marathi",
+        "Nepali",
+        {
+          "text": "Odia",
+          "aliases": [
+            "Odiya",
+            "Oriya"
+          ]
+        },
+        {
+          "text": "Punjabi",
+          "aliases": [
+            "Panjabi"
+          ]
+        },
+        "Sanskrit",
+        {
+          "text": "Santali",
+          "aliases": [
+            "Santhali"
+          ]
+        },
+        "Sindhi",
+        "Tamil",
+        "Telugu",
+        "Urdu"
+      ]
+    },
+    {
+      "id": "india-northeastern-states",
+      "title": "Name any one of the eight states in Northeast India",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "Arunachal Pradesh",
+        "Assam",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Sikkim",
+        "Tripura"
+      ]
+    },
+    {
+      "id": "india-seven-sister-states",
+      "title": "Name any one of the Seven Sister States of India",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "Arunachal Pradesh",
+        "Assam",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Tripura"
+      ]
+    },
+    {
+      "id": "india-coastal-states",
+      "title": "Name any one of the nine Indian states with a sea coastline",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "Andhra Pradesh",
+        "Goa",
+        "Gujarat",
+        "Karnataka",
+        "Kerala",
+        "Maharashtra",
+        "Odisha",
+        "Tamil Nadu",
+        "West Bengal"
+      ]
+    },
+    {
+      "id": "india-west-coast-states",
+      "title": "Name any one of the five Indian states on the west coast",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "Gujarat",
+        "Maharashtra",
+        "Goa",
+        "Karnataka",
+        "Kerala"
+      ]
+    },
+    {
+      "id": "india-east-coast-states",
+      "title": "Name any one of the four Indian states on the east coast",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "West Bengal",
+        "Odisha",
+        "Andhra Pradesh",
+        "Tamil Nadu"
+      ]
+    },
+    {
+      "id": "india-nepal-border-states",
+      "title": "Name any one of the five Indian states that share a border with Nepal",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "Uttarakhand",
+        "Uttar Pradesh",
+        "Bihar",
+        "West Bengal",
+        "Sikkim"
+      ]
+    },
+    {
+      "id": "india-bangladesh-border-states",
+      "title": "Name any one of the five Indian states that share a border with Bangladesh",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "West Bengal",
+        "Assam",
+        "Meghalaya",
+        "Tripura",
+        "Mizoram"
+      ]
+    },
+    {
+      "id": "india-uts-with-legislative-assemblies",
+      "title": "Name any one of the three Union Territories of India with a Legislative Assembly",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        "Delhi",
+        "Jammu and Kashmir",
+        "Puducherry"
+      ]
+    },
+    {
+      "id": "india-classical-dance-forms-ccrt-list",
+      "title": "Name any one of the eight Indian classical dance forms listed by CCRT",
+      "topic": "Indian Culture",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Bharatanatyam",
+          "aliases": [
+            "Bharatha Natyam",
+            "Bharat Natyam"
+          ]
+        },
+        "Kathak",
+        "Kathakali",
+        "Kuchipudi",
+        "Manipuri",
+        {
+          "text": "Mohiniyattam",
+          "aliases": [
+            "Mohini Attam",
+            "Mohiniattam"
+          ]
+        },
+        {
+          "text": "Odissi",
+          "aliases": [
+            "Orissi"
+          ]
+        },
+        "Sattriya"
+      ]
+    },
+    {
+      "id": "pandavas-five-brothers",
+      "title": "Name any one of the five Pandava brothers",
+      "topic": "Indian Epics",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Yudhishthira",
+          "aliases": [
+            "Yudhisthira",
+            "Yudhishthir",
+            "Dharmaraja"
+          ]
+        },
+        {
+          "text": "Bhima",
+          "aliases": [
+            "Bheema",
+            "Bhim",
+            "Bheem",
+            "Bhimasena"
+          ]
+        },
+        {
+          "text": "Arjuna",
+          "aliases": [
+            "Arjun",
+            "Dhananjaya"
+          ]
+        },
+        {
+          "text": "Nakula",
+          "aliases": [
+            "Nakul"
+          ]
+        },
+        {
+          "text": "Sahadeva",
+          "aliases": [
+            "Sahadev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-vedas",
+      "title": "Name any one of the four Vedas",
+      "topic": "Indian Culture",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Rigveda",
+          "aliases": [
+            "Rig Veda",
+            "Rgveda",
+            "Rigved"
+          ]
+        },
+        {
+          "text": "Samaveda",
+          "aliases": [
+            "Sama Veda",
+            "Sam Ved"
+          ]
+        },
+        {
+          "text": "Yajurveda",
+          "aliases": [
+            "Yajur Veda",
+            "Yajur Ved"
+          ]
+        },
+        {
+          "text": "Atharvaveda",
+          "aliases": [
+            "Atharva Veda",
+            "Atharvan Veda",
+            "Atharva Ved"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indian-national-flag-colours",
+      "title": "Name any one of the four colours used in the Indian national flag",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Saffron",
+          "aliases": [
+            "Kesari",
+            "Bhagwa"
+          ]
+        },
+        {
+          "text": "White",
+          "aliases": [
+            "Safed",
+            "Shwet"
+          ]
+        },
+        {
+          "text": "India Green",
+          "aliases": [
+            "Indian Green",
+            "Bharat Green"
+          ]
+        },
+        {
+          "text": "Navy Blue",
+          "aliases": [
+            "Ashoka Chakra Blue",
+            "Ashok Chakra Blue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-traditional-indian-seasons",
+      "title": "Name any one of the six traditional seasons in the Hindu calendar",
+      "topic": "Indian Culture",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Vasanta",
+          "aliases": [
+            "Vasant"
+          ]
+        },
+        {
+          "text": "Grishma",
+          "aliases": [
+            "Grishm",
+            "Greeshma"
+          ]
+        },
+        {
+          "text": "Varsha",
+          "aliases": [
+            "Varshaa",
+            "Rainy season",
+            "Varsha Ritu",
+            "Monsoon season"
+          ]
+        },
+        {
+          "text": "Sharad",
+          "aliases": [
+            "Sharat"
+          ]
+        },
+        {
+          "text": "Hemanta",
+          "aliases": [
+            "Hemant"
+          ]
+        },
+        {
+          "text": "Shishira",
+          "aliases": [
+            "Shishir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-yugas",
+      "title": "Name any one of the four Yugas in Hindu tradition",
+      "topic": "Indian Culture",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Satya Yuga",
+          "aliases": [
+            "Krita Yuga",
+            "Satya",
+            "Satya Yug",
+            "Krita Yug"
+          ]
+        },
+        {
+          "text": "Treta Yuga",
+          "aliases": [
+            "Treta",
+            "Treta Yug"
+          ]
+        },
+        {
+          "text": "Dvapara Yuga",
+          "aliases": [
+            "Dwapara Yuga",
+            "Dvapara",
+            "Dvapara Yug",
+            "Dwapar Yug"
+          ]
+        },
+        {
+          "text": "Kali Yuga",
+          "aliases": [
+            "Kali",
+            "Kali Yug"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-ashramas",
+      "title": "Name any one of the four Ashramas in the traditional Hindu stages-of-life system",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Brahmacharya",
+          "aliases": [
+            "Brahmacharya Ashrama",
+            "Brahmacharya Ashram"
+          ]
+        },
+        {
+          "text": "Grihastha",
+          "aliases": [
+            "Grihastha Ashrama",
+            "Grihastha Ashram"
+          ]
+        },
+        {
+          "text": "Vanaprastha",
+          "aliases": [
+            "Vanaprastha Ashrama",
+            "Vanaprastha Ashram"
+          ]
+        },
+        {
+          "text": "Sannyasa",
+          "aliases": [
+            "Sanyasa",
+            "Sannyas",
+            "Sannyasa Ashrama",
+            "Sannyasa Ashram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-purusharthas",
+      "title": "Name any one of the four Purusharthas in Hindu philosophy",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        "Dharma",
+        "Artha",
+        {
+          "text": "Kama",
+          "aliases": [
+            "Kaama"
+          ]
+        },
+        {
+          "text": "Moksha",
+          "aliases": [
+            "Moksa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pancha-mahabhutas",
+      "title": "Name any one of the five elements in Pancha Mahabhuta",
+      "topic": "Indian Culture",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Prithvi",
+          "aliases": [
+            "Earth",
+            "Prithvi Tattva",
+            "Bhumi",
+            "Bhoomi",
+            "Land"
+          ]
+        },
+        {
+          "text": "Jala",
+          "aliases": [
+            "Apas",
+            "Water",
+            "Jal"
+          ]
+        },
+        {
+          "text": "Agni",
+          "aliases": [
+            "Tejas",
+            "Fire",
+            "Fire element"
+          ]
+        },
+        {
+          "text": "Vayu",
+          "aliases": [
+            "Air",
+            "Vaayu",
+            "Pavan",
+            "Wind"
+          ]
+        },
+        {
+          "text": "Akasha",
+          "aliases": [
+            "Akash",
+            "Space",
+            "Ether",
+            "Aakash",
+            "Sky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-sikh-takhts",
+      "title": "Name any one of the five Sikh Takhts",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Akal Takht",
+          "aliases": [
+            "Akaal Takht",
+            "Akal Takhat",
+            "Akal Takht Sahib"
+          ]
+        },
+        {
+          "text": "Takht Sri Keshgarh Sahib",
+          "aliases": [
+            "Takht Sri Kesgarh Sahib",
+            "Takhat Sri Keshgarh Sahib"
+          ]
+        },
+        {
+          "text": "Takht Sri Damdama Sahib",
+          "aliases": [
+            "Takht Damdama Sahib",
+            "Takhat Sri Damdama Sahib"
+          ]
+        },
+        {
+          "text": "Takht Sri Patna Sahib",
+          "aliases": [
+            "Takhat Sri Patna Sahib"
+          ]
+        },
+        {
+          "text": "Takht Sri Hazur Sahib",
+          "aliases": [
+            "Takht Sachkhand Sri Hazur Abchalnagar Sahib",
+            "Takhat Sri Hazur Sahib"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ten-human-sikh-gurus",
+      "title": "Name any one of the ten human Sikh Gurus",
+      "topic": "Indian Culture",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Guru Nanak Dev",
+          "aliases": [
+            "Guru Nanak",
+            "Guru Nanak Dev Ji",
+            "Baba Nanak"
+          ]
+        },
+        {
+          "text": "Guru Angad Dev",
+          "aliases": [
+            "Guru Angad",
+            "Guru Angad Dev Ji",
+            "Bhai Lehna"
+          ]
+        },
+        {
+          "text": "Guru Amar Das",
+          "aliases": [
+            "Guru Amar Das Ji",
+            "Guru Amardas"
+          ]
+        },
+        {
+          "text": "Guru Ram Das",
+          "aliases": [
+            "Guru Ram Das Ji",
+            "Guru Ramdas"
+          ]
+        },
+        {
+          "text": "Guru Arjan Dev",
+          "aliases": [
+            "Guru Arjan",
+            "Guru Arjan Dev Ji"
+          ]
+        },
+        {
+          "text": "Guru Hargobind",
+          "aliases": [
+            "Guru Hargobind Sahib",
+            "Guru Hargobind Ji"
+          ]
+        },
+        {
+          "text": "Guru Har Rai",
+          "aliases": [
+            "Guru Har Rai Ji"
+          ]
+        },
+        {
+          "text": "Guru Har Krishan",
+          "aliases": [
+            "Guru Harkrishan",
+            "Guru Har Kishan",
+            "Guru Har Krishan Ji"
+          ]
+        },
+        {
+          "text": "Guru Tegh Bahadur",
+          "aliases": [
+            "Guru Teg Bahadur",
+            "Guru Tegh Bahadur Ji"
+          ]
+        },
+        {
+          "text": "Guru Gobind Singh",
+          "aliases": [
+            "Guru Gobind Singh Ji",
+            "Gobind Rai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-sikh-ks",
+      "title": "Name any one of the Five Ks of Sikhism",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Kesh",
+          "aliases": [
+            "Kes",
+            "Kesh (uncut hair)"
+          ]
+        },
+        {
+          "text": "Kangha",
+          "aliases": [
+            "Kanga"
+          ]
+        },
+        {
+          "text": "Kara",
+          "aliases": [
+            "Karha"
+          ]
+        },
+        {
+          "text": "Kachera",
+          "aliases": [
+            "Kacchera",
+            "Kachhera",
+            "Kachha"
+          ]
+        },
+        {
+          "text": "Kirpan",
+          "aliases": [
+            "Kirpaan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chota-char-dham-shrines",
+      "title": "Name any one of the four shrines in Uttarakhand’s Chota Char Dham",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Yamunotri",
+          "aliases": [
+            "Yamunotri Dham"
+          ]
+        },
+        {
+          "text": "Gangotri",
+          "aliases": [
+            "Gangotri Dham"
+          ]
+        },
+        {
+          "text": "Kedarnath",
+          "aliases": [
+            "Kedarnath Dham"
+          ]
+        },
+        {
+          "text": "Badrinath",
+          "aliases": [
+            "Badrinath Dham",
+            "Badri Vishal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-buddhist-pilgrimage-sites",
+      "title": "Name any one of the four traditional Buddhist pilgrimage sites",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        "Lumbini",
+        {
+          "text": "Bodh Gaya",
+          "aliases": [
+            "Bodhgaya"
+          ]
+        },
+        {
+          "text": "Sarnath",
+          "aliases": [
+            "Isipatana",
+            "Rishipattana"
+          ]
+        },
+        {
+          "text": "Kushinagar",
+          "aliases": [
+            "Kusinagar",
+            "Kusinara"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-jewels-of-buddhism",
+      "title": "Name any one of the Three Jewels of Buddhism",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        "Buddha",
+        {
+          "text": "Dharma",
+          "aliases": [
+            "Dhamma"
+          ]
+        },
+        "Sangha"
+      ]
+    },
+    {
+      "id": "four-noble-truths",
+      "title": "Name any one of the Four Noble Truths in Buddhism",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Dukkha",
+          "aliases": [
+            "Suffering",
+            "Duhkha"
+          ]
+        },
+        {
+          "text": "Samudaya",
+          "aliases": [
+            "Origin of suffering"
+          ]
+        },
+        {
+          "text": "Nirodha",
+          "aliases": [
+            "Cessation of suffering"
+          ]
+        },
+        {
+          "text": "Magga",
+          "aliases": [
+            "Path to the cessation of suffering"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noble-eightfold-path",
+      "title": "Name any one of the eight parts of the Buddhist Noble Eightfold Path",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Right View",
+          "aliases": [
+            "Right Understanding",
+            "Samma Ditthi",
+            "Samyak Drishti"
+          ]
+        },
+        {
+          "text": "Right Intention",
+          "aliases": [
+            "Right Resolve",
+            "Samma Sankappa",
+            "Samyak Sankalpa"
+          ]
+        },
+        {
+          "text": "Right Speech",
+          "aliases": [
+            "Samma Vaca",
+            "Samyak Vach"
+          ]
+        },
+        {
+          "text": "Right Action",
+          "aliases": [
+            "Samma Kammanta",
+            "Samyak Karmanta"
+          ]
+        },
+        {
+          "text": "Right Livelihood",
+          "aliases": [
+            "Samma Ajiva",
+            "Samyak Ajivika"
+          ]
+        },
+        {
+          "text": "Right Effort",
+          "aliases": [
+            "Right Endeavour",
+            "Samma Vayama",
+            "Samyak Vyayama"
+          ]
+        },
+        {
+          "text": "Right Mindfulness",
+          "aliases": [
+            "Samma Sati",
+            "Samyak Smriti"
+          ]
+        },
+        {
+          "text": "Right Concentration",
+          "aliases": [
+            "Right Meditation",
+            "Samma Samadhi",
+            "Samyak Samadhi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-indian-armed-forces-services",
+      "title": "Name any one of the three services of the Indian Armed Forces",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Indian Army",
+          "aliases": [
+            "Army"
+          ]
+        },
+        {
+          "text": "Indian Navy",
+          "aliases": [
+            "Navy"
+          ]
+        },
+        {
+          "text": "Indian Air Force",
+          "aliases": [
+            "Air Force",
+            "IAF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-branches-of-government",
+      "title": "Name any one of the three branches of government in the basic civics model",
+      "topic": "Civics",
+      "difficulty": "easy",
+      "answers": [
+        "Legislature",
+        "Executive",
+        "Judiciary"
+      ]
+    }
+  ]
+}

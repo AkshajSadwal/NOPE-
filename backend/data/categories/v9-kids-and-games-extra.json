@@ -1,0 +1,259 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "doraemon-six-main-characters",
+      "title": "Name any one of these six main characters from Doraemon",
+      "topic": "Children’s TV",
+      "difficulty": "easy",
+      "answers": [
+        "Doraemon",
+        {
+          "text": "Nobita Nobi",
+          "aliases": [
+            "Nobita"
+          ]
+        },
+        {
+          "text": "Shizuka Minamoto",
+          "aliases": [
+            "Shizuka"
+          ]
+        },
+        {
+          "text": "Takeshi Goda",
+          "aliases": [
+            "Gian"
+          ]
+        },
+        {
+          "text": "Suneo Honekawa",
+          "aliases": [
+            "Suneo"
+          ]
+        },
+        "Dorami"
+      ]
+    },
+    {
+      "id": "eight-eevee-evolutions",
+      "title": "Name any one of the eight known evolutions of Eevee in Pokémon",
+      "topic": "Games and Cartoons",
+      "difficulty": "medium",
+      "answers": [
+        "Vaporeon",
+        "Jolteon",
+        "Flareon",
+        "Espeon",
+        "Umbreon",
+        "Leafeon",
+        "Glaceon",
+        "Sylveon"
+      ]
+    },
+    {
+      "id": "five-core-teen-titans-2003-team",
+      "title": "Name any one of the five core heroes in the 2003 Teen Titans animated series",
+      "topic": "Children’s TV",
+      "difficulty": "medium",
+      "answers": [
+        "Robin",
+        "Starfire",
+        "Raven",
+        "Cyborg",
+        "Beast Boy"
+      ]
+    },
+    {
+      "id": "four-nobita-school-friends-doraemon",
+      "title": "Name any one of the four school friends in Nobita’s main friend group in Doraemon",
+      "topic": "Children’s TV",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Shizuka Minamoto",
+          "aliases": [
+            "Shizuka"
+          ]
+        },
+        {
+          "text": "Takeshi Goda",
+          "aliases": [
+            "Gian"
+          ]
+        },
+        {
+          "text": "Suneo Honekawa",
+          "aliases": [
+            "Suneo"
+          ]
+        },
+        {
+          "text": "Hidetoshi Dekisugi",
+          "aliases": [
+            "Dekisugi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jetsons-four-jetson-family-members",
+      "title": "Name any one of the four members of the Jetson family",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "George Jetson",
+        "Jane Jetson",
+        "Judy Jetson",
+        "Elroy Jetson"
+      ]
+    },
+    {
+      "id": "mario-bros-core-duo",
+      "title": "Name either of the two main brothers in the Super Mario series",
+      "topic": "Games",
+      "difficulty": "easy",
+      "answers": [
+        "Mario",
+        "Luigi"
+      ]
+    },
+    {
+      "id": "mickeys-sensational-six",
+      "title": "Name any one of the six characters known as Mickey’s Sensational Six",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Mickey Mouse",
+        "Minnie Mouse",
+        "Donald Duck",
+        "Daisy Duck",
+        "Goofy",
+        "Pluto"
+      ]
+    },
+    {
+      "id": "my-little-pony-mane-six",
+      "title": "Name any one of the six ponies known as the Mane Six in My Little Pony: Friendship Is Magic",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Twilight Sparkle",
+        "Rainbow Dash",
+        "Pinkie Pie",
+        "Rarity",
+        "Applejack",
+        "Fluttershy"
+      ]
+    },
+    {
+      "id": "oggy-and-cockroaches-five-main-rivals",
+      "title": "Name any one of Oggy, Jack or the three cockroaches in Oggy and the Cockroaches",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Oggy",
+        "Jack",
+        "Joey",
+        "Dee Dee",
+        "Marky"
+      ]
+    },
+    {
+      "id": "seven-dragon-balls-by-star-count",
+      "title": "Name any one of the seven Dragon Balls by its star count in Dragon Ball",
+      "topic": "Games and Cartoons",
+      "difficulty": "medium",
+      "answers": [
+        "One-Star Dragon Ball",
+        "Two-Star Dragon Ball",
+        "Three-Star Dragon Ball",
+        "Four-Star Dragon Ball",
+        "Five-Star Dragon Ball",
+        "Six-Star Dragon Ball",
+        "Seven-Star Dragon Ball"
+      ]
+    },
+    {
+      "id": "shinchan-four-nobi-family-members",
+      "title": "Name any one of the four members of Shinchan’s immediate Nohara family",
+      "topic": "Children’s TV",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Shinnosuke Nohara",
+          "aliases": [
+            "Shinchan"
+          ]
+        },
+        {
+          "text": "Misae Nohara",
+          "aliases": [
+            "Misae"
+          ]
+        },
+        {
+          "text": "Hiroshi Nohara",
+          "aliases": [
+            "Hiroshi"
+          ]
+        },
+        {
+          "text": "Himawari Nohara",
+          "aliases": [
+            "Himawari"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spongebob-six-central-characters",
+      "title": "Name any one of these six central characters from SpongeBob SquarePants",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "SpongeBob SquarePants",
+        "Patrick Star",
+        "Squidward Tentacles",
+        "Sandy Cheeks",
+        "Mr. Krabs",
+        "Plankton"
+      ]
+    },
+    {
+      "id": "ten-original-ben-10-alien-forms",
+      "title": "Name any one of Ben Tennyson’s ten original alien forms in the first Ben 10 series",
+      "topic": "Children’s TV",
+      "difficulty": "medium",
+      "answers": [
+        "Heatblast",
+        "Wildmutt",
+        "Diamondhead",
+        "XLR8",
+        "Grey Matter",
+        "Four Arms",
+        "Stinkfly",
+        "Ripjaws",
+        "Upgrade",
+        "Ghostfreak"
+      ]
+    },
+    {
+      "id": "winnie-pooh-nine-classic-characters",
+      "title": "Name any one of these nine classic characters from Winnie-the-Pooh stories",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Winnie-the-Pooh",
+        "Piglet",
+        "Tigger",
+        "Eeyore",
+        "Rabbit",
+        "Kanga",
+        "Roo",
+        "Owl",
+        "Christopher Robin"
+      ]
+    }
+  ]
+}

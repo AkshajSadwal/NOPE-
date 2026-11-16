@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Rooms } from "../game/rooms.js";
 import { limiter, verify } from "../../shared/security.js";
 import { frontendOrigin } from "../../shared/origins.js";
+import { MAX_ANSWER_LENGTH } from "../../shared/answers.js";
 
 const cap = z.int().min(2).max(20);
 const id = z.string().max(80).min(1);
@@ -11,15 +12,17 @@ const room = z.object({ roomId: id });
 const round = z.object({ roundId: id });
 const commands = {
   join: z.discriminatedUnion("mode", [
-    z.object({ mode: z.literal("public") }),
+    z.object({ mode: z.literal("public"), code: z.string().trim().toUpperCase().regex(/^[A-F0-9]{8}$/u).optional() }),
     z.object({ mode: z.literal("create"), capacity: cap }),
     z.object({ mode: z.literal("private"), code: z.string().trim().toUpperCase().regex(/^[A-F0-9]{8}$/u) }),
   ]),
   leave: room,
+  returnLobby: room,
+  requeue: room,
   vote: room.extend({ yes: z.boolean(), generation: z.int().nonnegative() }),
   start: room,
   capacity: room.extend({ capacity: cap }),
-  draft: round.extend({ seq: z.int().positive().max(2_000_000), text: z.string().max(96).regex(/^[^\p{Cc}\p{Cf}]*$/u) }),
+  draft: round.extend({ seq: z.int().positive().max(2_000_000), text: z.string().max(MAX_ANSWER_LENGTH).regex(/^[^\p{Cc}\p{Cf}]*$/u) }),
   assist: round,
   ballot: round.extend({ stage: z.enum(["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"]), value: z.union([z.int(), id]) }),
 };
@@ -63,6 +66,8 @@ export function realtime(http, { clock, settings, catalog, audit }) {
     const current = rooms.members.get(id);
     if (!current || (data.roomId && current.id !== data.roomId)) return { error: "STALE_ROOM" };
     if (name === "leave") return rooms.leave(id, data.roomId);
+    if (name === "returnLobby") return rooms.returnToLobby(id, data.roomId);
+    if (name === "requeue") return rooms.requeue(id, data.roomId, identity);
     if (name === "vote") {
       current.advance();
       if (current.generation !== data.generation) {

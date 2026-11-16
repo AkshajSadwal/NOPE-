@@ -1,0 +1,575 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "twelve-pairs-cranial-nerves",
+      "title": "Name any one of these twelve pairs of cranial nerves",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Olfactory nerve",
+          "aliases": [
+            "Cranial nerve I",
+            "CN I"
+          ]
+        },
+        {
+          "text": "Optic nerve",
+          "aliases": [
+            "Cranial nerve II",
+            "CN II"
+          ]
+        },
+        {
+          "text": "Oculomotor nerve",
+          "aliases": [
+            "Cranial nerve III",
+            "CN III"
+          ]
+        },
+        {
+          "text": "Trochlear nerve",
+          "aliases": [
+            "Cranial nerve IV",
+            "CN IV"
+          ]
+        },
+        {
+          "text": "Trigeminal nerve",
+          "aliases": [
+            "Cranial nerve V",
+            "CN V"
+          ]
+        },
+        {
+          "text": "Abducens nerve",
+          "aliases": [
+            "Cranial nerve VI",
+            "CN VI"
+          ]
+        },
+        {
+          "text": "Facial nerve",
+          "aliases": [
+            "Cranial nerve VII",
+            "CN VII"
+          ]
+        },
+        {
+          "text": "Vestibulocochlear nerve",
+          "aliases": [
+            "Auditory nerve",
+            "Cranial nerve VIII",
+            "CN VIII"
+          ]
+        },
+        {
+          "text": "Glossopharyngeal nerve",
+          "aliases": [
+            "Cranial nerve IX",
+            "CN IX"
+          ]
+        },
+        {
+          "text": "Vagus nerve",
+          "aliases": [
+            "Cranial nerve X",
+            "CN X"
+          ]
+        },
+        {
+          "text": "Accessory nerve",
+          "aliases": [
+            "Spinal accessory nerve",
+            "Cranial nerve XI",
+            "CN XI"
+          ]
+        },
+        {
+          "text": "Hypoglossal nerve",
+          "aliases": [
+            "Cranial nerve XII",
+            "CN XII"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-regions-vertebral-column",
+      "title": "Name any one of these five regions of the human vertebral column",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Cervical",
+        "Thoracic",
+        "Lumbar",
+        "Sacral",
+        "Coccygeal"
+      ]
+    },
+    {
+      "id": "six-synovial-joint-types",
+      "title": "Name any one of these six types of synovial joint",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Plane joint",
+          "aliases": [
+            "Gliding joint"
+          ]
+        },
+        "Hinge joint",
+        "Pivot joint",
+        {
+          "text": "Condyloid joint",
+          "aliases": [
+            "Ellipsoid joint"
+          ]
+        },
+        "Saddle joint",
+        {
+          "text": "Ball-and-socket joint",
+          "aliases": [
+            "Spheroidal joint"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-meninges",
+      "title": "Name any one of these three membranes covering the brain and spinal cord",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Dura mater",
+        {
+          "text": "Arachnoid mater",
+          "aliases": [
+            "Arachnoid"
+          ]
+        },
+        "Pia mater"
+      ]
+    },
+    {
+      "id": "three-major-salivary-glands",
+      "title": "Name any one of these three pairs of major salivary glands",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Parotid glands",
+          "aliases": [
+            "Parotid"
+          ]
+        },
+        {
+          "text": "Submandibular glands",
+          "aliases": [
+            "Submandibular"
+          ]
+        },
+        {
+          "text": "Sublingual glands",
+          "aliases": [
+            "Sublingual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-heart-valves",
+      "title": "Name any one of these four valves of the human heart",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Tricuspid valve",
+        {
+          "text": "Pulmonary valve",
+          "aliases": [
+            "Pulmonic valve"
+          ]
+        },
+        {
+          "text": "Mitral valve",
+          "aliases": [
+            "Bicuspid valve"
+          ]
+        },
+        "Aortic valve"
+      ]
+    },
+    {
+      "id": "five-lobes-human-lungs",
+      "title": "Name any one of these five lobes of the two human lungs together",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Right upper lobe",
+        "Right middle lobe",
+        "Right lower lobe",
+        "Left upper lobe",
+        "Left lower lobe"
+      ]
+    },
+    {
+      "id": "four-main-urinary-system-organs",
+      "title": "Name any one of these four main organs of the human urinary system",
+      "topic": "Human Body",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Kidneys",
+          "aliases": [
+            "Kidney"
+          ]
+        },
+        {
+          "text": "Ureters",
+          "aliases": [
+            "Ureter"
+          ]
+        },
+        {
+          "text": "Urinary bladder",
+          "aliases": [
+            "Bladder"
+          ]
+        },
+        "Urethra"
+      ]
+    },
+    {
+      "id": "five-groups-spinal-nerves",
+      "title": "Name any one of these five groups of spinal nerves",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Cervical nerves",
+        "Thoracic nerves",
+        "Lumbar nerves",
+        "Sacral nerves",
+        "Coccygeal nerve"
+      ]
+    },
+    {
+      "id": "three-regions-of-pharynx",
+      "title": "Name any one of these three regions of the human pharynx",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Nasopharynx",
+        "Oropharynx",
+        {
+          "text": "Laryngopharynx",
+          "aliases": [
+            "Hypopharynx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-parathyroid-glands-location-set",
+      "title": "Name any one of these four small parathyroid glands typically found in the human body",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Right superior parathyroid gland",
+        "Left superior parathyroid gland",
+        "Right inferior parathyroid gland",
+        "Left inferior parathyroid gland"
+      ]
+    },
+    {
+      "id": "four-parts-of-large-intestine-school-model",
+      "title": "Name any one of these four main parts of the large intestine in a basic anatomy model",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Cecum",
+          "aliases": [
+            "Caecum"
+          ]
+        },
+        "Colon",
+        "Rectum",
+        "Anal canal"
+      ]
+    },
+    {
+      "id": "three-layers-of-the-heart-wall",
+      "title": "Name any one of these three layers of the heart wall",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Endocardium",
+        "Myocardium",
+        "Epicardium"
+      ]
+    },
+    {
+      "id": "two-autonomic-nervous-system-divisions",
+      "title": "Name any one of these two main divisions of the autonomic nervous system in the standard school model",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Sympathetic division",
+        "Parasympathetic division"
+      ]
+    },
+    {
+      "id": "three-main-types-of-white-blood-cell-granulocytes",
+      "title": "Name any one of these three granulocyte types among white blood cells",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Neutrophils",
+        "Eosinophils",
+        "Basophils"
+      ]
+    },
+    {
+      "id": "three-types-of-human-bone-cells",
+      "title": "Name any one of these three main bone-cell types in basic anatomy",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Osteoblasts",
+        "Osteocytes",
+        "Osteoclasts"
+      ]
+    },
+    {
+      "id": "five-major-white-blood-cell-types",
+      "title": "Name any one of these five major types of white blood cell",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Neutrophils",
+          "aliases": [
+            "Neutrophil"
+          ]
+        },
+        {
+          "text": "Eosinophils",
+          "aliases": [
+            "Eosinophil"
+          ]
+        },
+        {
+          "text": "Basophils",
+          "aliases": [
+            "Basophil"
+          ]
+        },
+        {
+          "text": "Lymphocytes",
+          "aliases": [
+            "Lymphocyte"
+          ]
+        },
+        {
+          "text": "Monocytes",
+          "aliases": [
+            "Monocyte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-major-human-body-cavities",
+      "title": "Name any one of these four major body cavities in the standard anatomy model",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Cranial cavity",
+        {
+          "text": "Vertebral cavity",
+          "aliases": [
+            "Spinal cavity"
+          ]
+        },
+        "Thoracic cavity",
+        "Abdominopelvic cavity"
+      ]
+    },
+    {
+      "id": "three-anatomical-planes-human-body",
+      "title": "Name any one of these three standard anatomical planes used to divide the human body",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sagittal plane",
+          "aliases": [
+            "Median plane when exactly midline"
+          ]
+        },
+        {
+          "text": "Frontal plane",
+          "aliases": [
+            "Coronal plane"
+          ]
+        },
+        {
+          "text": "Transverse plane",
+          "aliases": [
+            "Horizontal plane",
+            "Axial plane"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-basic-processes-of-digestion",
+      "title": "Name any one of these four basic processes in the school-level model of human digestion",
+      "topic": "Human Body",
+      "difficulty": "easy",
+      "answers": [
+        "Ingestion",
+        "Digestion",
+        "Absorption",
+        {
+          "text": "Elimination",
+          "aliases": [
+            "Egestion",
+            "Defecation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-bone-shapes-openstax",
+      "title": "Name any one of these five bone shape classes in the standard anatomy classification",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Long bones",
+          "aliases": [
+            "Long bone"
+          ]
+        },
+        {
+          "text": "Short bones",
+          "aliases": [
+            "Short bone"
+          ]
+        },
+        {
+          "text": "Flat bones",
+          "aliases": [
+            "Flat bone"
+          ]
+        },
+        {
+          "text": "Irregular bones",
+          "aliases": [
+            "Irregular bone"
+          ]
+        },
+        {
+          "text": "Sesamoid bones",
+          "aliases": [
+            "Sesamoid bone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-paranasal-sinus-groups",
+      "title": "Name any one of these four paired paranasal sinus groups in human anatomy",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Frontal sinuses",
+          "aliases": [
+            "Frontal sinus"
+          ]
+        },
+        {
+          "text": "Ethmoid sinuses",
+          "aliases": [
+            "Ethmoid air cells"
+          ]
+        },
+        {
+          "text": "Sphenoid sinuses",
+          "aliases": [
+            "Sphenoid sinus"
+          ]
+        },
+        {
+          "text": "Maxillary sinuses",
+          "aliases": [
+            "Maxillary sinus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-major-cns-glial-cell-types",
+      "title": "Name any one of these four major glial cell types in the central nervous system",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Astrocytes",
+          "aliases": [
+            "Astrocyte"
+          ]
+        },
+        {
+          "text": "Oligodendrocytes",
+          "aliases": [
+            "Oligodendrocyte"
+          ]
+        },
+        {
+          "text": "Microglia",
+          "aliases": [
+            "Microglial cells"
+          ]
+        },
+        {
+          "text": "Ependymal cells",
+          "aliases": [
+            "Ependymocytes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-layers-gastrointestinal-tract-wall",
+      "title": "Name any one of these four basic layers of the gastrointestinal tract wall",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Mucosa",
+          "aliases": [
+            "Mucous membrane"
+          ]
+        },
+        "Submucosa",
+        {
+          "text": "Muscularis externa",
+          "aliases": [
+            "Muscular layer"
+          ]
+        },
+        {
+          "text": "Serosa",
+          "aliases": [
+            "Adventitia"
+          ]
+        }
+      ]
+    }
+  ]
+}

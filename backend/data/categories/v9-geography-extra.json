@@ -1,0 +1,241 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-arab-maghreb-union-members",
+      "title": "Name any one of the five member countries of the Arab Maghreb Union",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Algeria",
+        "Libya",
+        "Mauritania",
+        "Morocco",
+        "Tunisia"
+      ]
+    },
+    {
+      "id": "five-asean-founding-countries",
+      "title": "Name any one of the five countries that founded ASEAN in 1967",
+      "topic": "History and Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Indonesia",
+        "Malaysia",
+        "Philippines",
+        "Singapore",
+        "Thailand"
+      ]
+    },
+    {
+      "id": "five-brics-countries-original-acronym",
+      "title": "Name any one of the five countries represented by the BRICS acronym after South Africa joined in 2010",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Brazil",
+        "Russia",
+        "India",
+        "China",
+        "South Africa"
+      ]
+    },
+    {
+      "id": "five-five-eyes-countries",
+      "title": "Name any one of the five countries in the Five Eyes intelligence-sharing partnership",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Australia",
+        "Canada",
+        "New Zealand",
+        "United Kingdom",
+        "United States"
+      ]
+    },
+    {
+      "id": "five-opec-founding-members-1960",
+      "title": "Name any one of the five countries that founded OPEC in 1960",
+      "topic": "History and Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Iran",
+        "Iraq",
+        "Kuwait",
+        "Saudi Arabia",
+        "Venezuela"
+      ]
+    },
+    {
+      "id": "four-efta-member-countries",
+      "title": "Name any one of the four member countries of the European Free Trade Association",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Iceland",
+        "Liechtenstein",
+        "Norway",
+        "Switzerland"
+      ]
+    },
+    {
+      "id": "four-national-capitals-on-danube",
+      "title": "Name any one of the four national capitals located on the River Danube",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Vienna",
+        "Bratislava",
+        "Budapest",
+        "Belgrade"
+      ]
+    },
+    {
+      "id": "four-official-languages-singapore",
+      "title": "Name any one of the four official languages of Singapore",
+      "topic": "Geography and Languages",
+      "difficulty": "medium",
+      "answers": [
+        "English",
+        {
+          "text": "Mandarin Chinese",
+          "aliases": [
+            "Mandarin"
+          ]
+        },
+        "Malay",
+        "Tamil"
+      ]
+    },
+    {
+      "id": "four-official-languages-switzerland",
+      "title": "Name any one of the four national languages of Switzerland",
+      "topic": "Geography and Languages",
+      "difficulty": "medium",
+      "answers": [
+        "German",
+        "French",
+        "Italian",
+        "Romansh"
+      ]
+    },
+    {
+      "id": "four-us-states-border-mexico",
+      "title": "Name any one of the four US states that share a land border with Mexico",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "California",
+        "Arizona",
+        "New Mexico",
+        "Texas"
+      ]
+    },
+    {
+      "id": "seven-arab-league-founding-members-1945",
+      "title": "Name any one of the seven founding members of the Arab League in 1945",
+      "topic": "History and Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Egypt",
+        "Iraq",
+        {
+          "text": "Jordan",
+          "aliases": [
+            "Transjordan"
+          ]
+        },
+        "Lebanon",
+        "Saudi Arabia",
+        "Syria",
+        "Yemen"
+      ]
+    },
+    {
+      "id": "seven-saarc-founding-members-1985",
+      "title": "Name any one of the seven countries that founded SAARC in 1985",
+      "topic": "History and Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Bangladesh",
+        "Bhutan",
+        "India",
+        "Maldives",
+        "Nepal",
+        "Pakistan",
+        "Sri Lanka"
+      ]
+    },
+    {
+      "id": "thirty-two-nato-member-countries-2026",
+      "title": "Name any one of the 32 countries that are NATO members in 2026",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Albania",
+        "Belgium",
+        "Bulgaria",
+        "Canada",
+        "Croatia",
+        "Czechia",
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Iceland",
+        "Italy",
+        "Latvia",
+        "Lithuania",
+        "Luxembourg",
+        "Montenegro",
+        "North Macedonia",
+        "Norway",
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Slovakia",
+        "Slovenia",
+        "Spain",
+        "Sweden",
+        "Netherlands",
+        "Türkiye",
+        "United Kingdom",
+        "United States"
+      ]
+    },
+    {
+      "id": "three-official-languages-belgium",
+      "title": "Name any one of the three official languages of Belgium",
+      "topic": "Geography and Languages",
+      "difficulty": "medium",
+      "answers": [
+        "Dutch",
+        "French",
+        "German"
+      ]
+    },
+    {
+      "id": "twelve-nato-founding-members-1949",
+      "title": "Name any one of the twelve countries that founded NATO in 1949",
+      "topic": "History and Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Belgium",
+        "Canada",
+        "Denmark",
+        "France",
+        "Iceland",
+        "Italy",
+        "Luxembourg",
+        "Netherlands",
+        "Norway",
+        "Portugal",
+        "United Kingdom",
+        "United States"
+      ]
+    }
+  ]
+}

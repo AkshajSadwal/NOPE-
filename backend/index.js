@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { loadEnvironment, requireSecret } from "../shared/environment.js";
+import { loadVoices } from "./server/voices.js";
 
 loadEnvironment();
 requireSecret("SOCKET_SECRET");
@@ -9,8 +10,14 @@ const [{ defaults }, { loadCatalog }, { createAudit }, { realtime }] = await Pro
 const hostname = process.env.BACKEND_HOST || "localhost";
 const port = Number(process.env.BACKEND_PORT || 3001);
 const catalog = loadCatalog(defaults);
+const { events } = await import("./game/events.js");
+const voices = loadVoices(events);
+if (voices.unmatched.length || voices.missing.length) {
+  console.warn("Announcement voices", { unmatched: voices.unmatched, missing: voices.missing });
+}
 const log = await createAudit();
 const http = createServer((request, response) => {
+  if (voices.serve(request, response)) return;
   if (request.method === "GET" && request.url === "/health") {
     response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }).end('{"status":"ok"}');
     return;
@@ -23,7 +30,7 @@ const clock = {
   set: (fn, ms) => setTimeout(fn, ms),
   clear: (timer) => clearTimeout(timer),
 };
-const { rooms, io } = realtime(http, { clock, settings: defaults, catalog, audit: log.audit });
+const { rooms, io } = realtime(http, { clock, settings: { ...defaults, voices }, catalog, audit: log.audit });
 http.on("error", (error) => {
   console.error("Backend listener failed", error.code ?? error.name);
   process.exit(1);

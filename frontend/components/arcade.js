@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Crosshair, Hash, Radio, Settings2, Shield, Swords, UserRound, Users, X, Zap } from "lucide-react";
 import { Account } from "./account";
 import { Arena } from "./arena";
 import { Lobby } from "./lobby";
 import { message } from "./messages";
 import { useLive } from "../hooks/use-live";
+import { Robot } from "./robot";
 
 const seats = Array.from({ length: 19 }, (_, i) => i + 2);
 
-function Home({ busy, join, invite }) {
+function Home({ busy, join, invite, reduced }) {
   const [create, setCreate] = useState(false);
   return <div className="home">
     <section className="hero">
@@ -25,6 +26,7 @@ function Home({ busy, join, invite }) {
       </div>
     </section>
     <section className="play-rail" aria-label="Play Word Survival">
+      <div className="mascot-welcome"><Robot className="home-robot" mode="idle" reduced={reduced} /><p>Your host. Your rival.<span>Try to outthink me.</span></p></div>
       <div className="rail-heading"><h2>Play</h2><span className="muted">Guest play available</span></div>
       <button className="quick" disabled={busy} onClick={() => join({ mode: "public" })}>
         <span className="quick-icon"><Zap size={27} fill="currentColor" /></span>
@@ -56,6 +58,8 @@ export default function Arcade() {
   const [page, setPage] = useState("home");
   const [info, setInfo] = useState({ loading: true, user: null, accounts: false, google: false });
   const [invite, setInvite] = useState("");
+  const [autoInvite, setAutoInvite] = useState(null);
+  const autoJoinAttempted = useRef(false);
   const [busy, setBusy] = useState(false);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -64,7 +68,11 @@ export default function Arcade() {
       if (stop.signal.aborted) return;
       setReduced(localStorage.getItem("ws-reduced-motion") === "true");
       const query = new URLSearchParams(location.search);
-      setInvite(query.get("room")?.toUpperCase().slice(0, 8) ?? "");
+      const code = query.get("room")?.trim().toUpperCase() ?? "";
+      if (/^[A-F0-9]{8}$/u.test(code)) {
+        setInvite(code);
+        setAutoInvite({ code, mode: query.get("join") === "public" ? "public" : "private" });
+      }
       if (query.has("error")) { setPage("account"); setError("ACCOUNT_UNAVAILABLE"); }
     });
     fetch("/api/identity", { signal: stop.signal }).then((response) => response.json())
@@ -83,8 +91,27 @@ export default function Arcade() {
     try {
       const result = await issue("join", payload);
       if (!result.error) setPage("home");
+      return result;
     } finally { setBusy(false); }
   }
+  // A room invite should join immediately without a second click. Run at most
+  // once per page navigation, even if the socket publishes a new room state.
+  useEffect(() => {
+    if (!autoInvite || autoJoinAttempted.current || room) return;
+    autoJoinAttempted.current = true;
+    join(autoInvite).then((result) => {
+      setAutoInvite(null);
+      if (!result?.error) {
+        setInvite("");
+        const url = new URL(window.location.href);
+        url.searchParams.delete("room");
+        if (url.searchParams.get("join") === "public") url.searchParams.delete("join");
+        window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+      }
+    });
+    // The invite code is the only trigger; state changes must never retry a join.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoInvite]);
   function toggleMotion(event) {
     const enabled = event.target.checked;
     setReduced(enabled);
@@ -118,7 +145,7 @@ export default function Arcade() {
         {room.match ? <Arena key={room.match.id} {...{ room, connection, issue, reduced }} online={status === "online"} />
           : <Lobby key={room.id} {...{ room, issue, reduced }} online={status === "online"} />}
       </div>}
-      {!room && page === "home" && <Home busy={busy || status === "connecting"} {...{ join, invite }} />}
+      {!room && page === "home" && <Home busy={busy || status === "connecting"} {...{ join, invite, reduced }} />}
     </main>
     <footer><span>WORD SURVIVAL</span><span><Radio size={14} /> {status === "online" ? "Connected" : status === "connecting" ? "Connecting" : "Real-time multiplayer"}</span></footer>
   </div>;

@@ -1,0 +1,584 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-major-plant-hormones-school-list",
+      "title": "Name any one of the five major plant hormones taught in school biology",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Auxin",
+        "Gibberellin",
+        "Cytokinin",
+        "Abscisic acid",
+        "Ethylene"
+      ]
+    },
+    {
+      "id": "four-basic-arthropod-groups-school-classification",
+      "title": "Name any one of the four major arthropod groups commonly introduced in school biology",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Insects",
+        "Arachnids",
+        "Crustaceans",
+        "Myriapods"
+      ]
+    },
+    {
+      "id": "four-common-chemical-reaction-patterns",
+      "title": "Name any one of the four common reaction patterns taught in introductory school chemistry",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Combination reaction",
+        "Decomposition reaction",
+        {
+          "text": "Single-displacement reaction",
+          "aliases": [
+            "Single-replacement reaction"
+          ]
+        },
+        {
+          "text": "Double-displacement reaction",
+          "aliases": [
+            "Double-replacement reaction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-earth-system-spheres",
+      "title": "Name any one of the four major Earth-system spheres taught in geography",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Atmosphere",
+        "Hydrosphere",
+        "Geosphere",
+        "Biosphere"
+      ]
+    },
+    {
+      "id": "four-intermolecular-force-types-intro-chemistry",
+      "title": "Name any one of the four common intermolecular attractions in introductory chemistry",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "London dispersion forces",
+        "Dipole-dipole forces",
+        "Hydrogen bonding",
+        "Ion-dipole forces"
+      ]
+    },
+    {
+      "id": "four-laws-of-thermodynamics",
+      "title": "Name any one of the four laws of thermodynamics",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Zeroth law of thermodynamics",
+        "First law of thermodynamics",
+        "Second law of thermodynamics",
+        "Third law of thermodynamics"
+      ]
+    },
+    {
+      "id": "four-layers-of-tropical-rainforest",
+      "title": "Name any one of the four layers in the basic tropical-rainforest structure model",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Emergent layer",
+        "Canopy layer",
+        "Understory layer",
+        {
+          "text": "Forest floor",
+          "aliases": [
+            "Ground layer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-precipitation-types-school",
+      "title": "Name any one of the four common forms of precipitation taught in school geography",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Rain",
+        "Snow",
+        "Sleet",
+        "Hail"
+      ]
+    },
+    {
+      "id": "four-quantum-numbers",
+      "title": "Name any one of the four quantum numbers used to describe an electron in an atom",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Principal quantum number",
+          "aliases": [
+            "n"
+          ]
+        },
+        {
+          "text": "Azimuthal quantum number",
+          "aliases": [
+            "Angular momentum quantum number",
+            "l"
+          ]
+        },
+        {
+          "text": "Magnetic quantum number",
+          "aliases": [
+            "m_l"
+          ]
+        },
+        {
+          "text": "Spin quantum number",
+          "aliases": [
+            "m_s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-river-erosion-processes",
+      "title": "Name any one of the four main river-erosion processes taught in geography",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Hydraulic action",
+        "Abrasion",
+        "Attrition",
+        {
+          "text": "Solution",
+          "aliases": [
+            "Corrosion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-river-transport-processes",
+      "title": "Name any one of the four ways a river transports its load",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Traction",
+        "Saltation",
+        "Suspension",
+        "Solution"
+      ]
+    },
+    {
+      "id": "four-soil-horizons-simple-profile",
+      "title": "Name any one of the four main soil horizons in a simplified O-A-B-C soil profile",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "O horizon",
+        "A horizon",
+        "B horizon",
+        "C horizon"
+      ]
+    },
+    {
+      "id": "seven-crystal-systems",
+      "title": "Name any one of the seven crystal systems used in crystallography",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Triclinic",
+        "Monoclinic",
+        "Orthorhombic",
+        "Tetragonal",
+        "Trigonal",
+        "Hexagonal",
+        "Cubic"
+      ]
+    },
+    {
+      "id": "seven-life-processes-mrs-gren",
+      "title": "Name any one of the seven life processes in the MRS GREN school-science mnemonic",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Movement",
+        "Respiration",
+        "Sensitivity",
+        "Growth",
+        "Reproduction",
+        "Excretion",
+        "Nutrition"
+      ]
+    },
+    {
+      "id": "six-lepton-types",
+      "title": "Name any one of the six types of lepton in the Standard Model of particle physics",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Electron",
+        "Muon",
+        "Tau",
+        "Electron neutrino",
+        "Muon neutrino",
+        "Tau neutrino"
+      ]
+    },
+    {
+      "id": "six-quark-flavours",
+      "title": "Name any one of the six flavours of quark in particle physics",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Up quark",
+        "Down quark",
+        "Charm quark",
+        "Strange quark",
+        "Top quark",
+        "Bottom quark"
+      ]
+    },
+    {
+      "id": "three-acid-base-theories",
+      "title": "Name any one of the three major acid–base theories taught in chemistry",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Arrhenius theory",
+          "aliases": [
+            "Arrhenius acid–base theory"
+          ]
+        },
+        {
+          "text": "Brønsted–Lowry theory",
+          "aliases": [
+            "Bronsted-Lowry theory"
+          ]
+        },
+        {
+          "text": "Lewis theory",
+          "aliases": [
+            "Lewis acid–base theory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-commonly-taught-carbon-isotopes",
+      "title": "Name any one of the three commonly taught isotopes of carbon",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Carbon-12",
+          "aliases": [
+            "¹²C"
+          ]
+        },
+        {
+          "text": "Carbon-13",
+          "aliases": [
+            "¹³C"
+          ]
+        },
+        {
+          "text": "Carbon-14",
+          "aliases": [
+            "¹⁴C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-ecological-trophic-groups",
+      "title": "Name any one of the three main trophic groups in a simple food-chain model",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Producers",
+        "Consumers",
+        "Decomposers"
+      ]
+    },
+    {
+      "id": "three-electric-charge-states",
+      "title": "Name any one of the three possible electric-charge states of an object",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Positive",
+        "Negative",
+        "Neutral"
+      ]
+    },
+    {
+      "id": "three-fish-groups-by-skeleton",
+      "title": "Name any one of the three major fish groups classified by their skeleton",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Jawless fish",
+        "Cartilaginous fish",
+        "Bony fish"
+      ]
+    },
+    {
+      "id": "three-fossil-fuel-types",
+      "title": "Name any one of the three main fossil fuels",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Coal",
+        "Petroleum",
+        "Natural gas"
+      ]
+    },
+    {
+      "id": "three-hydrogen-isotopes",
+      "title": "Name any one of the three commonly named isotopes of hydrogen",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Protium",
+          "aliases": [
+            "Hydrogen-1",
+            "¹H"
+          ]
+        },
+        {
+          "text": "Deuterium",
+          "aliases": [
+            "Hydrogen-2",
+            "²H"
+          ]
+        },
+        {
+          "text": "Tritium",
+          "aliases": [
+            "Hydrogen-3",
+            "³H"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-kepler-laws",
+      "title": "Name any one of Kepler’s three laws of planetary motion",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Law of orbits",
+        "Law of areas",
+        "Law of periods"
+      ]
+    },
+    {
+      "id": "three-leaf-arrangement-patterns",
+      "title": "Name any one of the three basic leaf-arrangement patterns on a plant stem",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Alternate",
+        "Opposite",
+        "Whorled"
+      ]
+    },
+    {
+      "id": "three-leaf-venation-patterns-school",
+      "title": "Name any one of the three common leaf-venation patterns taught in basic botany",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Parallel venation",
+        "Pinnate venation",
+        "Palmate venation"
+      ]
+    },
+    {
+      "id": "three-levels-of-biodiversity",
+      "title": "Name any one of the three levels of biodiversity",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Genetic diversity",
+        "Species diversity",
+        "Ecosystem diversity"
+      ]
+    },
+    {
+      "id": "three-major-aquatic-ecosystem-types",
+      "title": "Name any one of the three broad aquatic ecosystem types in a basic school classification",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Freshwater ecosystem",
+        "Marine ecosystem",
+        "Estuarine ecosystem"
+      ]
+    },
+    {
+      "id": "three-meristem-types-by-location",
+      "title": "Name any one of the three types of plant meristem classified by location",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Apical meristem",
+        "Intercalary meristem",
+        "Lateral meristem"
+      ]
+    },
+    {
+      "id": "three-mixture-types-school-chemistry",
+      "title": "Name any one of the three common mixture types in school chemistry",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Solution",
+        "Colloid",
+        "Suspension"
+      ]
+    },
+    {
+      "id": "three-open-chain-hydrocarbon-series",
+      "title": "Name any one of the three main open-chain hydrocarbon series taught in basic organic chemistry",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Alkanes",
+        "Alkenes",
+        "Alkynes"
+      ]
+    },
+    {
+      "id": "three-seismic-wave-types",
+      "title": "Name any one of the three main types of seismic wave",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "P wave",
+          "aliases": [
+            "Primary wave",
+            "Compressional wave"
+          ]
+        },
+        {
+          "text": "S wave",
+          "aliases": [
+            "Secondary wave",
+            "Shear wave"
+          ]
+        },
+        "Surface wave"
+      ]
+    },
+    {
+      "id": "three-simple-permanent-plant-tissues",
+      "title": "Name any one of the three simple permanent plant tissues",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Parenchyma",
+        "Collenchyma",
+        "Sclerenchyma"
+      ]
+    },
+    {
+      "id": "three-types-of-magnetism-materials",
+      "title": "Name any one of the three basic magnetic material types in introductory physics",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Diamagnetic",
+        "Paramagnetic",
+        "Ferromagnetic"
+      ]
+    },
+    {
+      "id": "three-volcano-shapes",
+      "title": "Name any one of the three common volcano shapes in the basic school classification",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Shield volcano",
+        "Cinder cone",
+        {
+          "text": "Composite volcano",
+          "aliases": [
+            "Stratovolcano"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-weathering-types",
+      "title": "Name any one of the three broad types of weathering",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Physical weathering",
+        "Chemical weathering",
+        "Biological weathering"
+      ]
+    },
+    {
+      "id": "two-mechanical-wave-types-by-particle-motion",
+      "title": "Name either of the two basic mechanical wave types classified by particle motion",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Transverse wave",
+        "Longitudinal wave"
+      ]
+    },
+    {
+      "id": "two-nuclear-processes-fission-fusion",
+      "title": "Name either of the two main nuclear processes used to release nuclear energy",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Nuclear fission",
+        "Nuclear fusion"
+      ]
+    },
+    {
+      "id": "two-poles-of-a-magnet",
+      "title": "Name either of the two poles of a bar magnet",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "North pole",
+        "South pole"
+      ]
+    },
+    {
+      "id": "two-types-of-semiconductor-material",
+      "title": "Name either of the two basic types of semiconductor by purity",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Intrinsic semiconductor",
+          "aliases": [
+            "Pure semiconductor"
+          ]
+        },
+        {
+          "text": "Extrinsic semiconductor",
+          "aliases": [
+            "Doped semiconductor"
+          ]
+        }
+      ]
+    }
+  ]
+}

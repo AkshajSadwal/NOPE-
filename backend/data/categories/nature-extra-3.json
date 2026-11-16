@@ -1,0 +1,100 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "six-soil-horizons-standard-profile",
+      "title": "Name any one of these six soil horizons in the standard O-A-E-B-C-R soil profile",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "O horizon",
+          "aliases": [
+            "Organic layer"
+          ]
+        },
+        {
+          "text": "A horizon",
+          "aliases": [
+            "Topsoil"
+          ]
+        },
+        {
+          "text": "E horizon",
+          "aliases": [
+            "Eluviated layer"
+          ]
+        },
+        {
+          "text": "B horizon",
+          "aliases": [
+            "Subsoil"
+          ]
+        },
+        {
+          "text": "C horizon",
+          "aliases": [
+            "Parent material"
+          ]
+        },
+        {
+          "text": "R horizon",
+          "aliases": [
+            "Bedrock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-common-plant-tropisms",
+      "title": "Name any one of these four common types of plant tropism",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Phototropism",
+        {
+          "text": "Gravitropism",
+          "aliases": [
+            "Geotropism"
+          ]
+        },
+        "Hydrotropism",
+        "Thigmotropism"
+      ]
+    },
+    {
+      "id": "three-ecological-pyramid-types",
+      "title": "Name any one of these three types of ecological pyramid",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Pyramid of numbers",
+        "Pyramid of biomass",
+        "Pyramid of energy"
+      ]
+    },
+    {
+      "id": "three-main-food-chain-types",
+      "title": "Name any one of these three broad food-chain types in ecology textbooks",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Grazing food chain",
+        "Detritus food chain",
+        "Parasitic food chain"
+      ]
+    },
+    {
+      "id": "four-broad-terrestrial-biome-groups-school-model",
+      "title": "Name any one of these four broad terrestrial biome groups in a simplified school model",
+      "topic": "Nature",
+      "difficulty": "easy",
+      "answers": [
+        "Forest",
+        "Grassland",
+        "Desert",
+        "Tundra"
+      ]
+    }
+  ]
+}

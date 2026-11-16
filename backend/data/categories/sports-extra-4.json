@@ -1,0 +1,231 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "ten-cricket-dismissal-methods-law-2022",
+      "title": "Name any one of these ten ways a batter can be dismissed under the 2022 Laws of Cricket",
+      "topic": "Cricket",
+      "difficulty": "medium",
+      "answers": [
+        "Bowled",
+        "Caught",
+        "Hit the ball twice",
+        "Hit wicket",
+        {
+          "text": "Leg before wicket",
+          "aliases": [
+            "LBW"
+          ]
+        },
+        "Obstructing the field",
+        "Run out",
+        "Stumped",
+        "Timed out",
+        "Retired out"
+      ]
+    },
+    {
+      "id": "five-cricket-types-of-extras-law",
+      "title": "Name any one of these five types of extras recorded in cricket scoring",
+      "topic": "Cricket",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "No-ball",
+          "aliases": []
+        },
+        "Wide",
+        {
+          "text": "Bye",
+          "aliases": [
+            "Byes"
+          ]
+        },
+        {
+          "text": "Leg bye",
+          "aliases": [
+            "Leg byes"
+          ]
+        },
+        "Penalty runs"
+      ]
+    },
+    {
+      "id": "four-basic-football-player-position-groups",
+      "title": "Name any one of these four broad player-position groups in association football",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Goalkeeper",
+        "Defender",
+        "Midfielder",
+        {
+          "text": "Forward",
+          "aliases": [
+            "Striker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-outdoor-track-sprint-distances",
+      "title": "Name any one of these three standard outdoor Olympic individual sprint distances",
+      "topic": "Athletics",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "100 metres",
+          "aliases": [
+            "100 m",
+            "100-meter sprint"
+          ]
+        },
+        {
+          "text": "200 metres",
+          "aliases": [
+            "200 m",
+            "200-meter sprint"
+          ]
+        },
+        {
+          "text": "400 metres",
+          "aliases": [
+            "400 m",
+            "400-meter sprint"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-athletics-relay-team-legs",
+      "title": "Name any one of these four legs in a standard 4 × 100 metre relay",
+      "topic": "Athletics",
+      "difficulty": "easy",
+      "answers": [
+        "First leg",
+        "Second leg",
+        "Third leg",
+        {
+          "text": "Fourth leg",
+          "aliases": [
+            "Anchor leg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-common-tennis-court-surfaces",
+      "title": "Name any one of these three main tennis-court surfaces used on the professional tours",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Hard court",
+        "Clay court",
+        "Grass court"
+      ]
+    },
+    {
+      "id": "four-traditional-tennis-game-point-values",
+      "title": "Name any one of these four point scores in a standard tennis game before the game is won",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Love",
+          "aliases": [
+            "Zero",
+            "0"
+          ]
+        },
+        "15",
+        "30",
+        "40"
+      ]
+    },
+    {
+      "id": "four-common-gymnastics-apparatus-rhythmic",
+      "title": "Name any one of these four apparatus used in senior rhythmic gymnastics",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Hoop",
+        "Ball",
+        "Clubs",
+        "Ribbon"
+      ]
+    },
+    {
+      "id": "five-volleyball-player-positions",
+      "title": "Name any one of these five standard player positions in indoor volleyball",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Setter",
+        "Libero",
+        {
+          "text": "Outside hitter",
+          "aliases": [
+            "Left-side hitter"
+          ]
+        },
+        {
+          "text": "Opposite hitter",
+          "aliases": [
+            "Right-side hitter"
+          ]
+        },
+        {
+          "text": "Middle blocker",
+          "aliases": [
+            "Middle hitter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-baseball-defensive-positions",
+      "title": "Name any one of these nine standard defensive positions in baseball",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Pitcher",
+        "Catcher",
+        "First baseman",
+        "Second baseman",
+        "Third baseman",
+        "Shortstop",
+        "Left fielder",
+        {
+          "text": "Center fielder",
+          "aliases": [
+            "Centre fielder"
+          ]
+        },
+        "Right fielder"
+      ]
+    },
+    {
+      "id": "four-competitive-diving-positions",
+      "title": "Name any one of these four body positions used in competitive diving",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Straight position",
+        "Pike position",
+        "Tuck position",
+        "Free position"
+      ]
+    },
+    {
+      "id": "three-regulation-periods-ice-hockey",
+      "title": "Name any one of these three regulation periods in a standard ice-hockey game",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "First period",
+        "Second period",
+        "Third period"
+      ]
+    }
+  ]
+}

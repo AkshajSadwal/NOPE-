@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-known-moons-pluto",
+      "title": "Name any one of the five known moons of Pluto",
+      "topic": "Astronomy",
+      "difficulty": "medium",
+      "answers": [
+        "Charon",
+        "Nix",
+        "Hydra",
+        "Kerberos",
+        "Styx"
+      ]
+    },
+    {
+      "id": "five-major-moons-uranus",
+      "title": "Name any one of the five major moons of Uranus",
+      "topic": "Astronomy",
+      "difficulty": "medium",
+      "answers": [
+        "Miranda",
+        "Ariel",
+        "Umbriel",
+        "Titania",
+        "Oberon"
+      ]
+    },
+    {
+      "id": "four-galilean-moons-jupiter",
+      "title": "Name any one of the four Galilean moons of Jupiter",
+      "topic": "Astronomy",
+      "difficulty": "medium",
+      "answers": [
+        "Io",
+        "Europa",
+        "Ganymede",
+        "Callisto"
+      ]
+    },
+    {
+      "id": "two-known-moons-haumea",
+      "title": "Name either of the two known moons of dwarf planet Haumea",
+      "topic": "Astronomy",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Hiʻiaka",
+          "aliases": [
+            "Hi'iaka",
+            "Hiiaka"
+          ]
+        },
+        {
+          "text": "Namaka",
+          "aliases": [
+            "Nāmaka"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-natural-moons-mars",
+      "title": "Name either of the two natural moons of Mars",
+      "topic": "Astronomy",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Phobos",
+          "aliases": [
+            "Mars I"
+          ]
+        },
+        {
+          "text": "Deimos",
+          "aliases": [
+            "Mars II"
+          ]
+        }
+      ]
+    }
+  ]
+}

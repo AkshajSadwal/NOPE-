@@ -1,0 +1,201 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-http-status-code-classes",
+      "title": "Name any one of these five classes of HTTP status codes",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "1xx Informational",
+          "aliases": [
+            "Informational"
+          ]
+        },
+        {
+          "text": "2xx Success",
+          "aliases": [
+            "Successful"
+          ]
+        },
+        {
+          "text": "3xx Redirection",
+          "aliases": [
+            "Redirection"
+          ]
+        },
+        {
+          "text": "4xx Client Error",
+          "aliases": [
+            "Client error"
+          ]
+        },
+        {
+          "text": "5xx Server Error",
+          "aliases": [
+            "Server error"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eight-bits-in-a-byte",
+      "title": "Name any one of these eight bit positions in a byte, numbered from 0 to 7",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        "Bit 0",
+        "Bit 1",
+        "Bit 2",
+        "Bit 3",
+        "Bit 4",
+        "Bit 5",
+        "Bit 6",
+        "Bit 7"
+      ]
+    },
+    {
+      "id": "two-internet-protocol-versions",
+      "title": "Name any one of these two versions of the Internet Protocol currently in use",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "IPv4",
+          "aliases": [
+            "Internet Protocol version 4"
+          ]
+        },
+        {
+          "text": "IPv6",
+          "aliases": [
+            "Internet Protocol version 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-crud-operations",
+      "title": "Name any one of these four basic CRUD operations used in data management",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        "Create",
+        "Read",
+        "Update",
+        "Delete"
+      ]
+    },
+    {
+      "id": "three-network-types-by-geographic-size",
+      "title": "Name any one of these three common computer-network types classified by geographic size in school texts",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "LAN",
+          "aliases": [
+            "Local Area Network"
+          ]
+        },
+        {
+          "text": "MAN",
+          "aliases": [
+            "Metropolitan Area Network"
+          ]
+        },
+        {
+          "text": "WAN",
+          "aliases": [
+            "Wide Area Network"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-main-encryption-key-models",
+      "title": "Name any one of these two main encryption key models",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Symmetric-key encryption",
+          "aliases": [
+            "Secret-key encryption",
+            "Private-key encryption"
+          ]
+        },
+        {
+          "text": "Asymmetric-key encryption",
+          "aliases": [
+            "Public-key encryption"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-common-programming-error-types",
+      "title": "Name any one of these three common types of programming error",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        "Syntax error",
+        "Runtime error",
+        "Logical error"
+      ]
+    },
+    {
+      "id": "three-basic-database-relationship-types",
+      "title": "Name any one of these three basic relationship types in a relational database model",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "One-to-one",
+        "One-to-many",
+        "Many-to-many"
+      ]
+    },
+    {
+      "id": "four-keyboard-arrow-keys",
+      "title": "Name any one of these four arrow keys on a standard computer keyboard",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        "Up arrow",
+        "Down arrow",
+        "Left arrow",
+        "Right arrow"
+      ]
+    },
+    {
+      "id": "three-main-computer-system-buses",
+      "title": "Name any one of these three main buses in the basic computer system-bus model",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Data bus",
+        "Address bus",
+        "Control bus"
+      ]
+    },
+    {
+      "id": "four-layer-tcp-ip-model",
+      "title": "Name any one of these four layers in the common four-layer TCP/IP model",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Application layer",
+        "Transport layer",
+        "Internet layer",
+        {
+          "text": "Network access layer",
+          "aliases": [
+            "Link layer",
+            "Network interface layer"
+          ]
+        }
+      ]
+    }
+  ]
+}

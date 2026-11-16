@@ -1,0 +1,185 @@
+{
+  "version": "1.4",
+  "categories": [
+    {
+      "id": "paris-2024-badminton-medal-events-five",
+      "title": "Name any one of the five badminton medal events at the Paris 2024 Olympics",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Men’s Singles",
+          "aliases": [
+            "Men's Singles",
+            "Men’s single"
+          ]
+        },
+        {
+          "text": "Men’s Doubles",
+          "aliases": [
+            "Men's Doubles"
+          ]
+        },
+        {
+          "text": "Women’s Singles",
+          "aliases": [
+            "Women's Singles",
+            "Women’s single"
+          ]
+        },
+        {
+          "text": "Women’s Doubles",
+          "aliases": [
+            "Women's Doubles"
+          ]
+        },
+        {
+          "text": "Mixed Doubles",
+          "aliases": [
+            "Mixed doubles badminton"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paris-2024-table-tennis-medal-events-five",
+      "title": "Name any one of the five table tennis medal events at the Paris 2024 Olympics",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Men’s Singles",
+          "aliases": [
+            "Men's Singles"
+          ]
+        },
+        {
+          "text": "Women’s Singles",
+          "aliases": [
+            "Women's Singles"
+          ]
+        },
+        {
+          "text": "Men’s Team",
+          "aliases": [
+            "Men's Team"
+          ]
+        },
+        {
+          "text": "Women’s Team",
+          "aliases": [
+            "Women's Team"
+          ]
+        },
+        {
+          "text": "Mixed Doubles",
+          "aliases": [
+            "Mixed doubles table tennis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paris-2024-archery-medal-events-five",
+      "title": "Name any one of the five archery medal events at the Paris 2024 Olympics",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Men’s Individual",
+          "aliases": [
+            "Men's Individual"
+          ]
+        },
+        {
+          "text": "Men’s Team",
+          "aliases": [
+            "Men's Team"
+          ]
+        },
+        {
+          "text": "Women’s Individual",
+          "aliases": [
+            "Women's Individual"
+          ]
+        },
+        {
+          "text": "Women’s Team",
+          "aliases": [
+            "Women's Team"
+          ]
+        },
+        {
+          "text": "Mixed Team",
+          "aliases": [
+            "Mixed-team event"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chess-pawn-promotion-pieces-four",
+      "title": "Name any one of the four pieces a pawn can promote to in chess",
+      "topic": "Sports and Games",
+      "difficulty": "easy",
+      "answers": [
+        "Queen",
+        "Rook",
+        "Bishop",
+        "Knight"
+      ]
+    },
+    {
+      "id": "chess-castling-sides-two",
+      "title": "Name either of the two sides a player can castle on in chess",
+      "topic": "Sports and Games",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Kingside",
+          "aliases": [
+            "King-side",
+            "King’s side",
+            "King side",
+            "Short castling"
+          ]
+        },
+        {
+          "text": "Queenside",
+          "aliases": [
+            "Queen-side",
+            "Queen’s side",
+            "Queen side",
+            "Long castling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cricket-wicket-stumps-three",
+      "title": "Name any one of the three stumps in a cricket wicket",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Off Stump",
+          "aliases": [
+            "Off"
+          ]
+        },
+        {
+          "text": "Middle Stump",
+          "aliases": [
+            "Middle"
+          ]
+        },
+        {
+          "text": "Leg Stump",
+          "aliases": [
+            "Leg"
+          ]
+        }
+      ]
+    }
+  ]
+}

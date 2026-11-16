@@ -1,0 +1,558 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "eight-main-compass-points",
+      "title": "Name any one of these eight main compass points",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "North",
+          "aliases": [
+            "N"
+          ]
+        },
+        {
+          "text": "Northeast",
+          "aliases": [
+            "North-East",
+            "NE"
+          ]
+        },
+        {
+          "text": "East",
+          "aliases": [
+            "E"
+          ]
+        },
+        {
+          "text": "Southeast",
+          "aliases": [
+            "South-East",
+            "SE"
+          ]
+        },
+        {
+          "text": "South",
+          "aliases": [
+            "S"
+          ]
+        },
+        {
+          "text": "Southwest",
+          "aliases": [
+            "South-West",
+            "SW"
+          ]
+        },
+        {
+          "text": "West",
+          "aliases": [
+            "W"
+          ]
+        },
+        {
+          "text": "Northwest",
+          "aliases": [
+            "North-West",
+            "NW"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eight-alpine-convention-countries",
+      "title": "Name any one of these eight countries in the Alpine Convention",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Austria",
+        "France",
+        "Germany",
+        "Italy",
+        "Liechtenstein",
+        "Monaco",
+        "Slovenia",
+        "Switzerland"
+      ]
+    },
+    {
+      "id": "ten-danube-riparian-countries",
+      "title": "Name any one of these ten countries through which the Danube flows or along whose border it flows",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Germany",
+        "Austria",
+        "Slovakia",
+        "Hungary",
+        "Croatia",
+        "Serbia",
+        "Romania",
+        "Bulgaria",
+        "Moldova",
+        "Ukraine"
+      ]
+    },
+    {
+      "id": "four-lake-tanganyika-border-countries",
+      "title": "Name any one of these four countries that border Lake Tanganyika",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Burundi",
+        {
+          "text": "Democratic Republic of the Congo",
+          "aliases": [
+            "DR Congo",
+            "DRC"
+          ]
+        },
+        "Tanzania",
+        "Zambia"
+      ]
+    },
+    {
+      "id": "four-lake-chad-border-countries",
+      "title": "Name any one of these four countries that border Lake Chad",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Chad",
+        "Cameroon",
+        "Niger",
+        "Nigeria"
+      ]
+    },
+    {
+      "id": "three-usmca-countries",
+      "title": "Name any one of these three countries in the USMCA trade agreement",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Canada",
+        "Mexico",
+        {
+          "text": "United States",
+          "aliases": [
+            "USA",
+            "U.S."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-un-security-council-permanent-members",
+      "title": "Name any one of these five permanent members of the UN Security Council",
+      "topic": "World Organisations",
+      "difficulty": "medium",
+      "answers": [
+        "China",
+        "France",
+        {
+          "text": "Russia",
+          "aliases": [
+            "Russian Federation"
+          ]
+        },
+        {
+          "text": "United Kingdom",
+          "aliases": [
+            "UK",
+            "Britain"
+          ]
+        },
+        {
+          "text": "United States",
+          "aliases": [
+            "USA",
+            "U.S."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eight-amazon-basin-sovereign-countries",
+      "title": "Name any one of these eight sovereign countries with territory in the Amazon basin, excluding French Guiana",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Bolivia",
+        "Brazil",
+        "Colombia",
+        "Ecuador",
+        "Guyana",
+        "Peru",
+        "Suriname",
+        "Venezuela"
+      ]
+    },
+    {
+      "id": "five-southern-african-customs-union-members",
+      "title": "Name any one of these five countries in the Southern African Customs Union",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Botswana",
+        {
+          "text": "Eswatini",
+          "aliases": [
+            "Swaziland"
+          ]
+        },
+        "Lesotho",
+        "Namibia",
+        "South Africa"
+      ]
+    },
+    {
+      "id": "five-un-regional-groups",
+      "title": "Name any one of these five official UN regional groups of Member States",
+      "topic": "World Organisations",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "African States Group",
+          "aliases": [
+            "African Group"
+          ]
+        },
+        {
+          "text": "Asia-Pacific States Group",
+          "aliases": [
+            "Asia-Pacific Group"
+          ]
+        },
+        {
+          "text": "Eastern European States Group",
+          "aliases": [
+            "Eastern European Group"
+          ]
+        },
+        {
+          "text": "Latin American and Caribbean States Group",
+          "aliases": [
+            "GRULAC",
+            "Latin American and Caribbean Group"
+          ]
+        },
+        {
+          "text": "Western European and Other States Group",
+          "aliases": [
+            "WEOG",
+            "Western European and Others Group"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-afghanistan-land-border-countries",
+      "title": "Name any one of these six countries that share a land border with Afghanistan",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "China",
+        {
+          "text": "Iran",
+          "aliases": [
+            "Islamic Republic of Iran"
+          ]
+        },
+        "Pakistan",
+        "Tajikistan",
+        "Turkmenistan",
+        "Uzbekistan"
+      ]
+    },
+    {
+      "id": "five-arctic-ocean-coastal-countries",
+      "title": "Name any one of these five countries with territory on the coast of the Arctic Ocean",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Canada",
+        {
+          "text": "Denmark",
+          "aliases": [
+            "Kingdom of Denmark"
+          ]
+        },
+        "Norway",
+        {
+          "text": "Russia",
+          "aliases": [
+            "Russian Federation"
+          ]
+        },
+        {
+          "text": "United States",
+          "aliases": [
+            "USA",
+            "U.S."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-sea-of-japan-coastal-countries",
+      "title": "Name any one of these four countries that border the Sea of Japan",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Japan",
+        {
+          "text": "Russia",
+          "aliases": [
+            "Russian Federation"
+          ]
+        },
+        {
+          "text": "North Korea",
+          "aliases": [
+            "DPRK",
+            "Democratic People’s Republic of Korea"
+          ]
+        },
+        {
+          "text": "South Korea",
+          "aliases": [
+            "Republic of Korea",
+            "ROK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-main-islands-new-zealand",
+      "title": "Name any one of these three main islands of New Zealand",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "North Island",
+          "aliases": [
+            "Te Ika-a-Māui"
+          ]
+        },
+        {
+          "text": "South Island",
+          "aliases": [
+            "Te Waipounamu"
+          ]
+        },
+        {
+          "text": "Stewart Island",
+          "aliases": [
+            "Rakiura"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twenty-six-cantons-switzerland",
+      "title": "Name any one of these twenty-six cantons of Switzerland",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Aargau",
+        "Appenzell Ausserrhoden",
+        "Appenzell Innerrhoden",
+        {
+          "text": "Basel-Landschaft",
+          "aliases": [
+            "Basel Country"
+          ]
+        },
+        {
+          "text": "Basel-Stadt",
+          "aliases": [
+            "Basel City"
+          ]
+        },
+        {
+          "text": "Bern",
+          "aliases": [
+            "Berne"
+          ]
+        },
+        {
+          "text": "Fribourg",
+          "aliases": [
+            "Freiburg"
+          ]
+        },
+        {
+          "text": "Geneva",
+          "aliases": [
+            "Genève"
+          ]
+        },
+        "Glarus",
+        {
+          "text": "Graubünden",
+          "aliases": [
+            "Grisons"
+          ]
+        },
+        "Jura",
+        {
+          "text": "Lucerne",
+          "aliases": [
+            "Luzern"
+          ]
+        },
+        "Neuchâtel",
+        "Nidwalden",
+        "Obwalden",
+        "Schaffhausen",
+        "Schwyz",
+        "Solothurn",
+        {
+          "text": "St. Gallen",
+          "aliases": [
+            "Sankt Gallen"
+          ]
+        },
+        "Thurgau",
+        "Ticino",
+        "Uri",
+        {
+          "text": "Valais",
+          "aliases": [
+            "Wallis"
+          ]
+        },
+        "Vaud",
+        "Zug",
+        {
+          "text": "Zurich",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "eight-australia-states-mainland-territories",
+      "title": "Name any one of these eight Australian states and mainland territories",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "New South Wales",
+          "aliases": [
+            "NSW"
+          ]
+        },
+        {
+          "text": "Victoria",
+          "aliases": [
+            "VIC"
+          ]
+        },
+        {
+          "text": "Queensland",
+          "aliases": [
+            "QLD"
+          ]
+        },
+        {
+          "text": "Western Australia",
+          "aliases": [
+            "WA"
+          ]
+        },
+        {
+          "text": "South Australia",
+          "aliases": [
+            "SA"
+          ]
+        },
+        {
+          "text": "Tasmania",
+          "aliases": [
+            "TAS"
+          ]
+        },
+        {
+          "text": "Australian Capital Territory",
+          "aliases": [
+            "ACT"
+          ]
+        },
+        {
+          "text": "Northern Territory",
+          "aliases": [
+            "NT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-east-asia-sovereign-states-un-m49",
+      "title": "Name any one of these five sovereign states in the UN M49 Eastern Asia region",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "China",
+          "aliases": [
+            "People’s Republic of China"
+          ]
+        },
+        {
+          "text": "North Korea",
+          "aliases": [
+            "DPRK"
+          ]
+        },
+        "Japan",
+        "Mongolia",
+        {
+          "text": "South Korea",
+          "aliases": [
+            "Republic of Korea",
+            "ROK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-southern-asia-countries-un-m49",
+      "title": "Name any one of these nine countries in the UN M49 Southern Asia region",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Afghanistan",
+        "Bangladesh",
+        "Bhutan",
+        "India",
+        {
+          "text": "Iran",
+          "aliases": [
+            "Islamic Republic of Iran"
+          ]
+        },
+        "Maldives",
+        "Nepal",
+        "Pakistan",
+        "Sri Lanka"
+      ]
+    },
+    {
+      "id": "three-guianas-region",
+      "title": "Name any one of these three Guianas in northeastern South America",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Guyana",
+        "Suriname",
+        {
+          "text": "French Guiana",
+          "aliases": [
+            "Guyane"
+          ]
+        }
+      ]
+    }
+  ]
+}

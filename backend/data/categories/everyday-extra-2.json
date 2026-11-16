@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-basic-taste-sensations",
+      "title": "Name any one of these five basic taste sensations recognised in human taste science",
+      "topic": "General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "Sweet",
+        "Sour",
+        "Salty",
+        "Bitter",
+        {
+          "text": "Umami",
+          "aliases": [
+            "Savory",
+            "Savoury"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-common-temperature-scales",
+      "title": "Name any one of these three common temperature scales used in science",
+      "topic": "General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Celsius",
+          "aliases": [
+            "Centigrade"
+          ]
+        },
+        "Fahrenheit",
+        "Kelvin"
+      ]
+    },
+    {
+      "id": "six-faces-standard-die",
+      "title": "Name any one of these six numbered faces of a standard six-sided die",
+      "topic": "General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "One",
+        "Two",
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ]
+    }
+  ]
+}

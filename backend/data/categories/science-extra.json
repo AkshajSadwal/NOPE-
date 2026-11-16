@@ -1,0 +1,360 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "four-dna-bases",
+      "title": "Name any one of the four bases found in DNA",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Adenine",
+          "aliases": [
+            "A"
+          ]
+        },
+        {
+          "text": "Cytosine",
+          "aliases": [
+            "C"
+          ]
+        },
+        {
+          "text": "Guanine",
+          "aliases": [
+            "G"
+          ]
+        },
+        {
+          "text": "Thymine",
+          "aliases": [
+            "T"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-rna-bases",
+      "title": "Name any one of the four bases found in RNA",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Adenine",
+          "aliases": [
+            "A"
+          ]
+        },
+        {
+          "text": "Cytosine",
+          "aliases": [
+            "C"
+          ]
+        },
+        {
+          "text": "Guanine",
+          "aliases": [
+            "G"
+          ]
+        },
+        {
+          "text": "Uracil",
+          "aliases": [
+            "U"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-heat-transfer-methods",
+      "title": "Name any one of the three methods of heat transfer",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Conduction",
+        "Convection",
+        "Radiation"
+      ]
+    },
+    {
+      "id": "three-classes-of-levers",
+      "title": "Name any one of the three classes of lever",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "First-class lever",
+          "aliases": [
+            "Class 1 lever",
+            "First order lever"
+          ]
+        },
+        {
+          "text": "Second-class lever",
+          "aliases": [
+            "Class 2 lever",
+            "Second order lever"
+          ]
+        },
+        {
+          "text": "Third-class lever",
+          "aliases": [
+            "Class 3 lever",
+            "Third order lever"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-mitosis-stages-school-model",
+      "title": "Name any one of the four main stages of mitosis in the basic school model",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Prophase",
+        "Metaphase",
+        "Anaphase",
+        "Telophase"
+      ]
+    },
+    {
+      "id": "four-fundamental-forces",
+      "title": "Name any one of the four fundamental forces of nature",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Gravitational force",
+          "aliases": [
+            "Gravity",
+            "Gravitation"
+          ]
+        },
+        {
+          "text": "Electromagnetic force",
+          "aliases": [
+            "Electromagnetism"
+          ]
+        },
+        {
+          "text": "Strong nuclear force",
+          "aliases": [
+            "Strong force",
+            "Strong interaction"
+          ]
+        },
+        {
+          "text": "Weak nuclear force",
+          "aliases": [
+            "Weak force",
+            "Weak interaction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-domains-of-life",
+      "title": "Name any one of the three domains of life in the modern classification system",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Bacteria",
+        "Archaea",
+        {
+          "text": "Eukarya",
+          "aliases": [
+            "Eukaryota"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-kingdoms-traditional-classification",
+      "title": "Name any one of the five kingdoms in the traditional five-kingdom classification",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Monera",
+          "aliases": [
+            "Kingdom Monera"
+          ]
+        },
+        {
+          "text": "Protista",
+          "aliases": [
+            "Kingdom Protista"
+          ]
+        },
+        {
+          "text": "Fungi",
+          "aliases": [
+            "Kingdom Fungi"
+          ]
+        },
+        {
+          "text": "Plantae",
+          "aliases": [
+            "Kingdom Plantae",
+            "Plants"
+          ]
+        },
+        {
+          "text": "Animalia",
+          "aliases": [
+            "Kingdom Animalia",
+            "Animals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-neuron-types-by-function",
+      "title": "Name any one of the three main types of neuron based on function",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sensory neuron",
+          "aliases": [
+            "Afferent neuron"
+          ]
+        },
+        {
+          "text": "Motor neuron",
+          "aliases": [
+            "Efferent neuron"
+          ]
+        },
+        {
+          "text": "Interneuron",
+          "aliases": [
+            "Association neuron",
+            "Relay neuron"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-nervous-system-divisions",
+      "title": "Name either of the two main divisions of the human nervous system",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Central nervous system",
+          "aliases": [
+            "CNS"
+          ]
+        },
+        {
+          "text": "Peripheral nervous system",
+          "aliases": [
+            "PNS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-main-brain-divisions-school-model",
+      "title": "Name any one of the three main divisions of the brain in the basic school model",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Forebrain",
+        "Midbrain",
+        "Hindbrain"
+      ]
+    },
+    {
+      "id": "three-types-of-mirrors",
+      "title": "Name any one of the three basic types of mirror",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Plane mirror",
+        "Concave mirror",
+        "Convex mirror"
+      ]
+    },
+    {
+      "id": "two-types-of-spherical-lenses",
+      "title": "Name either of the two basic types of spherical lens",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Convex lens",
+          "aliases": [
+            "Converging lens"
+          ]
+        },
+        {
+          "text": "Concave lens",
+          "aliases": [
+            "Diverging lens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-newtons-laws-of-motion",
+      "title": "Name any one of Newton’s three laws of motion",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Newton’s first law",
+          "aliases": [
+            "First law of motion",
+            "Law of inertia"
+          ]
+        },
+        {
+          "text": "Newton’s second law",
+          "aliases": [
+            "Second law of motion",
+            "F equals ma",
+            "F=ma"
+          ]
+        },
+        {
+          "text": "Newton’s third law",
+          "aliases": [
+            "Third law of motion",
+            "Action and reaction law"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-common-types-of-nuclear-radiation",
+      "title": "Name any one of the three common types of radiation from radioactive decay",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Alpha radiation",
+          "aliases": [
+            "Alpha particles",
+            "Alpha rays"
+          ]
+        },
+        {
+          "text": "Beta radiation",
+          "aliases": [
+            "Beta particles",
+            "Beta rays"
+          ]
+        },
+        {
+          "text": "Gamma radiation",
+          "aliases": [
+            "Gamma rays",
+            "Gamma photons"
+          ]
+        }
+      ]
+    }
+  ]
+}

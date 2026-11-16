@@ -1,0 +1,271 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "international-cricket-formats",
+      "title": "Name any one of the three formats of international cricket",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Test",
+          "aliases": [
+            "Test cricket",
+            "Test match"
+          ]
+        },
+        {
+          "text": "One Day International",
+          "aliases": [
+            "ODI",
+            "One-Day International",
+            "One Day Internationals"
+          ]
+        },
+        {
+          "text": "Twenty20 International",
+          "aliases": [
+            "T20I",
+            "T20 International",
+            "Twenty20",
+            "T20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-mens-odi-world-cup-winning-years",
+      "title": "Name either of the two years India won the men’s ODI Cricket World Cup",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "1983",
+        "2011"
+      ]
+    },
+    {
+      "id": "tennis-grand-slam-tournaments",
+      "title": "Name any one of the four Grand Slam tennis tournaments",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Australian Open",
+          "aliases": [
+            "Aussie Open"
+          ]
+        },
+        {
+          "text": "French Open",
+          "aliases": [
+            "Roland-Garros",
+            "Roland Garros"
+          ]
+        },
+        {
+          "text": "Wimbledon",
+          "aliases": [
+            "The Championships"
+          ]
+        },
+        {
+          "text": "US Open",
+          "aliases": [
+            "United States Open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-chess-piece-types",
+      "title": "Name any one of the six types of chess pieces",
+      "topic": "Games",
+      "difficulty": "easy",
+      "answers": [
+        "King",
+        "Queen",
+        {
+          "text": "Rook",
+          "aliases": [
+            "Castle"
+          ]
+        },
+        "Bishop",
+        {
+          "text": "Knight",
+          "aliases": [
+            "Horse"
+          ]
+        },
+        "Pawn"
+      ]
+    },
+    {
+      "id": "olympic-ring-colours",
+      "title": "Name any one of the five colours of the Olympic rings",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Blue",
+        "Yellow",
+        "Black",
+        "Green",
+        "Red"
+      ]
+    },
+    {
+      "id": "olympic-medal-types",
+      "title": "Name any one of the three standard Olympic medal types",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Gold",
+        "Silver",
+        "Bronze"
+      ]
+    },
+    {
+      "id": "competitive-swimming-strokes",
+      "title": "Name any one of the four strokes used in competitive swimming events",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Freestyle",
+        {
+          "text": "Backstroke",
+          "aliases": [
+            "Back stroke"
+          ]
+        },
+        {
+          "text": "Breaststroke",
+          "aliases": [
+            "Breast stroke"
+          ]
+        },
+        {
+          "text": "Butterfly",
+          "aliases": [
+            "Butterfly stroke",
+            "Fly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olympic-fencing-weapons",
+      "title": "Name any one of the three weapons used in Olympic fencing",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Foil",
+          "aliases": [
+            "Foil sword"
+          ]
+        },
+        {
+          "text": "Épée",
+          "aliases": [
+            "Epee"
+          ]
+        },
+        {
+          "text": "Sabre",
+          "aliases": [
+            "Saber"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traditional-basketball-positions",
+      "title": "Name any one of the five traditional basketball positions",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Point guard",
+          "aliases": [
+            "Point Guard (PG)",
+            "PG"
+          ]
+        },
+        {
+          "text": "Shooting guard",
+          "aliases": [
+            "Shooting Guard (SG)",
+            "SG"
+          ]
+        },
+        {
+          "text": "Small forward",
+          "aliases": [
+            "Small Forward (SF)",
+            "SF"
+          ]
+        },
+        {
+          "text": "Power forward",
+          "aliases": [
+            "Power Forward (PF)",
+            "PF"
+          ]
+        },
+        {
+          "text": "Center",
+          "aliases": [
+            "Centre",
+            "Center (C)",
+            "Centre (C)",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triathlon-disciplines",
+      "title": "Name any one of the three disciplines in a standard triathlon",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Swimming",
+        "Cycling",
+        "Running"
+      ]
+    },
+    {
+      "id": "baseball-diamond-bases",
+      "title": "Name any one of the four bases on a baseball diamond",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Home plate",
+          "aliases": [
+            "Home",
+            "Home base"
+          ]
+        },
+        {
+          "text": "First base",
+          "aliases": [
+            "First"
+          ]
+        },
+        {
+          "text": "Second base",
+          "aliases": [
+            "Second"
+          ]
+        },
+        {
+          "text": "Third base",
+          "aliases": [
+            "Third"
+          ]
+        }
+      ]
+    }
+  ]
+}

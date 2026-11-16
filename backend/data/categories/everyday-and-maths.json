@@ -1,0 +1,649 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "days-of-week",
+      "title": "Name any one of the seven days of the week",
+      "topic": "Everyday Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Monday",
+          "aliases": [
+            "Mon"
+          ]
+        },
+        {
+          "text": "Tuesday",
+          "aliases": [
+            "Tue",
+            "Tues"
+          ]
+        },
+        {
+          "text": "Wednesday",
+          "aliases": [
+            "Wed"
+          ]
+        },
+        {
+          "text": "Thursday",
+          "aliases": [
+            "Thu",
+            "Thur",
+            "Thurs"
+          ]
+        },
+        {
+          "text": "Friday",
+          "aliases": [
+            "Fri"
+          ]
+        },
+        {
+          "text": "Saturday",
+          "aliases": [
+            "Sat"
+          ]
+        },
+        {
+          "text": "Sunday",
+          "aliases": [
+            "Sun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "months-of-year",
+      "title": "Name any one of the twelve months of the year",
+      "topic": "Everyday Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "January",
+          "aliases": [
+            "Jan"
+          ]
+        },
+        {
+          "text": "February",
+          "aliases": [
+            "Feb"
+          ]
+        },
+        {
+          "text": "March",
+          "aliases": [
+            "Mar"
+          ]
+        },
+        {
+          "text": "April",
+          "aliases": [
+            "Apr"
+          ]
+        },
+        "May",
+        {
+          "text": "June",
+          "aliases": [
+            "Jun"
+          ]
+        },
+        {
+          "text": "July",
+          "aliases": [
+            "Jul"
+          ]
+        },
+        {
+          "text": "August",
+          "aliases": [
+            "Aug"
+          ]
+        },
+        {
+          "text": "September",
+          "aliases": [
+            "Sep",
+            "Sept"
+          ]
+        },
+        {
+          "text": "October",
+          "aliases": [
+            "Oct"
+          ]
+        },
+        {
+          "text": "November",
+          "aliases": [
+            "Nov"
+          ]
+        },
+        {
+          "text": "December",
+          "aliases": [
+            "Dec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-alphabet-letters",
+      "title": "Name any one of the 26 letters in the English alphabet",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    {
+      "id": "five-vowel-letters",
+      "title": "Name any one of the five main vowel letters in English",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        "A",
+        "E",
+        "I",
+        "O",
+        "U"
+      ]
+    },
+    {
+      "id": "four-basic-maths-operations",
+      "title": "Name any one of the four basic arithmetic operations",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Addition",
+          "aliases": [
+            "Add",
+            "Plus"
+          ]
+        },
+        {
+          "text": "Subtraction",
+          "aliases": [
+            "Subtract",
+            "Minus"
+          ]
+        },
+        {
+          "text": "Multiplication",
+          "aliases": [
+            "Multiply",
+            "Times"
+          ]
+        },
+        {
+          "text": "Division",
+          "aliases": [
+            "Divide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic-signal-colours",
+      "title": "Name any one of the three colours in a standard traffic light",
+      "topic": "Everyday Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "Red",
+        {
+          "text": "Amber",
+          "aliases": [
+            "Yellow"
+          ]
+        },
+        "Green"
+      ]
+    },
+    {
+      "id": "seven-natural-musical-notes",
+      "title": "Name any one of the seven natural musical notes",
+      "topic": "Music",
+      "difficulty": "easy",
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "western-zodiac-signs",
+      "title": "Name any one of the twelve signs of the Western zodiac",
+      "topic": "General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "Aries",
+        "Taurus",
+        "Gemini",
+        "Cancer",
+        "Leo",
+        "Virgo",
+        "Libra",
+        "Scorpio",
+        "Sagittarius",
+        "Capricorn",
+        "Aquarius",
+        "Pisces"
+      ]
+    },
+    {
+      "id": "decimal-digits",
+      "title": "Name any one of the ten digits used in the decimal number system",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "standard-card-suits",
+      "title": "Name any one of the four suits in a standard 52-card deck",
+      "topic": "Games",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Hearts",
+          "aliases": [
+            "Heart"
+          ]
+        },
+        {
+          "text": "Diamonds",
+          "aliases": [
+            "Diamond"
+          ]
+        },
+        {
+          "text": "Clubs",
+          "aliases": [
+            "Club"
+          ]
+        },
+        {
+          "text": "Spades",
+          "aliases": [
+            "Spade"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-card-face-cards",
+      "title": "Name any one of the three face cards in a standard deck of playing cards",
+      "topic": "Games",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Jack",
+          "aliases": [
+            "Knave"
+          ]
+        },
+        "Queen",
+        "King"
+      ]
+    },
+    {
+      "id": "standard-card-colours",
+      "title": "Name either of the two colours used for suits in a standard deck of cards",
+      "topic": "Games",
+      "difficulty": "easy",
+      "answers": [
+        "Red",
+        "Black"
+      ]
+    },
+    {
+      "id": "traditional-eight-parts-of-speech",
+      "title": "Name any one of the eight parts of speech in traditional school English grammar",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        "Noun",
+        "Pronoun",
+        "Verb",
+        {
+          "text": "Adjective",
+          "aliases": [
+            "Describing word"
+          ]
+        },
+        "Adverb",
+        "Preposition",
+        "Conjunction",
+        "Interjection"
+      ]
+    },
+    {
+      "id": "four-sentence-types-by-purpose",
+      "title": "Name any one of the four sentence types by purpose in school grammar",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Declarative",
+          "aliases": [
+            "Assertive",
+            "Assertive sentence",
+            "Declarative sentence"
+          ]
+        },
+        {
+          "text": "Interrogative",
+          "aliases": [
+            "Question sentence",
+            "Interrogative sentence"
+          ]
+        },
+        {
+          "text": "Imperative",
+          "aliases": [
+            "Command sentence",
+            "Imperative sentence"
+          ]
+        },
+        {
+          "text": "Exclamatory",
+          "aliases": [
+            "Exclamation sentence",
+            "Exclamatory sentence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-degrees-of-comparison",
+      "title": "Name any one of the three degrees of comparison in English grammar",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Positive",
+          "aliases": [
+            "Positive degree"
+          ]
+        },
+        {
+          "text": "Comparative",
+          "aliases": [
+            "Comparative degree"
+          ]
+        },
+        {
+          "text": "Superlative",
+          "aliases": [
+            "Superlative degree"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-english-time-tenses",
+      "title": "Name any one of the three basic tenses taught in school English",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Past",
+          "aliases": [
+            "Past tense"
+          ]
+        },
+        {
+          "text": "Present",
+          "aliases": [
+            "Present tense"
+          ]
+        },
+        {
+          "text": "Future",
+          "aliases": [
+            "Future tense"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-roman-numeral-symbols",
+      "title": "Name any one of the seven basic Roman numeral symbols",
+      "topic": "School",
+      "difficulty": "easy",
+      "answers": [
+        "I",
+        "V",
+        "X",
+        "L",
+        "C",
+        "D",
+        "M"
+      ]
+    },
+    {
+      "id": "four-cartesian-plane-quadrants",
+      "title": "Name any one of the four quadrants in the Cartesian plane",
+      "topic": "School",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Quadrant I",
+          "aliases": [
+            "First quadrant",
+            "Quadrant 1"
+          ]
+        },
+        {
+          "text": "Quadrant II",
+          "aliases": [
+            "Second quadrant",
+            "Quadrant 2"
+          ]
+        },
+        {
+          "text": "Quadrant III",
+          "aliases": [
+            "Third quadrant",
+            "Quadrant 3"
+          ]
+        },
+        {
+          "text": "Quadrant IV",
+          "aliases": [
+            "Fourth quadrant",
+            "Quadrant 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-coordinate-axes",
+      "title": "Name either of the two axes in a two-dimensional Cartesian plane",
+      "topic": "School",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "X-axis",
+          "aliases": [
+            "X axis",
+            "Horizontal axis",
+            "Abscissa"
+          ]
+        },
+        {
+          "text": "Y-axis",
+          "aliases": [
+            "Y axis",
+            "Vertical axis",
+            "Ordinate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triangle-types-by-sides",
+      "title": "Name any one of the three types of triangle classified by their sides",
+      "topic": "School",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Equilateral",
+          "aliases": [
+            "Equilateral triangle"
+          ]
+        },
+        {
+          "text": "Isosceles",
+          "aliases": [
+            "Isosceles triangle"
+          ]
+        },
+        {
+          "text": "Scalene",
+          "aliases": [
+            "Scalene triangle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triangle-types-by-angles",
+      "title": "Name any one of the three types of triangle classified by their angles",
+      "topic": "School",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Acute-angled",
+          "aliases": [
+            "Acute-angled triangle",
+            "Acute triangle"
+          ]
+        },
+        {
+          "text": "Right-angled",
+          "aliases": [
+            "Right-angled triangle",
+            "Right triangle"
+          ]
+        },
+        {
+          "text": "Obtuse-angled",
+          "aliases": [
+            "Obtuse-angled triangle",
+            "Obtuse triangle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-fingers-one-hand",
+      "title": "Name any one of the five fingers on a human hand",
+      "topic": "Everyday Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "Thumb",
+        {
+          "text": "Index finger",
+          "aliases": [
+            "Forefinger",
+            "Pointer finger"
+          ]
+        },
+        "Middle finger",
+        "Ring finger",
+        {
+          "text": "Little finger",
+          "aliases": [
+            "Pinky",
+            "Small finger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-standard-die-faces",
+      "title": "Name any one of the six numbers shown on a standard die",
+      "topic": "Games",
+      "difficulty": "easy",
+      "answers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "two-coin-faces",
+      "title": "Name either of the two faces of a coin",
+      "topic": "Everyday Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "Heads",
+        "Tails"
+      ]
+    },
+    {
+      "id": "four-temperate-seasons",
+      "title": "Name any one of the four seasons in the basic temperate-climate model",
+      "topic": "General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "Spring",
+        "Summer",
+        {
+          "text": "Autumn",
+          "aliases": [
+            "Fall"
+          ]
+        },
+        "Winter"
+      ]
+    }
+  ]
+}

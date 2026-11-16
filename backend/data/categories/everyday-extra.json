@@ -1,0 +1,32 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "three-main-vegetative-plant-parts",
+      "title": "Name any one of the three main vegetative parts of a flowering plant",
+      "topic": "Everyday Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        "Root",
+        "Stem",
+        "Leaf"
+      ]
+    },
+    {
+      "id": "three-main-parts-of-animal-cell-school-model",
+      "title": "Name any one of the three main parts shown in a basic school diagram of an animal cell",
+      "topic": "Everyday Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Cell membrane",
+          "aliases": [
+            "Plasma membrane"
+          ]
+        },
+        "Cytoplasm",
+        "Nucleus"
+      ]
+    }
+  ]
+}

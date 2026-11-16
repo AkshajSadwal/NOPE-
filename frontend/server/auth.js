@@ -6,6 +6,7 @@ import { z } from "zod";
 import { database } from "../../shared/db.js";
 import { requestAddress } from "./http.js";
 import { cleanName, limiter } from "../../shared/security.js";
+import { configureAuthSecret } from "../auth-environment.js";
 
 export const googleEnabled = () => Boolean(process.env.DATABASE_URL && process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
 export const usernameSchema = z.string().trim().min(3).max(24).regex(/^[a-zA-Z0-9_]+$/u).transform((value) => value.toLowerCase());
@@ -33,8 +34,12 @@ async function googleUser(account, profile) {
   });
 }
 
-const { handlers, auth } = NextAuth(() => ({
-  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
+const { handlers, auth } = NextAuth(() => {
+  // Next.js can evaluate an Auth.js route in a separate server process from the
+  // workspace CLI. Ensure its secret exists at the exact point auth config runs.
+  configureAuthSecret();
+  return {
+  secret: process.env["AUTH_SECRET"] || process.env["NEXTAUTH_SECRET"],
   trustHost: true,
   session: { strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
   pages: { signIn: "/", error: "/" },
@@ -69,7 +74,8 @@ const { handlers, auth } = NextAuth(() => ({
       return session;
     },
   },
-}));
+  };
+});
 
 export { handlers };
 

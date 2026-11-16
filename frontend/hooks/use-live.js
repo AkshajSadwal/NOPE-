@@ -52,7 +52,7 @@ export function useLive() {
           boot.current = serverBoot;
           if (room) sessionStorage.setItem("ws-room", serverBoot);
           else sessionStorage.removeItem("ws-room");
-          setRoom(room ? { ...room, clientTime: performance.now() } : null);
+          setRoom(room ? { ...room, socketUrl, clientTime: performance.now() } : null);
         });
         client.on("replaced", () => {
           sessionStorage.removeItem("ws-room");

@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-one-direction-original-members",
+      "title": "Name any one of these five original members of One Direction",
+      "topic": "Music and Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Harry Styles",
+        "Niall Horan",
+        "Louis Tomlinson",
+        "Zayn Malik",
+        "Liam Payne"
+      ]
+    },
+    {
+      "id": "four-queen-classic-lineup-members",
+      "title": "Name any one of these four members of Queen’s classic line-up",
+      "topic": "Music and Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        "Freddie Mercury",
+        "Brian May",
+        "Roger Taylor",
+        "John Deacon"
+      ]
+    },
+    {
+      "id": "three-jonas-brothers-members",
+      "title": "Name any one of these three members of the Jonas Brothers band",
+      "topic": "Music and Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Kevin Jonas",
+        "Joe Jonas",
+        "Nick Jonas"
+      ]
+    }
+  ]
+}

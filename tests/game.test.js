@@ -6,6 +6,7 @@ import { Match } from "../backend/game/match.js";
 import { Lobby, Rooms } from "../backend/game/rooms.js";
 import { announcementTimeline, spinTimeline } from "../backend/game/presentation.js";
 import { defaults } from "../backend/game/settings.js";
+import { loadVoices } from "../backend/server/voices.js";
 import { visibleDescription, WHEEL_SEGMENTS, wheelAngle, wheelPopup } from "../frontend/lib/round-presentation.js";
 
 const identities = Array.from({ length: 24 }, (_, i) => ({ id: String(i), key: "p" + i, name: "Player " + i, type: "guest", connected: true }));
@@ -72,6 +73,32 @@ describe("categories and progression", () => {
       { id: "bad", title: "Bad", answers: ["Go", { text: "Stop", aliases: ["ＧＯ"] }] },
     ] })).toThrow(/duplicate/i);
   });
+});
+
+it("sequences the event voice, normal input and one shared elimination voice on the server clock", () => {
+  const voices = loadVoices(events);
+  const { match, clock, expire } = game(13, 2, (match) => {
+    match.settings = { ...settings, voices };
+  }, catalog, false);
+  expire();
+  const intro = match.view("p0").round.announcement.audio;
+  expect(match.state).toBe("EVENT_ANNOUNCEMENT");
+  expect(match.deadline).toBe(intro.startedAt + intro.durationMs + 2000);
+  expect(match.view("p1").round.announcement.audio).toEqual(intro);
+  expire();
+  expect(match.state).toBe("INPUT");
+  expect(match.deadline - clock.now()).toBe(settings.answerMs.normal);
+  expire();
+  const elimination = match.view("p0").round.eliminationAudio;
+  expect(match.state).toBe("REVEAL");
+  expect(elimination.url).toBe("/voices/elimination-3.mp3");
+  expect(match.view("p1").round.eliminationAudio).toEqual(elimination);
+  expect(match.deadline).toBe(elimination.startedAt + elimination.durationMs + 2000);
+  match.commitRound();
+  expect(match.view("p0").round.eliminationAudio).toEqual(elimination);
+  expire();
+  expect(match.state).toBe("FINISHED");
+  expect(match.view("p0").round.eliminationAudio).toBeNull();
 });
 
 describe("public lobby races", () => {
@@ -374,5 +401,147 @@ describe("ordinary events", () => {
     expire();
     expect(match.round.category.count).toBe(4);
     expect(match.round.params.notice).toContain("fewer valid answers");
+  });
+});
+
+describe("shareable lobby invitations", () => {
+  const service = () => new Rooms({ clock: makeClock(), settings, catalog,
+    audit: () => {}, publish: () => {} });
+
+  it("gives public and private lobbies distinct eight-character codes", () => {
+    const rooms = service();
+    rooms.join(identities[0], { mode: "create", capacity: 3 });
+    const privateRoom = rooms.members.get("0");
+    const publicRoom = rooms.preferred;
+    expect(privateRoom.code).toMatch(/^[A-F0-9]{8}$/u);
+    expect(publicRoom.code).toMatch(/^[A-F0-9]{8}$/u);
+    expect(publicRoom.code).not.toBe(privateRoom.code);
+    expect(rooms.join(identities[1], { mode: "private", code: privateRoom.code })).toEqual({ ok: true });
+    expect(rooms.members.get("1")).toBe(privateRoom);
+    expect(rooms.join(identities[2], { mode: "private", code: publicRoom.code })).toEqual({ ok: true });
+    expect(rooms.members.get("2")).toBe(publicRoom);
+    expect(rooms.join(identities[3], { mode: "private", code: publicRoom.code })).toEqual({ ok: true });
+    expect(rooms.members.get("3")).toBe(publicRoom);
+    // The explicit public link mode must target the same waiting lobby.
+    expect(rooms.join(identities[4], { mode: "public", code: publicRoom.code })).toEqual({ ok: true });
+    expect(rooms.members.get("4")).toBe(publicRoom);
+  });
+
+  it("redirects stale public invites to a fresh queue, but keeps private invites closed", () => {
+    const rooms = service();
+    rooms.join(identities[0], { mode: "public" });
+    const oldPublic = rooms.members.get("0");
+    oldPublic.lock();
+    expect(oldPublic.match).toBeDefined();
+    expect(rooms.join(identities[1], { mode: "private", code: oldPublic.code })).toEqual({ ok: true });
+    expect(rooms.members.get("1")).not.toBe(oldPublic);
+    expect(rooms.members.get("1").mode).toBe("public");
+    // A link to a public room already removed from memory must still queue.
+    expect(rooms.join(identities[5], { mode: "public", code: "FFFFFFFF" })).toEqual({ ok: true });
+    expect(rooms.members.get("5").mode).toBe("public");
+    rooms.join(identities[2], { mode: "create", capacity: 2 });
+    const lockedPrivate = rooms.members.get("2");
+    rooms.join(identities[3], { mode: "private", code: lockedPrivate.code });
+    lockedPrivate.startPrivate("2");
+    expect(rooms.join(identities[4], { mode: "private", code: lockedPrivate.code })).toEqual({ error: "ROOM_CLOSED" });
+  });
+
+  it("refuses to silently switch users who already occupy another lobby", () => {
+    const rooms = service();
+    rooms.join(identities[0], { mode: "create", capacity: 2 });
+    const first = rooms.members.get("0");
+    const otherCode = rooms.preferred.code;
+    expect(rooms.join(identities[0], { mode: "private", code: otherCode })).toEqual({ error: "ALREADY_IN_ROOM" });
+    expect(rooms.members.get("0")).toBe(first);
+    expect(rooms.join(identities[0], { mode: "private", code: first.code })).toEqual({ ok: true });
+  });
+});
+
+describe("finished match navigation", () => {
+  function roomService() {
+    const clock = makeClock();
+    const publications = [];
+    const rooms = new Rooms({ clock, settings, catalog, audit: () => {},
+      publish: (id, view) => publications.push({ id, view }) });
+    return { rooms, clock, publications };
+  }
+
+  it("returns a finished private match to its original room, preserving code, capacity and host", () => {
+    const { rooms, clock, publications } = roomService();
+    expect(rooms.join(identities[0], { mode: "create", capacity: 6 })).toEqual({ ok: true });
+    const privateRoom = rooms.members.get("0");
+    const { id, code, host } = privateRoom;
+    expect(rooms.join(identities[1], { mode: "private", code })).toEqual({ ok: true });
+    expect(privateRoom.startPrivate("0")).toEqual({ ok: true });
+    expect(rooms.returnToLobby("1", id)).toEqual({ error: "MATCH_NOT_FINISHED" });
+    const firstMatch = privateRoom.match;
+    firstMatch.finish("WIN", [host]);
+    expect(privateRoom.cleanup).toBeDefined();
+    expect(rooms.returnToLobby("1", id)).toEqual({ ok: true });
+    expect(privateRoom).toMatchObject({ id, code, capacity: 6, host, status: "WAITING", match: null, cleanup: null });
+    expect(privateRoom.roster.size).toBe(2);
+    expect(rooms.members.get("0")).toBe(privateRoom);
+    expect(rooms.members.get("1")).toBe(privateRoom);
+    expect(publications.at(-1)).toMatchObject({ id: "1", view: { id, match: null, code } });
+
+    // The old finished-match TTL must not shut down this reused private lobby.
+    clock.tick(settings.completedTtl + 100);
+    expect(rooms.rooms.get(id)).toBe(privateRoom);
+    expect(rooms.returnToLobby("0", id)).toEqual({ error: "MATCH_NOT_FINISHED" });
+    expect(privateRoom.startPrivate("0")).toEqual({ ok: true });
+    expect(privateRoom.match).not.toBe(firstMatch);
+    expect(privateRoom.match.id).not.toBe(firstMatch.id);
+  });
+
+  it("reassigns a departed private host when returning to the lobby", () => {
+    const { rooms } = roomService();
+    rooms.join(identities[0], { mode: "create", capacity: 3 });
+    const privateRoom = rooms.members.get("0");
+    rooms.join(identities[1], { mode: "private", code: privateRoom.code });
+    privateRoom.startPrivate("0");
+    rooms.leave("0", privateRoom.id);
+    privateRoom.match.finish("WIN", [privateRoom.roster.get("1").key]);
+    expect(rooms.returnToLobby("1", privateRoom.id)).toEqual({ ok: true });
+    expect(privateRoom.host).toBe(privateRoom.roster.get("1").key);
+    expect(privateRoom.roster.size).toBe(1);
+  });
+
+  it("starts lobby reconnection grace for players offline when the match ends", () => {
+    const { rooms, clock } = roomService();
+    rooms.join(identities[0], { mode: "create", capacity: 3 });
+    const privateRoom = rooms.members.get("0");
+    rooms.join(identities[1], { mode: "private", code: privateRoom.code });
+    privateRoom.startPrivate("0");
+    rooms.connection("1", false);
+    privateRoom.match.finish("WIN", [privateRoom.roster.get("0").key]);
+    expect(rooms.returnToLobby("0", privateRoom.id)).toEqual({ ok: true });
+    expect(privateRoom.roster.get("1").disconnectTimer).toBeDefined();
+    clock.tick(settings.reconnectMs);
+    expect(privateRoom.roster.has("1")).toBe(false);
+    expect(rooms.members.has("1")).toBe(false);
+    expect(privateRoom.roster.has("0")).toBe(true);
+  });
+
+  it("queues a public player into a fresh lobby without moving other finished-match players", () => {
+    const { rooms, publications } = roomService();
+    rooms.join(identities[0], { mode: "public" });
+    rooms.join(identities[1], { mode: "public" });
+    const finishedRoom = rooms.members.get("0");
+    expect(rooms.requeue("0", finishedRoom.id, identities[0])).toEqual({ error: "MATCH_NOT_FINISHED" });
+    finishedRoom.lock();
+    finishedRoom.match.finish("DRAW", finishedRoom.match.players.map(({ key }) => key));
+    expect(rooms.returnToLobby("0", finishedRoom.id)).toEqual({ error: "PRIVATE_ROOM_ONLY" });
+    expect(rooms.requeue("0", finishedRoom.id, identities[0])).toEqual({ ok: true });
+    const freshRoom = rooms.members.get("0");
+    expect(freshRoom).not.toBe(finishedRoom);
+    expect(freshRoom.mode).toBe("public");
+    expect(freshRoom.match).toBeUndefined();
+    expect(finishedRoom.roster.has("0")).toBe(false);
+    expect(finishedRoom.roster.has("1")).toBe(true);
+    expect(rooms.members.get("1")).toBe(finishedRoom);
+    expect(publications.at(-1)).toMatchObject({ id: "0", view: { id: freshRoom.id, match: null } });
+    expect(rooms.requeue("0", finishedRoom.id, identities[0])).toEqual({ error: "STALE_ROOM" });
+    rooms.join(identities[2], { mode: "public" });
+    expect(rooms.members.get("2")).toBe(freshRoom);
   });
 });

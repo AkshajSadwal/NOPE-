@@ -1,0 +1,233 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "four-basic-geometric-transformations",
+      "title": "Name any one of these four basic geometric transformations",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Translation",
+        "Rotation",
+        "Reflection",
+        {
+          "text": "Dilation",
+          "aliases": [
+            "Enlargement",
+            "Scaling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-triangle-types-by-sides",
+      "title": "Name any one of these three triangle types classified by their side lengths in the school model",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "Equilateral triangle",
+        "Isosceles triangle",
+        "Scalene triangle"
+      ]
+    },
+    {
+      "id": "three-triangle-types-by-angles",
+      "title": "Name any one of these three triangle types classified by their angles",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "Acute triangle",
+        {
+          "text": "Right triangle",
+          "aliases": [
+            "Right-angled triangle"
+          ]
+        },
+        "Obtuse triangle"
+      ]
+    },
+    {
+      "id": "four-conic-sections",
+      "title": "Name any one of these four conic sections in geometry",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Circle",
+        "Ellipse",
+        "Parabola",
+        "Hyperbola"
+      ]
+    },
+    {
+      "id": "two-parity-classes-integers",
+      "title": "Name any one of these two parity classes of integers",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Even numbers",
+          "aliases": [
+            "Even"
+          ]
+        },
+        {
+          "text": "Odd numbers",
+          "aliases": [
+            "Odd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-spatial-dimensions",
+      "title": "Name any one of these three dimensions used to describe ordinary space",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "Length",
+        {
+          "text": "Width",
+          "aliases": [
+            "Breadth"
+          ]
+        },
+        {
+          "text": "Height",
+          "aliases": [
+            "Depth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-terms-of-long-division",
+      "title": "Name any one of these four terms in a division calculation with a remainder",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Dividend",
+        "Divisor",
+        "Quotient",
+        "Remainder"
+      ]
+    },
+    {
+      "id": "three-types-of-number-by-sign",
+      "title": "Name any one of these three sign categories for real numbers",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Positive numbers",
+        "Negative numbers",
+        {
+          "text": "Zero",
+          "aliases": [
+            "Zero is neither positive nor negative"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-standard-operations-on-sets",
+      "title": "Name any one of these four basic operations on sets",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Union",
+        "Intersection",
+        {
+          "text": "Difference",
+          "aliases": [
+            "Set difference"
+          ]
+        },
+        {
+          "text": "Complement",
+          "aliases": [
+            "Set complement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-trigonometric-ratios",
+      "title": "Name any one of these three basic trigonometric ratios in a right triangle",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sine",
+          "aliases": [
+            "sin"
+          ]
+        },
+        {
+          "text": "Cosine",
+          "aliases": [
+            "cos"
+          ]
+        },
+        {
+          "text": "Tangent",
+          "aliases": [
+            "tan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-classical-mathematical-means",
+      "title": "Name any one of these three classical mathematical means",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Arithmetic mean",
+          "aliases": [
+            "AM"
+          ]
+        },
+        {
+          "text": "Geometric mean",
+          "aliases": [
+            "GM"
+          ]
+        },
+        {
+          "text": "Harmonic mean",
+          "aliases": [
+            "HM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-angle-classes-zero-to-180",
+      "title": "Name any one of these four angle classes from zero degrees through 180 degrees in elementary geometry",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "Acute angle",
+        "Right angle",
+        "Obtuse angle",
+        "Straight angle"
+      ]
+    },
+    {
+      "id": "three-common-fraction-forms",
+      "title": "Name any one of these three common fraction forms taught in elementary arithmetic",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "Proper fraction",
+        "Improper fraction",
+        {
+          "text": "Mixed number",
+          "aliases": [
+            "Mixed fraction"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "eight-abo-rh-blood-types",
+      "title": "Name any one of the eight common ABO and Rh blood types",
+      "topic": "Human Body",
+      "difficulty": "easy",
+      "answers": [
+        "A positive",
+        "A negative",
+        "B positive",
+        "B negative",
+        "AB positive",
+        "AB negative",
+        "O positive",
+        "O negative"
+      ]
+    },
+    {
+      "id": "eight-carpal-bones",
+      "title": "Name any one of the eight carpal bones in a human wrist",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Scaphoid",
+        "Lunate",
+        "Triquetrum",
+        "Pisiform",
+        "Trapezium",
+        "Trapezoid",
+        "Capitate",
+        "Hamate"
+      ]
+    },
+    {
+      "id": "five-lumbar-vertebrae",
+      "title": "Name any one of the five lumbar vertebrae in the human spine",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    {
+      "id": "five-thick-skin-epidermis-layers",
+      "title": "Name any one of the five layers of the epidermis in thick skin",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Stratum basale",
+        "Stratum spinosum",
+        "Stratum granulosum",
+        "Stratum lucidum",
+        "Stratum corneum"
+      ]
+    },
+    {
+      "id": "four-abdominal-quadrants",
+      "title": "Name any one of the four quadrants used to describe the human abdomen",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Right upper quadrant",
+        "Left upper quadrant",
+        "Right lower quadrant",
+        "Left lower quadrant"
+      ]
+    },
+    {
+      "id": "four-anatomical-planes",
+      "title": "Name any one of the four commonly used anatomical body planes",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sagittal plane",
+          "aliases": [
+            "Median plane when midline"
+          ]
+        },
+        {
+          "text": "Coronal plane",
+          "aliases": [
+            "Frontal plane"
+          ]
+        },
+        {
+          "text": "Transverse plane",
+          "aliases": [
+            "Horizontal plane",
+            "Axial plane"
+          ]
+        },
+        "Oblique plane"
+      ]
+    },
+    {
+      "id": "four-brain-ventricles",
+      "title": "Name any one of the four ventricles in the human brain",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Right lateral ventricle",
+        "Left lateral ventricle",
+        "Third ventricle",
+        "Fourth ventricle"
+      ]
+    },
+    {
+      "id": "four-lobes-of-human-liver",
+      "title": "Name any one of the four anatomical lobes of the human liver",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Right lobe",
+        "Left lobe",
+        "Caudate lobe",
+        "Quadrate lobe"
+      ]
+    },
+    {
+      "id": "four-stomach-regions",
+      "title": "Name any one of the four main anatomical regions of the human stomach",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Cardia",
+        "Fundus",
+        "Body of the stomach",
+        "Pylorus"
+      ]
+    },
+    {
+      "id": "seven-cervical-vertebrae",
+      "title": "Name any one of the seven cervical vertebrae in the human spine",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "C1",
+          "aliases": [
+            "First cervical vertebra",
+            "Atlas"
+          ]
+        },
+        {
+          "text": "C2",
+          "aliases": [
+            "Second cervical vertebra",
+            "Axis"
+          ]
+        },
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "id": "seven-tarsal-bones",
+      "title": "Name any one of the seven tarsal bones in a human foot",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "Talus",
+        "Calcaneus",
+        "Navicular",
+        "Cuboid",
+        "Medial cuneiform",
+        "Intermediate cuneiform",
+        "Lateral cuneiform"
+      ]
+    },
+    {
+      "id": "three-blood-vessel-wall-layers",
+      "title": "Name any one of the three layers of a typical blood-vessel wall",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Tunica intima",
+          "aliases": [
+            "Tunica interna"
+          ]
+        },
+        "Tunica media",
+        {
+          "text": "Tunica externa",
+          "aliases": [
+            "Tunica adventitia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-eyeball-tunics",
+      "title": "Name any one of the three main coats or tunics of the human eyeball",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Fibrous tunic",
+          "aliases": [
+            "Outer coat"
+          ]
+        },
+        {
+          "text": "Vascular tunic",
+          "aliases": [
+            "Uvea",
+            "Middle coat"
+          ]
+        },
+        {
+          "text": "Neural tunic",
+          "aliases": [
+            "Retina",
+            "Inner coat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-major-skin-layers-and-subcutis",
+      "title": "Name any one of the three main layers commonly shown in a basic skin diagram",
+      "topic": "Human Body",
+      "difficulty": "easy",
+      "answers": [
+        "Epidermis",
+        "Dermis",
+        "Hypodermis"
+      ]
+    },
+    {
+      "id": "three-types-of-muscle-fibre-by-physiology",
+      "title": "Name any one of the three skeletal muscle fibre types commonly labelled Type I, Type IIa and Type IIx",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Type I muscle fibre",
+          "aliases": [
+            "Slow-twitch fibre"
+          ]
+        },
+        {
+          "text": "Type IIa muscle fibre",
+          "aliases": [
+            "Fast oxidative-glycolytic fibre"
+          ]
+        },
+        {
+          "text": "Type IIx muscle fibre",
+          "aliases": [
+            "Fast glycolytic fibre"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-types-of-synovial-joint-axis",
+      "title": "Name any one of the three broad movement-axis groups used for synovial joints in a basic anatomy model",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Uniaxial",
+          "aliases": [
+            "Monaxial"
+          ]
+        },
+        "Biaxial",
+        {
+          "text": "Multiaxial",
+          "aliases": [
+            "Triaxial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twelve-thoracic-vertebrae",
+      "title": "Name any one of the twelve thoracic vertebrae in the human spine",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ]
+    },
+    {
+      "id": "two-forearm-bones",
+      "title": "Name either of the two bones in the human forearm",
+      "topic": "Human Body",
+      "difficulty": "easy",
+      "answers": [
+        "Radius",
+        "Ulna"
+      ]
+    },
+    {
+      "id": "two-lower-leg-bones",
+      "title": "Name either of the two bones in the lower leg",
+      "topic": "Human Body",
+      "difficulty": "easy",
+      "answers": [
+        "Tibia",
+        "Fibula"
+      ]
+    },
+    {
+      "id": "two-retinal-photoreceptor-types",
+      "title": "Name either of the two main types of photoreceptor cells in the human retina",
+      "topic": "Human Body",
+      "difficulty": "easy",
+      "answers": [
+        "Rods",
+        "Cones"
+      ]
+    },
+    {
+      "id": "two-types-of-respiration",
+      "title": "Name either of the two main types of respiration described in basic human physiology",
+      "topic": "Human Body",
+      "difficulty": "medium",
+      "answers": [
+        "External respiration",
+        "Internal respiration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "cardinal-directions",
+      "title": "Name any one of the four main compass directions",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "North",
+          "aliases": [
+            "N"
+          ]
+        },
+        {
+          "text": "South",
+          "aliases": [
+            "S"
+          ]
+        },
+        {
+          "text": "East",
+          "aliases": [
+            "E"
+          ]
+        },
+        {
+          "text": "West",
+          "aliases": [
+            "W"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intercardinal-directions",
+      "title": "Name any one of the four diagonal compass directions",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Northeast",
+          "aliases": [
+            "North-east",
+            "North East",
+            "NE"
+          ]
+        },
+        {
+          "text": "Southeast",
+          "aliases": [
+            "South-east",
+            "South East",
+            "SE"
+          ]
+        },
+        {
+          "text": "Southwest",
+          "aliases": [
+            "South-west",
+            "South West",
+            "SW"
+          ]
+        },
+        {
+          "text": "Northwest",
+          "aliases": [
+            "North-west",
+            "North West",
+            "NW"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "continents-seven-model",
+      "title": "Name any one of the seven continents in the seven-continent model",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Asia",
+        "Africa",
+        "North America",
+        "South America",
+        "Antarctica",
+        "Europe",
+        "Australia"
+      ]
+    },
+    {
+      "id": "five-oceans",
+      "title": "Name any one of the five oceans",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        {
+          "text": "Southern Ocean",
+          "aliases": [
+            "Antarctic Ocean"
+          ]
+        },
+        "Arctic Ocean"
+      ]
+    },
+    {
+      "id": "uk-constituent-countries",
+      "title": "Name any one of the four countries that make up the United Kingdom",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ]
+    },
+    {
+      "id": "nordic-countries",
+      "title": "Name any one of the five Nordic countries",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Denmark",
+        "Finland",
+        "Iceland",
+        "Norway",
+        "Sweden"
+      ]
+    },
+    {
+      "id": "scandinavian-countries",
+      "title": "Name any one of the three Scandinavian countries",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Denmark",
+        "Norway",
+        "Sweden"
+      ]
+    },
+    {
+      "id": "g7-country-members",
+      "title": "Name any one of the seven countries in the G7",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Canada",
+        "France",
+        "Germany",
+        "Italy",
+        "Japan",
+        {
+          "text": "United Kingdom",
+          "aliases": [
+            "UK",
+            "U.K."
+          ]
+        },
+        {
+          "text": "United States",
+          "aliases": [
+            "USA",
+            "U.S.A.",
+            "US",
+            "U.S.",
+            "United States of America"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uae-emirates",
+      "title": "Name any one of the seven emirates of the United Arab Emirates",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Abu Dhabi",
+        "Dubai",
+        "Sharjah",
+        "Ajman",
+        {
+          "text": "Umm Al Quwain",
+          "aliases": [
+            "Umm al-Qaywayn",
+            "Umm Al-Quwain"
+          ]
+        },
+        {
+          "text": "Ras Al Khaimah",
+          "aliases": [
+            "Ras al-Khaymah",
+            "Ras Al-Khaimah"
+          ]
+        },
+        "Fujairah"
+      ]
+    },
+    {
+      "id": "japan-four-main-islands",
+      "title": "Name any one of the four main islands of Japan",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Hokkaido",
+        {
+          "text": "Honshu",
+          "aliases": [
+            "Honshū"
+          ]
+        },
+        "Shikoku",
+        {
+          "text": "Kyushu",
+          "aliases": [
+            "Kyūshū"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "australia-six-states",
+      "title": "Name any one of the six states of Australia",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "New South Wales",
+          "aliases": [
+            "NSW"
+          ]
+        },
+        {
+          "text": "Queensland",
+          "aliases": [
+            "QLD"
+          ]
+        },
+        {
+          "text": "South Australia",
+          "aliases": [
+            "SA"
+          ]
+        },
+        {
+          "text": "Tasmania",
+          "aliases": [
+            "TAS"
+          ]
+        },
+        {
+          "text": "Victoria",
+          "aliases": [
+            "VIC"
+          ]
+        },
+        {
+          "text": "Western Australia",
+          "aliases": [
+            "WA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "north-america-great-lakes",
+      "title": "Name any one of the five Great Lakes of North America",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Lake Superior",
+          "aliases": [
+            "Superior"
+          ]
+        },
+        {
+          "text": "Lake Michigan",
+          "aliases": [
+            "Michigan"
+          ]
+        },
+        {
+          "text": "Lake Huron",
+          "aliases": [
+            "Huron"
+          ]
+        },
+        {
+          "text": "Lake Erie",
+          "aliases": [
+            "Erie"
+          ]
+        },
+        {
+          "text": "Lake Ontario",
+          "aliases": [
+            "Ontario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benelux-countries",
+      "title": "Name any one of the three Benelux countries",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Belgium",
+        "Netherlands",
+        "Luxembourg"
+      ]
+    },
+    {
+      "id": "baltic-states",
+      "title": "Name any one of the three Baltic states",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Estonia",
+        "Latvia",
+        "Lithuania"
+      ]
+    },
+    {
+      "id": "germany-land-neighbours",
+      "title": "Name any one of the nine countries that share a land border with Germany",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Denmark",
+        "Poland",
+        {
+          "text": "Czechia",
+          "aliases": [
+            "Czech Republic"
+          ]
+        },
+        "Austria",
+        "Switzerland",
+        "France",
+        "Luxembourg",
+        "Belgium",
+        "Netherlands"
+      ]
+    },
+    {
+      "id": "mainland-france-land-neighbours",
+      "title": "Name any one of the eight countries that border mainland France",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Belgium",
+        "Luxembourg",
+        "Germany",
+        "Switzerland",
+        "Italy",
+        "Monaco",
+        "Spain",
+        "Andorra"
+      ]
+    },
+    {
+      "id": "korean-peninsula-states",
+      "title": "Name any one of the two countries on the Korean Peninsula",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "North Korea",
+          "aliases": [
+            "Democratic People’s Republic of Korea",
+            "Democratic People's Republic of Korea",
+            "DPRK"
+          ]
+        },
+        {
+          "text": "South Korea",
+          "aliases": [
+            "Republic of Korea",
+            "ROK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central-asia-five-countries",
+      "title": "Name any one of the five countries commonly grouped as Central Asia",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Kazakhstan",
+        "Kyrgyzstan",
+        "Tajikistan",
+        "Turkmenistan",
+        "Uzbekistan"
+      ]
+    },
+    {
+      "id": "visegrad-four-countries",
+      "title": "Name any one of the four countries in the Visegrád Group",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Poland",
+        {
+          "text": "Czechia",
+          "aliases": [
+            "Czech Republic"
+          ]
+        },
+        "Slovakia",
+        "Hungary"
+      ]
+    },
+    {
+      "id": "hispaniola-countries",
+      "title": "Name either of the two countries on the island of Hispaniola",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Haiti",
+        "Dominican Republic"
+      ]
+    },
+    {
+      "id": "borneo-countries",
+      "title": "Name any one of the three countries that have territory on the island of Borneo",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Brunei",
+          "aliases": [
+            "Brunei Darussalam"
+          ]
+        },
+        "Indonesia",
+        "Malaysia"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "bts-seven-members",
+      "title": "Name any one of the seven members of BTS",
+      "topic": "Music",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "RM",
+          "aliases": [
+            "Kim Nam-joon",
+            "Kim Namjoon",
+            "Namjoon"
+          ]
+        },
+        {
+          "text": "Jin",
+          "aliases": [
+            "Kim Seok-jin",
+            "Kim Seokjin",
+            "Seokjin"
+          ]
+        },
+        {
+          "text": "SUGA",
+          "aliases": [
+            "Agust D",
+            "Min Yoon-gi",
+            "Min Yoongi",
+            "Yoongi"
+          ]
+        },
+        {
+          "text": "j-hope",
+          "aliases": [
+            "J Hope",
+            "Jung Ho-seok",
+            "Jung Hoseok",
+            "Hoseok"
+          ]
+        },
+        {
+          "text": "Jimin",
+          "aliases": [
+            "Park Ji-min",
+            "Park Jimin"
+          ]
+        },
+        {
+          "text": "V",
+          "aliases": [
+            "Kim Tae-hyung",
+            "Kim Taehyung",
+            "Taehyung"
+          ]
+        },
+        {
+          "text": "Jung Kook",
+          "aliases": [
+            "Jungkook",
+            "Jeon Jung-kook",
+            "Jeon Jungkook"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blackpink-four-members",
+      "title": "Name any one of the four members of BLACKPINK",
+      "topic": "Music",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Jisoo",
+          "aliases": [
+            "Kim Jisoo",
+            "Kim Ji-soo"
+          ]
+        },
+        {
+          "text": "Jennie",
+          "aliases": [
+            "Jennie Kim",
+            "Kim Jennie"
+          ]
+        },
+        {
+          "text": "Rosé",
+          "aliases": [
+            "Rose",
+            "Roseanne Park",
+            "Park Chae-young",
+            "Park Chaeyoung"
+          ]
+        },
+        {
+          "text": "Lisa",
+          "aliases": [
+            "Lalisa Manobal",
+            "Lalisa Manoban",
+            "Pranpriya Manobal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abba-four-members",
+      "title": "Name any one of the four members of ABBA",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Agnetha Fältskog",
+          "aliases": [
+            "Agnetha Faltskog",
+            "Agnetha"
+          ]
+        },
+        {
+          "text": "Anni-Frid Lyngstad",
+          "aliases": [
+            "Anni Frid Lyngstad",
+            "Anni-Frid",
+            "Frida"
+          ]
+        },
+        {
+          "text": "Benny Andersson",
+          "aliases": [
+            "Benny"
+          ]
+        },
+        {
+          "text": "Björn Ulvaeus",
+          "aliases": [
+            "Bjorn Ulvaeus",
+            "Björn",
+            "Bjorn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nsync-five-members",
+      "title": "Name any one of the five members of *NSYNC",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Justin Timberlake",
+        "JC Chasez",
+        "Chris Kirkpatrick",
+        "Joey Fatone",
+        "Lance Bass"
+      ]
+    },
+    {
+      "id": "backstreet-boys-five-members",
+      "title": "Name any one of the five members of the Backstreet Boys",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "AJ McLean",
+          "aliases": [
+            "A.J. McLean",
+            "Alexander James McLean"
+          ]
+        },
+        "Howie Dorough",
+        "Nick Carter",
+        "Kevin Richardson",
+        "Brian Littrell"
+      ]
+    },
+    {
+      "id": "spice-girls-five-members",
+      "title": "Name any one of the five original members of the Spice Girls",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Melanie Brown",
+          "aliases": [
+            "Mel B",
+            "Scary Spice"
+          ]
+        },
+        {
+          "text": "Melanie Chisholm",
+          "aliases": [
+            "Mel C",
+            "Sporty Spice"
+          ]
+        },
+        {
+          "text": "Emma Bunton",
+          "aliases": [
+            "Baby Spice"
+          ]
+        },
+        {
+          "text": "Geri Halliwell",
+          "aliases": [
+            "Ginger Spice",
+            "Geri Horner"
+          ]
+        },
+        {
+          "text": "Victoria Beckham",
+          "aliases": [
+            "Posh Spice",
+            "Victoria Adams"
+          ]
+        }
+      ]
+    }
+  ]
+}

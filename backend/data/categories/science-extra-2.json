@@ -1,0 +1,494 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "ten-basic-cloud-genera",
+      "title": "Name any one of the 10 basic genera of clouds",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Cirrus",
+        "Cirrocumulus",
+        "Cirrostratus",
+        "Altocumulus",
+        "Altostratus",
+        "Nimbostratus",
+        "Stratocumulus",
+        "Stratus",
+        "Cumulus",
+        "Cumulonimbus"
+      ]
+    },
+    {
+      "id": "three-basic-cloud-forms",
+      "title": "Name any one of the three basic cloud forms",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Cirrus",
+        "Cumulus",
+        "Stratus"
+      ]
+    },
+    {
+      "id": "three-tectonic-plate-boundaries",
+      "title": "Name any one of the three main types of tectonic plate boundary",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Divergent boundary",
+          "aliases": [
+            "Constructive boundary",
+            "Divergent plate boundary"
+          ]
+        },
+        {
+          "text": "Convergent boundary",
+          "aliases": [
+            "Destructive boundary",
+            "Convergent plate boundary"
+          ]
+        },
+        {
+          "text": "Transform boundary",
+          "aliases": [
+            "Conservative boundary",
+            "Transform plate boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-principal-volcano-types-usgs",
+      "title": "Name any one of the four principal types of volcano",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Cinder cone",
+        {
+          "text": "Composite volcano",
+          "aliases": [
+            "Stratovolcano",
+            "Composite cone"
+          ]
+        },
+        "Shield volcano",
+        "Lava dome"
+      ]
+    },
+    {
+      "id": "four-main-human-tissue-types",
+      "title": "Name any one of the four main types of tissue in the human body",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Epithelial tissue",
+          "aliases": [
+            "Epithelium"
+          ]
+        },
+        "Connective tissue",
+        {
+          "text": "Muscle tissue",
+          "aliases": [
+            "Muscular tissue"
+          ]
+        },
+        {
+          "text": "Nervous tissue",
+          "aliases": [
+            "Nerve tissue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-biological-macromolecule-classes",
+      "title": "Name any one of the four major classes of biological macromolecules",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Carbohydrates",
+        {
+          "text": "Lipids",
+          "aliases": [
+            "Fats",
+            "Oils"
+          ]
+        },
+        "Proteins",
+        {
+          "text": "Nucleic acids",
+          "aliases": [
+            "Nucleic acid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-basic-cell-types",
+      "title": "Name either of the two basic types of cells",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Prokaryotic cell",
+          "aliases": [
+            "Prokaryote",
+            "Prokaryotic"
+          ]
+        },
+        {
+          "text": "Eukaryotic cell",
+          "aliases": [
+            "Eukaryote",
+            "Eukaryotic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-main-rna-types",
+      "title": "Name any one of the three main types of RNA taught in basic biology",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Messenger RNA",
+          "aliases": [
+            "mRNA",
+            "messenger ribonucleic acid"
+          ]
+        },
+        {
+          "text": "Transfer RNA",
+          "aliases": [
+            "tRNA",
+            "transfer ribonucleic acid"
+          ]
+        },
+        {
+          "text": "Ribosomal RNA",
+          "aliases": [
+            "rRNA",
+            "ribosomal ribonucleic acid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-main-white-blood-cell-types",
+      "title": "Name any one of the five main types of white blood cell",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Neutrophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Eosinophil",
+        "Basophil"
+      ]
+    },
+    {
+      "id": "five-antibody-classes",
+      "title": "Name any one of the five main classes of antibodies",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "IgA",
+        "IgD",
+        "IgE",
+        "IgG",
+        "IgM"
+      ]
+    },
+    {
+      "id": "three-formed-elements-of-blood",
+      "title": "Name any one of the three formed elements of blood",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Red blood cells",
+          "aliases": [
+            "RBCs",
+            "Erythrocytes"
+          ]
+        },
+        {
+          "text": "White blood cells",
+          "aliases": [
+            "WBCs",
+            "Leukocytes"
+          ]
+        },
+        {
+          "text": "Platelets",
+          "aliases": [
+            "Thrombocytes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-main-parts-of-neuron",
+      "title": "Name any one of the three main parts of a neuron in a basic diagram",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Dendrites",
+        {
+          "text": "Cell body",
+          "aliases": [
+            "Soma",
+            "Cell body (soma)"
+          ]
+        },
+        "Axon"
+      ]
+    },
+    {
+      "id": "three-coral-reef-types",
+      "title": "Name any one of the three main types of coral reef",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Fringing reef",
+          "aliases": [
+            "Fringing reefs"
+          ]
+        },
+        {
+          "text": "Barrier reef",
+          "aliases": [
+            "Barrier reefs"
+          ]
+        },
+        {
+          "text": "Atoll",
+          "aliases": [
+            "Atoll reef",
+            "Atoll reefs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-plant-life-span-groups",
+      "title": "Name any one of the three plant groups based on life span",
+      "topic": "Nature",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Annual",
+          "aliases": [
+            "Annual plant",
+            "Annual plants"
+          ]
+        },
+        {
+          "text": "Biennial",
+          "aliases": [
+            "Biennial plant",
+            "Biennial plants"
+          ]
+        },
+        {
+          "text": "Perennial",
+          "aliases": [
+            "Perennial plant",
+            "Perennial plants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-ocean-depth-zones",
+      "title": "Name any one of the five major depth zones of the ocean",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Epipelagic zone",
+          "aliases": [
+            "Sunlight zone",
+            "Euphotic zone",
+            "Sunlit zone"
+          ]
+        },
+        {
+          "text": "Mesopelagic zone",
+          "aliases": [
+            "Twilight zone",
+            "Dysphotic zone"
+          ]
+        },
+        {
+          "text": "Bathypelagic zone",
+          "aliases": [
+            "Midnight zone"
+          ]
+        },
+        {
+          "text": "Abyssopelagic zone",
+          "aliases": [
+            "Abyssal zone",
+            "The abyss"
+          ]
+        },
+        {
+          "text": "Hadal zone",
+          "aliases": [
+            "Hadalpelagic zone",
+            "Hadalpelagic",
+            "Trench zone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-joint-types-by-movement",
+      "title": "Name any one of the three joint groups based on how much they move",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Immovable joints",
+          "aliases": [
+            "Fixed joints",
+            "Synarthroses",
+            "Synarthrosis"
+          ]
+        },
+        {
+          "text": "Slightly movable joints",
+          "aliases": [
+            "Amphiarthroses",
+            "Amphiarthrosis"
+          ]
+        },
+        {
+          "text": "Freely movable joints",
+          "aliases": [
+            "Synovial joints",
+            "Diarthroses",
+            "Diarthrosis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-carbohydrate-types-by-size",
+      "title": "Name any one of the three main groups of carbohydrates based on the number of sugar units",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Monosaccharides",
+          "aliases": [
+            "Monosaccharide",
+            "Simple sugar"
+          ]
+        },
+        {
+          "text": "Disaccharides",
+          "aliases": [
+            "Disaccharide"
+          ]
+        },
+        {
+          "text": "Polysaccharides",
+          "aliases": [
+            "Polysaccharide",
+            "Complex carbohydrates"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-primary-colours-ryb-model",
+      "title": "Name any one of the three primary colours in the traditional RYB paint model",
+      "topic": "Art and Science",
+      "difficulty": "easy",
+      "answers": [
+        "Red",
+        "Yellow",
+        "Blue"
+      ]
+    },
+    {
+      "id": "three-secondary-colours-ryb-model",
+      "title": "Name any one of the three secondary colours in the traditional RYB paint model",
+      "topic": "Art and Science",
+      "difficulty": "easy",
+      "answers": [
+        "Orange",
+        "Green",
+        {
+          "text": "Violet",
+          "aliases": [
+            "Purple"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-cmyk-printing-colours",
+      "title": "Name any one of the four colours in the CMYK printing model",
+      "topic": "Art and Science",
+      "difficulty": "medium",
+      "answers": [
+        "Cyan",
+        "Magenta",
+        "Yellow",
+        {
+          "text": "Black",
+          "aliases": [
+            "Key",
+            "Key colour",
+            "K"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-basic-weather-front-types",
+      "title": "Name any one of the four main types of weather front",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Cold front",
+        "Warm front",
+        "Stationary front",
+        "Occluded front"
+      ]
+    },
+    {
+      "id": "five-hubble-tuning-fork-galaxy-classes",
+      "title": "Name any one of the five galaxy classes in the Hubble tuning-fork classification",
+      "topic": "Space",
+      "difficulty": "medium",
+      "answers": [
+        "Elliptical galaxy",
+        {
+          "text": "Lenticular galaxy",
+          "aliases": [
+            "S0 galaxy",
+            "Lenticular"
+          ]
+        },
+        {
+          "text": "Spiral galaxy",
+          "aliases": [
+            "Unbarred spiral galaxy"
+          ]
+        },
+        "Barred spiral galaxy",
+        "Irregular galaxy"
+      ]
+    }
+  ]
+}

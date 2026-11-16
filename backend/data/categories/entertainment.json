@@ -1,0 +1,479 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "tom-and-jerry-main-pair",
+      "title": "Name either of the two main characters in Tom and Jerry",
+      "topic": "Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        "Tom",
+        "Jerry"
+      ]
+    },
+    {
+      "id": "teletubbies-four",
+      "title": "Name any one of the four Teletubbies",
+      "topic": "Children’s TV",
+      "difficulty": "easy",
+      "answers": [
+        "Tinky Winky",
+        "Dipsy",
+        {
+          "text": "Laa-Laa",
+          "aliases": [
+            "Laa Laa",
+            "Laalaa"
+          ]
+        },
+        "Po"
+      ]
+    },
+    {
+      "id": "teenage-mutant-ninja-turtles",
+      "title": "Name any one of the four Teenage Mutant Ninja Turtles",
+      "topic": "Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Leonardo",
+          "aliases": [
+            "Leo"
+          ]
+        },
+        {
+          "text": "Donatello",
+          "aliases": [
+            "Donnie"
+          ]
+        },
+        {
+          "text": "Michelangelo",
+          "aliases": [
+            "Mikey",
+            "Mike"
+          ]
+        },
+        {
+          "text": "Raphael",
+          "aliases": [
+            "Raph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powerpuff-girls",
+      "title": "Name any one of the three Powerpuff Girls",
+      "topic": "Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        "Blossom",
+        "Bubbles",
+        "Buttercup"
+      ]
+    },
+    {
+      "id": "hogwarts-houses",
+      "title": "Name any one of the four Hogwarts houses",
+      "topic": "Books and Films",
+      "difficulty": "easy",
+      "answers": [
+        "Gryffindor",
+        "Hufflepuff",
+        "Ravenclaw",
+        "Slytherin"
+      ]
+    },
+    {
+      "id": "original-avengers-2012-film",
+      "title": "Name any one of the six original Avengers in the 2012 film",
+      "topic": "Films",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Iron Man",
+          "aliases": [
+            "Tony Stark"
+          ]
+        },
+        {
+          "text": "Captain America",
+          "aliases": [
+            "Steve Rogers"
+          ]
+        },
+        {
+          "text": "Thor",
+          "aliases": [
+            "Thor Odinson",
+            "Odinson"
+          ]
+        },
+        {
+          "text": "Hulk",
+          "aliases": [
+            "Bruce Banner"
+          ]
+        },
+        {
+          "text": "Black Widow",
+          "aliases": [
+            "Natasha Romanoff",
+            "Natasha"
+          ]
+        },
+        {
+          "text": "Hawkeye",
+          "aliases": [
+            "Clint Barton"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snow-white-seven-dwarfs",
+      "title": "Name any one of the seven dwarfs in Disney’s Snow White",
+      "topic": "Films",
+      "difficulty": "easy",
+      "answers": [
+        "Doc",
+        "Grumpy",
+        "Happy",
+        "Sleepy",
+        "Bashful",
+        "Sneezy",
+        "Dopey"
+      ]
+    },
+    {
+      "id": "eight-harry-potter-films",
+      "title": "Name any one of the eight main Harry Potter films",
+      "topic": "Films",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Harry Potter and the Philosopher’s Stone",
+          "aliases": [
+            "Harry Potter and the Philosopher's Stone",
+            "Harry Potter and the Sorcerer’s Stone",
+            "Harry Potter and the Sorcerer's Stone"
+          ]
+        },
+        "Harry Potter and the Chamber of Secrets",
+        "Harry Potter and the Prisoner of Azkaban",
+        "Harry Potter and the Goblet of Fire",
+        "Harry Potter and the Order of the Phoenix",
+        "Harry Potter and the Half-Blood Prince",
+        {
+          "text": "Harry Potter and the Deathly Hallows – Part 1",
+          "aliases": [
+            "Harry Potter and the Deathly Hallows Part 1",
+            "Harry Potter and the Deathly Hallows – Part One"
+          ]
+        },
+        {
+          "text": "Harry Potter and the Deathly Hallows – Part 2",
+          "aliases": [
+            "Harry Potter and the Deathly Hallows Part 2",
+            "Harry Potter and the Deathly Hallows – Part Two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanto-starter-pokemon",
+      "title": "Name any one of the three first partner Pokémon from the Kanto region",
+      "topic": "Games and Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        "Bulbasaur",
+        "Charmander",
+        "Squirtle"
+      ]
+    },
+    {
+      "id": "we-bare-bears-brothers",
+      "title": "Name any one of the three bear brothers in We Bare Bears",
+      "topic": "Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Grizzly",
+          "aliases": [
+            "Grizz"
+          ]
+        },
+        {
+          "text": "Panda",
+          "aliases": [
+            "Pan-Pan"
+          ]
+        },
+        "Ice Bear"
+      ]
+    },
+    {
+      "id": "frozen-sisters",
+      "title": "Name either of the two sisters in Disney’s Frozen",
+      "topic": "Films",
+      "difficulty": "easy",
+      "answers": [
+        "Anna",
+        "Elsa"
+      ]
+    },
+    {
+      "id": "despicable-me-main-minion-trio",
+      "title": "Name any one of the three Minions in the main trio",
+      "topic": "Films",
+      "difficulty": "easy",
+      "answers": [
+        "Kevin",
+        "Stuart",
+        "Bob"
+      ]
+    },
+    {
+      "id": "original-chipmunks-trio",
+      "title": "Name any one of the three original Chipmunks",
+      "topic": "Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        "Alvin",
+        "Simon",
+        "Theodore"
+      ]
+    },
+    {
+      "id": "friends-main-six",
+      "title": "Name any one of the six main friends in the TV show Friends",
+      "topic": "TV Shows",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Rachel Green",
+          "aliases": [
+            "Rachel"
+          ]
+        },
+        {
+          "text": "Ross Geller",
+          "aliases": [
+            "Ross"
+          ]
+        },
+        {
+          "text": "Monica Geller",
+          "aliases": [
+            "Monica"
+          ]
+        },
+        {
+          "text": "Chandler Bing",
+          "aliases": [
+            "Chandler"
+          ]
+        },
+        {
+          "text": "Joey Tribbiani",
+          "aliases": [
+            "Joey"
+          ]
+        },
+        {
+          "text": "Phoebe Buffay",
+          "aliases": [
+            "Phoebe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beatles-four-members",
+      "title": "Name any one of the four members of The Beatles",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "John Lennon",
+          "aliases": [
+            "John"
+          ]
+        },
+        {
+          "text": "Paul McCartney",
+          "aliases": [
+            "Paul"
+          ]
+        },
+        {
+          "text": "George Harrison",
+          "aliases": [
+            "George"
+          ]
+        },
+        {
+          "text": "Ringo Starr",
+          "aliases": [
+            "Ringo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scooby-doo-mystery-inc-original-five",
+      "title": "Name any one of the five members of the original Mystery Inc. gang",
+      "topic": "Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        "Fred Jones",
+        "Daphne Blake",
+        "Velma Dinkley",
+        {
+          "text": "Shaggy Rogers",
+          "aliases": [
+            "Shaggy"
+          ]
+        },
+        {
+          "text": "Scooby-Doo",
+          "aliases": [
+            "Scooby"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fantastic-four-members",
+      "title": "Name any one of the four members of the Fantastic Four",
+      "topic": "Comics and Films",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Mister Fantastic",
+          "aliases": [
+            "Mr. Fantastic",
+            "Mr Fantastic",
+            "Reed Richards"
+          ]
+        },
+        {
+          "text": "Invisible Woman",
+          "aliases": [
+            "Susan Storm",
+            "Sue Storm"
+          ]
+        },
+        {
+          "text": "Human Torch",
+          "aliases": [
+            "Johnny Storm"
+          ]
+        },
+        {
+          "text": "The Thing",
+          "aliases": [
+            "Ben Grimm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wizard-of-oz-dorothys-four-companions",
+      "title": "Name any one of Dorothy’s four companions in The Wizard of Oz",
+      "topic": "Books and Films",
+      "difficulty": "easy",
+      "answers": [
+        "Scarecrow",
+        {
+          "text": "Tin Man",
+          "aliases": [
+            "Tin Woodman"
+          ]
+        },
+        "Cowardly Lion",
+        "Toto"
+      ]
+    },
+    {
+      "id": "incredibles-family-five",
+      "title": "Name any one of the five members of the Parr family in The Incredibles",
+      "topic": "Films",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Mr. Incredible",
+          "aliases": [
+            "Mister Incredible",
+            "Bob Parr"
+          ]
+        },
+        {
+          "text": "Elastigirl",
+          "aliases": [
+            "Helen Parr"
+          ]
+        },
+        {
+          "text": "Violet",
+          "aliases": [
+            "Violet Parr"
+          ]
+        },
+        {
+          "text": "Dash",
+          "aliases": [
+            "Dashiell Parr",
+            "Dash Parr"
+          ]
+        },
+        {
+          "text": "Jack-Jack",
+          "aliases": [
+            "Jack Jack",
+            "Jack-Jack Parr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simpsons-core-family-five",
+      "title": "Name any one of the five members of the Simpson family",
+      "topic": "TV Shows",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Homer",
+          "aliases": [
+            "Homer Simpson"
+          ]
+        },
+        {
+          "text": "Marge",
+          "aliases": [
+            "Marge Simpson"
+          ]
+        },
+        {
+          "text": "Bart",
+          "aliases": [
+            "Bart Simpson"
+          ]
+        },
+        {
+          "text": "Lisa",
+          "aliases": [
+            "Lisa Simpson"
+          ]
+        },
+        {
+          "text": "Maggie",
+          "aliases": [
+            "Maggie Simpson"
+          ]
+        }
+      ]
+    }
+  ]
+}

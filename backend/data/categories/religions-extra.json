@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-pillars-sunni-islam",
+      "title": "Name any one of these five pillars commonly taught in Sunni Islam",
+      "topic": "World Religions",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Shahada",
+          "aliases": [
+            "Shahadah",
+            "Declaration of faith"
+          ]
+        },
+        {
+          "text": "Salah",
+          "aliases": [
+            "Salat",
+            "Daily prayer"
+          ]
+        },
+        {
+          "text": "Zakat",
+          "aliases": [
+            "Zakah",
+            "Almsgiving"
+          ]
+        },
+        {
+          "text": "Sawm",
+          "aliases": [
+            "Siyam",
+            "Fasting in Ramadan"
+          ]
+        },
+        {
+          "text": "Hajj",
+          "aliases": [
+            "Pilgrimage to Mecca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-articles-of-faith-sunni-islam",
+      "title": "Name any one of these six articles of faith commonly taught in Sunni Islam",
+      "topic": "World Religions",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Belief in Allah",
+          "aliases": [
+            "Belief in God"
+          ]
+        },
+        "Belief in Angels",
+        {
+          "text": "Belief in Revealed Books",
+          "aliases": [
+            "Belief in Holy Books"
+          ]
+        },
+        {
+          "text": "Belief in Prophets",
+          "aliases": [
+            "Belief in Messengers"
+          ]
+        },
+        {
+          "text": "Belief in the Day of Judgement",
+          "aliases": [
+            "Belief in the Last Day"
+          ]
+        },
+        {
+          "text": "Belief in Divine Decree",
+          "aliases": [
+            "Belief in Qadar",
+            "Belief in Predestination"
+          ]
+        }
+      ]
+    }
+  ]
+}

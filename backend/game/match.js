@@ -1,7 +1,7 @@
 import { categoryView, normalize, planCategory } from "./categories.js";
 import { eventSchedule, jackpot, selectEvent, setupInput, smallerCategoryNotice, voteWinner } from "./events.js";
 import { newSeed, pick, sample, seeded } from "./random.js";
-import { announcementTimeline, competitorStatus, spinTimeline } from "./presentation.js";
+import { announcementTimeline, competitorStatus, eliminationTimeline, spinTimeline } from "./presentation.js";
 
 const byKey = (list, key) => list.find((item) => item.key === key);
 const specialState = { 12: "PREDICT", 20: "CATEGORY_VOTE" };
@@ -302,6 +302,7 @@ export class Match {
 
   commitRound() {
     const round = this.round;
+    if (this.state === "REVEAL" || this.state === "FINISHED") return;
     for (const row of round.rows) {
       const player = byKey(this.players, row.key);
       if (player.quit) row.reason = "FORFEIT";
@@ -312,7 +313,11 @@ export class Match {
     const outcome = winners.length === 1 ? { kind: "WIN", keys: winners } :
       winners.length === 0 ? draw.length ? { kind: "DRAW", keys: draw } : { kind: "VOID", keys: [], reason: "ALL_PLAYERS_LEFT" } : null;
     this.audit("round", this.roundRecord(outcome));
-    this.transition("REVEAL", this.settings.revealMs, () => {
+    const now = this.clock.now();
+    const eliminated = round.rows.filter(({ reason }) => reason && reason !== "FORFEIT").length;
+    round.eliminationAudio = eliminationTimeline(now, eliminated, this.settings.voices,
+      seeded(this.seed + ":elimination-voice:" + round.number));
+    this.transitionAt("REVEAL", round.eliminationAudio?.endsAt ?? now + this.settings.revealMs, () => {
       if (outcome) this.finish(outcome.kind, outcome.keys, outcome.reason);
       else this.nextRound();
     });
@@ -407,6 +412,7 @@ export class Match {
       ...view, round: { id: round.id, number: round.number, phase: round.phase, event,
         spin: preparing ? round.spin : null,
         announcement: state === "EVENT_ANNOUNCEMENT" ? round.announcement : null,
+        eliminationAudio: state === "REVEAL" ? round.eliminationAudio : null,
         competitors: competitorStatus(round, { preparing, accepting: visible, revealed: Boolean(showResults) }),
         category: visible && round.started != null ? categoryView(round.category) : null,
         canInput: this.canInput(key), lockAt: visible && round.started != null ? this.inputDeadline(key) : null,

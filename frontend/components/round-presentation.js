@@ -14,8 +14,9 @@ const wedge = `M100 100 L${100 - x} ${100 - y} A95 95 0 0 1 ${100 + x} ${100 - y
 function Wheel({ room, spin, now, reduced, round }) {
   const stopped = now >= spin.stoppedAt;
   const angle = reduced && !stopped ? 0 : wheelAngle(spin, now);
-  const mode = stopped ? spin.outcome === "YES" ? "success" : "no-event" : "thinking";
-  const enteredAt = room.clientTime + spin.stoppedAt - room.now;
+  const exiting = now >= spin.closesAt;
+  const mode = exiting ? "EXIT" : stopped ? spin.outcome === "YES" ? "EVENT_YES" : "EVENT_NO" : now < spin.spinAt ? "ROUND_START" : "NERVOUS";
+  const enteredAt = room.clientTime + (exiting ? spin.closesAt : spin.stoppedAt) - room.now;
   return <div className="wheel-content">
     <p className="section-label presentation-kicker">Round {round}</p>
     <h2 id="round-presentation-title">EVENT?</h2>
@@ -36,12 +37,13 @@ function Wheel({ room, spin, now, reduced, round }) {
   </div>;
 }
 
-function Announcement({ room, timeline, now, reduced }) {
+function Announcement({ room, timeline, now, reduced, audio }) {
   const bubble = reduced ? 1 : progress(now, timeline.startedAt, timeline.titleAt + 150);
   const titleProgress = now < timeline.titleAt ? 0 : reduced ? 1 : progress(now, timeline.titleAt, timeline.titleFinishedAt);
-  const printing = now >= timeline.descriptionAt && now < timeline.fullTextAt;
-  const mode = printing ? "speaking" : now < timeline.descriptionAt ? "event" : "idle";
-  const phaseAt = printing ? timeline.descriptionAt : timeline.startedAt;
+  const printing = timeline.audio ? audio?.speaking : now >= timeline.descriptionAt && now < timeline.fullTextAt;
+  const exiting = now >= timeline.endsAt - 550;
+  const mode = exiting ? "EXIT" : printing ? "SPEAKING" : now < timeline.descriptionAt ? "EVENT_YES" : "HAPPY";
+  const phaseAt = exiting ? timeline.endsAt - 550 : printing ? timeline.descriptionAt : now >= timeline.fullTextAt ? timeline.fullTextAt : timeline.startedAt;
   const enteredAt = room.clientTime + phaseAt - room.now;
   const words = visibleDescription(timeline, now);
   return <div className="announcement-content">
@@ -62,13 +64,13 @@ function Announcement({ room, timeline, now, reduced }) {
   </div>;
 }
 
-export function RoundPresentation({ room, round, reduced, leave, online }) {
+export function RoundPresentation({ room, round, reduced, leave, online, audio }) {
   const element = useRef(null);
   const still = useReducedMotion(reduced);
   const { spin, announcement } = round;
-  const now = useServerTime(room, 32, spin?.endsAt ?? announcement.fullTextAt);
+  const now = useServerTime(room, 32, spin?.endsAt ?? announcement.endsAt);
   const pose = spin && !still ? wheelPopup(spin, now) : null;
-  const opacity = pose?.opacity ?? (still ? 1 : progress(now, announcement.startedAt, announcement.titleAt));
+  const opacity = pose?.opacity ?? (still || !announcement ? 1 : progress(now, announcement.startedAt, announcement.titleAt));
   useEffect(() => {
     const dialog = element.current;
     dialog.showModal();
@@ -80,7 +82,8 @@ export function RoundPresentation({ room, round, reduced, leave, online }) {
     aria-describedby="round-presentation-status" onCancel={(event) => event.preventDefault()}>
     {spin
       ? <Wheel room={room} spin={spin} now={now} round={round.number} reduced={still} />
-      : <Announcement room={room} timeline={announcement} now={now} reduced={still} />}
+      : <Announcement room={room} timeline={announcement} now={now} reduced={still} audio={audio} />}
+    {!spin && audio?.canResume && <button className="button secondary" type="button" onClick={audio.resume}>Play announcement</button>}
     <button className="presentation-leave" type="button" onClick={leave} disabled={!online}>Leave match</button>
   </dialog>;
 }

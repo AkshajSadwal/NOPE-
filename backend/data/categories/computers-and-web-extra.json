@@ -1,0 +1,300 @@
+{
+  "version": "1.4",
+  "categories": [
+    {
+      "id": "osi-seven-network-layers",
+      "title": "Name any one of the seven layers of the OSI networking model",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Physical Layer",
+          "aliases": [
+            "Layer 1",
+            "L1"
+          ]
+        },
+        {
+          "text": "Data Link Layer",
+          "aliases": [
+            "Layer 2",
+            "L2"
+          ]
+        },
+        {
+          "text": "Network Layer",
+          "aliases": [
+            "Layer 3",
+            "L3"
+          ]
+        },
+        {
+          "text": "Transport Layer",
+          "aliases": [
+            "Layer 4",
+            "L4"
+          ]
+        },
+        {
+          "text": "Session Layer",
+          "aliases": [
+            "Layer 5",
+            "L5"
+          ]
+        },
+        {
+          "text": "Presentation Layer",
+          "aliases": [
+            "Layer 6",
+            "L6"
+          ]
+        },
+        {
+          "text": "Application Layer",
+          "aliases": [
+            "Layer 7",
+            "L7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nist-cloud-service-models-three",
+      "title": "Name any one of the three cloud service models defined by NIST",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Software as a Service",
+          "aliases": [
+            "SaaS",
+            "Software-as-a-Service"
+          ]
+        },
+        {
+          "text": "Platform as a Service",
+          "aliases": [
+            "PaaS",
+            "Platform-as-a-Service"
+          ]
+        },
+        {
+          "text": "Infrastructure as a Service",
+          "aliases": [
+            "IaaS",
+            "Infrastructure-as-a-Service"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nist-cloud-deployment-models-four",
+      "title": "Name any one of the four cloud deployment models defined by NIST",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Private Cloud",
+          "aliases": [
+            "Private cloud deployment"
+          ]
+        },
+        {
+          "text": "Community Cloud",
+          "aliases": [
+            "Community cloud deployment"
+          ]
+        },
+        {
+          "text": "Public Cloud",
+          "aliases": [
+            "Public cloud deployment"
+          ]
+        },
+        {
+          "text": "Hybrid Cloud",
+          "aliases": [
+            "Hybrid cloud deployment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nist-cloud-characteristics-five",
+      "title": "Name any one of the five essential characteristics of cloud computing defined by NIST",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "On-demand self-service",
+          "aliases": [
+            "On demand self service"
+          ]
+        },
+        "Broad network access",
+        {
+          "text": "Resource pooling",
+          "aliases": [
+            "Resource pool"
+          ]
+        },
+        {
+          "text": "Rapid elasticity",
+          "aliases": [
+            "Rapid scaling"
+          ]
+        },
+        {
+          "text": "Measured service",
+          "aliases": [
+            "Measured usage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binary-digits-two",
+      "title": "Name either of the two digits used in the binary number system",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "0",
+          "aliases": [
+            "Zero"
+          ]
+        },
+        {
+          "text": "1",
+          "aliases": [
+            "One"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hexadecimal-symbols-sixteen",
+      "title": "Name any one of the 16 symbols used in the hexadecimal number system",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "html-heading-elements-six",
+      "title": "Name any one of the six HTML heading elements",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "<h1>",
+          "aliases": [
+            "h1",
+            "heading 1",
+            "heading one"
+          ]
+        },
+        {
+          "text": "<h2>",
+          "aliases": [
+            "h2",
+            "heading 2",
+            "heading two"
+          ]
+        },
+        {
+          "text": "<h3>",
+          "aliases": [
+            "h3",
+            "heading 3",
+            "heading three"
+          ]
+        },
+        {
+          "text": "<h4>",
+          "aliases": [
+            "h4",
+            "heading 4",
+            "heading four"
+          ]
+        },
+        {
+          "text": "<h5>",
+          "aliases": [
+            "h5",
+            "heading 5",
+            "heading five"
+          ]
+        },
+        {
+          "text": "<h6>",
+          "aliases": [
+            "h6",
+            "heading 6",
+            "heading six"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-list-types-three",
+      "title": "Name any one of the three types of lists in HTML",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Unordered List",
+          "aliases": [
+            "Bulleted List",
+            "<ul>",
+            "ul"
+          ]
+        },
+        {
+          "text": "Ordered List",
+          "aliases": [
+            "Numbered List",
+            "<ol>",
+            "ol"
+          ]
+        },
+        {
+          "text": "Description List",
+          "aliases": [
+            "Definition List",
+            "<dl>",
+            "dl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "css-box-model-parts-four",
+      "title": "Name any one of the four parts of the CSS box model",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Content",
+        "Padding",
+        "Border",
+        "Margin"
+      ]
+    }
+  ]
+}

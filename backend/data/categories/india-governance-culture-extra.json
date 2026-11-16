@@ -1,0 +1,194 @@
+{
+  "version": "1.4",
+  "categories": [
+    {
+      "id": "india-panchayati-raj-three-tiers",
+      "title": "Name any one of the three levels of Panchayati Raj in India",
+      "topic": "India",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Gram Panchayat",
+          "aliases": [
+            "Village Panchayat",
+            "Gram Panchayat (village level)"
+          ]
+        },
+        {
+          "text": "Block Panchayat",
+          "aliases": [
+            "Panchayat Samiti",
+            "Intermediate Panchayat",
+            "Mandal Parishad",
+            "Block-level Panchayat"
+          ]
+        },
+        {
+          "text": "District Panchayat",
+          "aliases": [
+            "Zila Parishad",
+            "Zilla Parishad",
+            "District-level Panchayat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-urban-municipality-types-three",
+      "title": "Name any one of the three types of urban municipality named in the Indian Constitution",
+      "topic": "India",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Nagar Panchayat",
+          "aliases": [
+            "Municipality for a transitional area"
+          ]
+        },
+        {
+          "text": "Municipal Council",
+          "aliases": [
+            "Nagar Palika",
+            "Municipality for a smaller urban area"
+          ]
+        },
+        {
+          "text": "Municipal Corporation",
+          "aliases": [
+            "Nagar Nigam",
+            "Mahanagar Palika",
+            "Municipality for a larger urban area"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-sahibzade",
+      "title": "Name any one of the four Sahibzade, the sons of Guru Gobind Singh Ji",
+      "topic": "Indian History and Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Ajit Singh",
+          "aliases": [
+            "Sahibzada Ajit Singh",
+            "Baba Ajit Singh",
+            "Sahibzada Ajit Singh Ji",
+            "Baba Ajit Singh Ji"
+          ]
+        },
+        {
+          "text": "Jujhar Singh",
+          "aliases": [
+            "Sahibzada Jujhar Singh",
+            "Baba Jujhar Singh",
+            "Sahibzada Jujhar Singh Ji",
+            "Baba Jujhar Singh Ji"
+          ]
+        },
+        {
+          "text": "Zorawar Singh",
+          "aliases": [
+            "Sahibzada Zorawar Singh",
+            "Baba Zorawar Singh",
+            "Sahibzada Zorawar Singh Ji",
+            "Baba Zorawar Singh Ji"
+          ]
+        },
+        {
+          "text": "Fateh Singh",
+          "aliases": [
+            "Sahibzada Fateh Singh",
+            "Baba Fateh Singh",
+            "Sahibzada Fateh Singh Ji",
+            "Baba Fateh Singh Ji"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eight-limbs-of-patanjali-yoga",
+      "title": "Name any one of the eight limbs of Yoga described by Patanjali",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Yama",
+          "aliases": [
+            "Yam"
+          ]
+        },
+        {
+          "text": "Niyama",
+          "aliases": [
+            "Niyam"
+          ]
+        },
+        "Asana",
+        {
+          "text": "Pranayama",
+          "aliases": [
+            "Prāṇāyāma",
+            "Pranayam"
+          ]
+        },
+        {
+          "text": "Pratyahara",
+          "aliases": [
+            "Pratyāhāra",
+            "Pratyahar"
+          ]
+        },
+        {
+          "text": "Dharana",
+          "aliases": [
+            "Dhāraṇā"
+          ]
+        },
+        {
+          "text": "Dhyana",
+          "aliases": [
+            "Dhyāna",
+            "Dhyan"
+          ]
+        },
+        {
+          "text": "Samadhi",
+          "aliases": [
+            "Samādhi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-gunas-sankhya-hindu-philosophy",
+      "title": "Name any one of the three Gunas in Hindu philosophy",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sattva",
+          "aliases": [
+            "Satva",
+            "Sattva Guna",
+            "Satva Guna"
+          ]
+        },
+        {
+          "text": "Rajas",
+          "aliases": [
+            "Rajo Guna",
+            "Rajas Guna"
+          ]
+        },
+        {
+          "text": "Tamas",
+          "aliases": [
+            "Tamo Guna",
+            "Tamas Guna"
+          ]
+        }
+      ]
+    }
+  ]
+}

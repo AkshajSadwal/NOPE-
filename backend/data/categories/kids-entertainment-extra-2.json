@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "harry-potter-main-trio-three",
+      "title": "Name any one of the three main friends in Harry Potter",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Harry Potter",
+        "Ron Weasley",
+        "Hermione Granger"
+      ]
+    },
+    {
+      "id": "big-hero-six-team-six",
+      "title": "Name any one of the six members of the Big Hero 6 team in the Disney film",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Baymax",
+        "Hiro Hamada",
+        {
+          "text": "Go Go Tomago",
+          "aliases": [
+            "GoGo Tomago",
+            "Go Go"
+          ]
+        },
+        "Wasabi",
+        "Honey Lemon",
+        "Fred"
+      ]
+    }
+  ]
+}

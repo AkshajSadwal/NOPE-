@@ -1,0 +1,440 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "india-parliament-houses-two",
+      "title": "Name either of the two Houses of the Parliament of India",
+      "topic": "Indian Civics",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Lok Sabha",
+          "aliases": [
+            "House of the People"
+          ]
+        },
+        {
+          "text": "Rajya Sabha",
+          "aliases": [
+            "Council of States"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-seventh-schedule-lists-three",
+      "title": "Name any one of the three lists in the Seventh Schedule of the Indian Constitution",
+      "topic": "Indian Civics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Union List",
+          "aliases": [
+            "List I",
+            "List 1"
+          ]
+        },
+        {
+          "text": "State List",
+          "aliases": [
+            "List II",
+            "List 2"
+          ]
+        },
+        {
+          "text": "Concurrent List",
+          "aliases": [
+            "List III",
+            "List 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-fundamental-rights-six-categories",
+      "title": "Name any one of the six categories of Fundamental Rights in India",
+      "topic": "Indian Civics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Right to Equality",
+          "aliases": [
+            "Equality"
+          ]
+        },
+        {
+          "text": "Right to Freedom",
+          "aliases": [
+            "Freedom"
+          ]
+        },
+        {
+          "text": "Right against Exploitation",
+          "aliases": [
+            "Freedom from Exploitation"
+          ]
+        },
+        {
+          "text": "Right to Freedom of Religion",
+          "aliases": [
+            "Freedom of Religion"
+          ]
+        },
+        {
+          "text": "Cultural and Educational Rights",
+          "aliases": [
+            "Cultural Rights",
+            "Educational Rights"
+          ]
+        },
+        {
+          "text": "Right to Constitutional Remedies",
+          "aliases": [
+            "Constitutional Remedies"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-fundamental-duties-eleven",
+      "title": "Name any one of the 11 Fundamental Duties of Indian citizens",
+      "topic": "Indian Civics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Respect the Constitution, National Flag and National Anthem",
+          "aliases": [
+            "Abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem",
+            "Respect the Constitution",
+            "Respect the National Flag and National Anthem"
+          ]
+        },
+        {
+          "text": "Follow the ideals of the freedom struggle",
+          "aliases": [
+            "Cherish and follow the noble ideals that inspired the national struggle for freedom",
+            "Follow the ideals of the national freedom struggle"
+          ]
+        },
+        {
+          "text": "Protect India's sovereignty, unity and integrity",
+          "aliases": [
+            "Uphold and protect the sovereignty, unity and integrity of India",
+            "Protect the sovereignty and integrity of India"
+          ]
+        },
+        {
+          "text": "Defend India and render national service when called upon",
+          "aliases": [
+            "Defend the country",
+            "Render national service when called upon"
+          ]
+        },
+        {
+          "text": "Promote harmony and respect women's dignity",
+          "aliases": [
+            "Promote harmony and the spirit of common brotherhood",
+            "Renounce practices derogatory to the dignity of women"
+          ]
+        },
+        {
+          "text": "Preserve India's composite cultural heritage",
+          "aliases": [
+            "Value and preserve the rich heritage of our composite culture",
+            "Preserve composite culture"
+          ]
+        },
+        {
+          "text": "Protect and improve the natural environment",
+          "aliases": [
+            "Protect forests, lakes, rivers and wildlife",
+            "Protect and improve the natural environment including forests, lakes, rivers and wildlife"
+          ]
+        },
+        {
+          "text": "Develop scientific temper and humanism",
+          "aliases": [
+            "Develop scientific temper, humanism and the spirit of inquiry and reform",
+            "Develop a spirit of inquiry and reform"
+          ]
+        },
+        {
+          "text": "Protect public property and reject violence",
+          "aliases": [
+            "Safeguard public property and abjure violence",
+            "Abjure violence"
+          ]
+        },
+        {
+          "text": "Strive for excellence",
+          "aliases": [
+            "Strive towards excellence in all spheres of individual and collective activity"
+          ]
+        },
+        {
+          "text": "Provide education opportunities to children aged 6–14",
+          "aliases": [
+            "Provide opportunities for education to a child or ward between six and fourteen years",
+            "Provide education to children aged six to fourteen",
+            "Ensure education for children aged 6 to 14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-constitutional-emergency-types-three",
+      "title": "Name any one of the three types of emergency in the Indian Constitution",
+      "topic": "Indian Civics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "National Emergency",
+          "aliases": [
+            "Emergency under Article 352"
+          ]
+        },
+        {
+          "text": "President's Rule",
+          "aliases": [
+            "State Emergency",
+            "Constitutional Emergency",
+            "Emergency under Article 356",
+            "Failure of constitutional machinery in a state"
+          ]
+        },
+        {
+          "text": "Financial Emergency",
+          "aliases": [
+            "Emergency under Article 360"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-constitutional-writs-five",
+      "title": "Name any one of the five types of writs that Indian constitutional courts can issue",
+      "topic": "Indian Civics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Habeas Corpus",
+          "aliases": [
+            "Writ of Habeas Corpus"
+          ]
+        },
+        {
+          "text": "Mandamus",
+          "aliases": [
+            "Writ of Mandamus"
+          ]
+        },
+        {
+          "text": "Prohibition",
+          "aliases": [
+            "Writ of Prohibition"
+          ]
+        },
+        {
+          "text": "Certiorari",
+          "aliases": [
+            "Writ of Certiorari"
+          ]
+        },
+        {
+          "text": "Quo Warranto",
+          "aliases": [
+            "Quo-Warranto",
+            "Writ of Quo Warranto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-constitution-schedules-twelve",
+      "title": "Name any one of the 12 Schedules of the Indian Constitution",
+      "topic": "Indian Civics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "First Schedule",
+          "aliases": [
+            "Schedule I",
+            "Schedule 1",
+            "1st Schedule"
+          ]
+        },
+        {
+          "text": "Second Schedule",
+          "aliases": [
+            "Schedule II",
+            "Schedule 2",
+            "2nd Schedule"
+          ]
+        },
+        {
+          "text": "Third Schedule",
+          "aliases": [
+            "Schedule III",
+            "Schedule 3",
+            "3rd Schedule"
+          ]
+        },
+        {
+          "text": "Fourth Schedule",
+          "aliases": [
+            "Schedule IV",
+            "Schedule 4",
+            "4th Schedule"
+          ]
+        },
+        {
+          "text": "Fifth Schedule",
+          "aliases": [
+            "Schedule V",
+            "Schedule 5",
+            "5th Schedule"
+          ]
+        },
+        {
+          "text": "Sixth Schedule",
+          "aliases": [
+            "Schedule VI",
+            "Schedule 6",
+            "6th Schedule"
+          ]
+        },
+        {
+          "text": "Seventh Schedule",
+          "aliases": [
+            "Schedule VII",
+            "Schedule 7",
+            "7th Schedule"
+          ]
+        },
+        {
+          "text": "Eighth Schedule",
+          "aliases": [
+            "Schedule VIII",
+            "Schedule 8",
+            "8th Schedule"
+          ]
+        },
+        {
+          "text": "Ninth Schedule",
+          "aliases": [
+            "Schedule IX",
+            "Schedule 9",
+            "9th Schedule"
+          ]
+        },
+        {
+          "text": "Tenth Schedule",
+          "aliases": [
+            "Schedule X",
+            "Schedule 10",
+            "10th Schedule"
+          ]
+        },
+        {
+          "text": "Eleventh Schedule",
+          "aliases": [
+            "Schedule XI",
+            "Schedule 11",
+            "11th Schedule"
+          ]
+        },
+        {
+          "text": "Twelfth Schedule",
+          "aliases": [
+            "Schedule XII",
+            "Schedule 12",
+            "12th Schedule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-padma-award-categories-three",
+      "title": "Name any one of the three categories of Padma Awards",
+      "topic": "Indian Awards",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Padma Vibhushan",
+          "aliases": [
+            "Vibhushan"
+          ]
+        },
+        {
+          "text": "Padma Bhushan",
+          "aliases": [
+            "Bhushan"
+          ]
+        },
+        {
+          "text": "Padma Shri",
+          "aliases": [
+            "Padma Shree",
+            "Shri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-wartime-gallantry-awards-three",
+      "title": "Name any one of the three Indian wartime gallantry awards",
+      "topic": "Indian Awards",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Param Vir Chakra",
+          "aliases": [
+            "Paramvir Chakra",
+            "PVC"
+          ]
+        },
+        {
+          "text": "Maha Vir Chakra",
+          "aliases": [
+            "Mahavir Chakra",
+            "MVC"
+          ]
+        },
+        {
+          "text": "Vir Chakra",
+          "aliases": [
+            "Veer Chakra",
+            "VrC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-peacetime-gallantry-awards-three",
+      "title": "Name any one of the three Indian peacetime gallantry awards",
+      "topic": "Indian Awards",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Ashoka Chakra",
+          "aliases": [
+            "Ashok Chakra",
+            "AC"
+          ]
+        },
+        {
+          "text": "Kirti Chakra",
+          "aliases": [
+            "KC"
+          ]
+        },
+        {
+          "text": "Shaurya Chakra",
+          "aliases": [
+            "SC"
+          ]
+        }
+      ]
+    }
+  ]
+}

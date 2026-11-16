@@ -10,7 +10,7 @@ export class Lobby {
     this.id = randomUUID();
     this.mode = mode;
     this.capacity = capacity;
-    this.code = mode === "private" ? code() : null;
+    this.code = code();
     this.clock = clock;
     this.settings = settings;
     this.onChange = onChange;
@@ -180,10 +180,10 @@ export class Rooms {
     const room = new Lobby({ mode, capacity, clock: this.clock, settings: this.settings, audit: this.audit,
       onStart: (current) => this.start(current), onChange: (current) => this.changed(current) });
     room.onDeparture = (id, current) => { if (this.members.get(id) === current) this.leave(id); };
-    if (room.code) {
-      if (this.codes.has(room.code)) return null;
-      this.codes.set(room.code, room);
-    }
+    // Public lobbies have codes too: invitations target the current waiting room.
+    // Regenerate on collisions rather than leaving matchmaking without a lobby.
+    while (this.codes.has(room.code)) room.code = code();
+    this.codes.set(room.code, room);
     this.rooms.set(room.id, room);
     return room;
   }
@@ -206,17 +206,34 @@ export class Rooms {
 
   join(identity, { mode, code: invite, capacity }) {
     const old = this.members.get(identity.id);
-    if (old) return { ok: true };
+    if (old) {
+      // Never silently ignore a direct invitation to a different room.
+      if (invite && invite !== old.code) return { error: "ALREADY_IN_ROOM" };
+      if (mode === "public" && old.mode !== "public") return { error: "ALREADY_IN_ROOM" };
+      return { ok: true };
+    }
     this.rebalance();
     let room;
-    if (mode === "public") room = this.preferred;
+    if (mode === "public") {
+      // A public invite tries the shared lobby first. Even after the original
+      // public room expires, the invitation still joins public matchmaking.
+      const target = invite ? this.codes.get(invite) : null;
+      room = target?.mode === "public" && target.accepting ? target : this.preferred;
+    }
     else if (mode === "create") {
       if (this.rooms.size >= this.settings.maxRooms) return { error: "SERVER_BUSY" };
       room = this.create("private", capacity);
       if (!room) return { error: "RETRY_CODE" };
     } else room = this.codes.get(invite);
     if (!room) return { error: "ROOM_NOT_FOUND" };
-    if (mode === "public" && this.rooms.size >= this.settings.maxRooms && !room.size) return { error: "SERVER_BUSY" };
+    // Public invitation targets a specific waiting room while it is accepting.
+    // If the public match already started or the room filled, join the ordinary
+    // public matchmaking queue instead of leaving the invitee stranded.
+    if (room.mode === "public" && !room.accepting) {
+      this.rebalance();
+      room = this.preferred;
+    }
+    if (room.mode === "public" && this.rooms.size >= this.settings.maxRooms && !room.size) return { error: "SERVER_BUSY" };
     const result = room.join(identity);
     if (result.ok) {
       this.members.set(identity.id, room);
@@ -233,6 +250,47 @@ export class Rooms {
     this.publish(id, null);
     this.changed(room);
     return { ok: true };
+  }
+
+  // A completed private match returns to its existing lobby: same code, seats,
+  // capacity and current host. Every remaining member sees the lobby together.
+  returnToLobby(id, expected) {
+    const room = this.members.get(id);
+    if (!room || room.id !== expected) return { error: "STALE_ROOM" };
+    if (room.mode !== "private") return { error: "PRIVATE_ROOM_ONLY" };
+    if (!room.match?.result) return { error: "MATCH_NOT_FINISHED" };
+
+    this.clock.clear(room.match.timer);
+    this.clock.clear(room.cleanup);
+    room.cleanup = null;
+    room.match = null;
+    for (const seat of room.roster.values()) seat.yes = false;
+    room.transition("WAITING", null, "RETURN_TO_PRIVATE_LOBBY");
+
+    // A player who left or disconnected during the match must not remain host
+    // when a connected member is available. Re-arm the lobby reconnect grace
+    // for seats that were offline at the moment the match ended.
+    if (![...room.roster.values()].some((seat) => seat.key === room.host && seat.connected)) {
+      room.host = [...room.roster.values()].find((seat) => seat.connected)?.key ??
+        room.roster.values().next().value?.key ?? null;
+    }
+    for (const [memberId, seat] of room.roster) {
+      if (!seat.connected) room.setConnection(memberId, false);
+    }
+    this.changed(room);
+    return { ok: true };
+  }
+
+  // Requeue into a fresh, accepting public lobby rather than reviving a match.
+  requeue(id, expected, identity) {
+    const room = this.members.get(id);
+    if (!room || room.id !== expected) return { error: "STALE_ROOM" };
+    if (room.mode !== "public") return { error: "PUBLIC_ROOM_ONLY" };
+    if (!room.match?.result) return { error: "MATCH_NOT_FINISHED" };
+    this.rebalance();
+    if (this.rooms.size >= this.settings.maxRooms && !this.preferred.size) return { error: "SERVER_BUSY" };
+    this.leave(id, expected);
+    return this.join(identity, { mode: "public" });
   }
 
   changed(room) {

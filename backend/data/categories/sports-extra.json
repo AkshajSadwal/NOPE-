@@ -1,0 +1,84 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "three-phases-of-chess-game",
+      "title": "Name any one of the three main phases of a chess game",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Opening",
+        "Middlegame",
+        "Endgame"
+      ]
+    },
+    {
+      "id": "four-olympic-athletics-throwing-events",
+      "title": "Name any one of the four throwing events in Olympic athletics",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Shot put",
+        "Discus throw",
+        "Hammer throw",
+        "Javelin throw"
+      ]
+    },
+    {
+      "id": "three-olympic-equestrian-disciplines",
+      "title": "Name any one of the three Olympic equestrian disciplines",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Dressage",
+        "Eventing",
+        "Jumping"
+      ]
+    },
+    {
+      "id": "four-mens-major-golf-championships",
+      "title": "Name any one of the four men’s major golf championships",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "The Masters",
+          "aliases": [
+            "Masters Tournament"
+          ]
+        },
+        {
+          "text": "PGA Championship",
+          "aliases": [
+            "US PGA Championship"
+          ]
+        },
+        {
+          "text": "U.S. Open",
+          "aliases": [
+            "United States Open"
+          ]
+        },
+        {
+          "text": "The Open Championship",
+          "aliases": [
+            "The Open",
+            "British Open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-track-and-field-jump-events",
+      "title": "Name any one of the four standard jumping events in track and field athletics",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Long jump",
+        "Triple jump",
+        "High jump",
+        "Pole vault"
+      ]
+    }
+  ]
+}

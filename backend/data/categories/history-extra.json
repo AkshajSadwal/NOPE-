@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "six-founding-eec-countries",
+      "title": "Name any one of these six founding countries of the European Economic Community in 1957",
+      "topic": "History",
+      "difficulty": "medium",
+      "answers": [
+        "Belgium",
+        "France",
+        {
+          "text": "West Germany",
+          "aliases": [
+            "Federal Republic of Germany",
+            "Germany"
+          ]
+        },
+        "Italy",
+        "Luxembourg",
+        {
+          "text": "Netherlands",
+          "aliases": [
+            "The Netherlands"
+          ]
+        }
+      ]
+    }
+  ]
+}

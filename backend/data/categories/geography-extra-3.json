@@ -1,0 +1,513 @@
+{
+  "version": "1.4",
+  "categories": [
+    {
+      "id": "un-african-states-group-54",
+      "title": "Name any one of the 54 UN member countries in the UN African States Group",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Algeria",
+        "Angola",
+        "Benin",
+        "Botswana",
+        "Burkina Faso",
+        "Burundi",
+        {
+          "text": "Cabo Verde",
+          "aliases": [
+            "Cape Verde"
+          ]
+        },
+        "Cameroon",
+        "Central African Republic",
+        "Chad",
+        "Comoros",
+        {
+          "text": "Republic of the Congo",
+          "aliases": [
+            "Congo",
+            "Congo-Brazzaville"
+          ]
+        },
+        {
+          "text": "Côte d'Ivoire",
+          "aliases": [
+            "Ivory Coast",
+            "Cote d Ivoire",
+            "Cote d’Ivoire"
+          ]
+        },
+        {
+          "text": "Democratic Republic of the Congo",
+          "aliases": [
+            "DR Congo",
+            "DRC",
+            "Congo-Kinshasa"
+          ]
+        },
+        "Djibouti",
+        "Egypt",
+        "Equatorial Guinea",
+        "Eritrea",
+        {
+          "text": "Eswatini",
+          "aliases": [
+            "Swaziland"
+          ]
+        },
+        "Ethiopia",
+        "Gabon",
+        {
+          "text": "The Gambia",
+          "aliases": [
+            "Gambia"
+          ]
+        },
+        "Ghana",
+        "Guinea",
+        "Guinea-Bissau",
+        "Kenya",
+        "Lesotho",
+        "Liberia",
+        "Libya",
+        "Madagascar",
+        "Malawi",
+        "Mali",
+        "Mauritania",
+        "Mauritius",
+        "Morocco",
+        "Mozambique",
+        "Namibia",
+        "Niger",
+        "Nigeria",
+        "Rwanda",
+        {
+          "text": "São Tomé and Príncipe",
+          "aliases": [
+            "Sao Tome and Principe",
+            "São Tomé & Príncipe"
+          ]
+        },
+        "Senegal",
+        "Seychelles",
+        "Sierra Leone",
+        "Somalia",
+        "South Africa",
+        "South Sudan",
+        "Sudan",
+        "Togo",
+        "Tunisia",
+        {
+          "text": "Tanzania",
+          "aliases": [
+            "United Republic of Tanzania"
+          ]
+        },
+        "Uganda",
+        "Zambia",
+        "Zimbabwe"
+      ]
+    },
+    {
+      "id": "united-states-states-50",
+      "title": "Name any one of the 50 states of the United States",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Alabama",
+          "aliases": [
+            "AL"
+          ]
+        },
+        {
+          "text": "Alaska",
+          "aliases": [
+            "AK"
+          ]
+        },
+        {
+          "text": "Arizona",
+          "aliases": [
+            "AZ"
+          ]
+        },
+        {
+          "text": "Arkansas",
+          "aliases": [
+            "AR"
+          ]
+        },
+        {
+          "text": "California",
+          "aliases": [
+            "CA"
+          ]
+        },
+        {
+          "text": "Colorado",
+          "aliases": [
+            "CO"
+          ]
+        },
+        {
+          "text": "Connecticut",
+          "aliases": [
+            "CT"
+          ]
+        },
+        {
+          "text": "Delaware",
+          "aliases": [
+            "DE"
+          ]
+        },
+        {
+          "text": "Florida",
+          "aliases": [
+            "FL"
+          ]
+        },
+        {
+          "text": "Georgia",
+          "aliases": [
+            "GA"
+          ]
+        },
+        {
+          "text": "Hawaii",
+          "aliases": [
+            "HI"
+          ]
+        },
+        {
+          "text": "Idaho",
+          "aliases": [
+            "ID"
+          ]
+        },
+        {
+          "text": "Illinois",
+          "aliases": [
+            "IL"
+          ]
+        },
+        {
+          "text": "Indiana",
+          "aliases": [
+            "IN"
+          ]
+        },
+        {
+          "text": "Iowa",
+          "aliases": [
+            "IA"
+          ]
+        },
+        {
+          "text": "Kansas",
+          "aliases": [
+            "KS"
+          ]
+        },
+        {
+          "text": "Kentucky",
+          "aliases": [
+            "KY"
+          ]
+        },
+        {
+          "text": "Louisiana",
+          "aliases": [
+            "LA"
+          ]
+        },
+        {
+          "text": "Maine",
+          "aliases": [
+            "ME"
+          ]
+        },
+        {
+          "text": "Maryland",
+          "aliases": [
+            "MD"
+          ]
+        },
+        {
+          "text": "Massachusetts",
+          "aliases": [
+            "MA"
+          ]
+        },
+        {
+          "text": "Michigan",
+          "aliases": [
+            "MI"
+          ]
+        },
+        {
+          "text": "Minnesota",
+          "aliases": [
+            "MN"
+          ]
+        },
+        {
+          "text": "Mississippi",
+          "aliases": [
+            "MS"
+          ]
+        },
+        {
+          "text": "Missouri",
+          "aliases": [
+            "MO"
+          ]
+        },
+        {
+          "text": "Montana",
+          "aliases": [
+            "MT"
+          ]
+        },
+        {
+          "text": "Nebraska",
+          "aliases": [
+            "NE"
+          ]
+        },
+        {
+          "text": "Nevada",
+          "aliases": [
+            "NV"
+          ]
+        },
+        {
+          "text": "New Hampshire",
+          "aliases": [
+            "NH"
+          ]
+        },
+        {
+          "text": "New Jersey",
+          "aliases": [
+            "NJ"
+          ]
+        },
+        {
+          "text": "New Mexico",
+          "aliases": [
+            "NM"
+          ]
+        },
+        {
+          "text": "New York",
+          "aliases": [
+            "NY"
+          ]
+        },
+        {
+          "text": "North Carolina",
+          "aliases": [
+            "NC"
+          ]
+        },
+        {
+          "text": "North Dakota",
+          "aliases": [
+            "ND"
+          ]
+        },
+        {
+          "text": "Ohio",
+          "aliases": [
+            "OH"
+          ]
+        },
+        {
+          "text": "Oklahoma",
+          "aliases": [
+            "OK"
+          ]
+        },
+        {
+          "text": "Oregon",
+          "aliases": [
+            "OR"
+          ]
+        },
+        {
+          "text": "Pennsylvania",
+          "aliases": [
+            "PA"
+          ]
+        },
+        {
+          "text": "Rhode Island",
+          "aliases": [
+            "RI"
+          ]
+        },
+        {
+          "text": "South Carolina",
+          "aliases": [
+            "SC"
+          ]
+        },
+        {
+          "text": "South Dakota",
+          "aliases": [
+            "SD"
+          ]
+        },
+        {
+          "text": "Tennessee",
+          "aliases": [
+            "TN"
+          ]
+        },
+        {
+          "text": "Texas",
+          "aliases": [
+            "TX"
+          ]
+        },
+        {
+          "text": "Utah",
+          "aliases": [
+            "UT"
+          ]
+        },
+        {
+          "text": "Vermont",
+          "aliases": [
+            "VT"
+          ]
+        },
+        {
+          "text": "Virginia",
+          "aliases": [
+            "VA"
+          ]
+        },
+        {
+          "text": "Washington",
+          "aliases": [
+            "WA"
+          ]
+        },
+        {
+          "text": "West Virginia",
+          "aliases": [
+            "WV"
+          ]
+        },
+        {
+          "text": "Wisconsin",
+          "aliases": [
+            "WI"
+          ]
+        },
+        {
+          "text": "Wyoming",
+          "aliases": [
+            "WY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "south-africa-provinces-nine",
+      "title": "Name any one of the nine provinces of South Africa",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Eastern Cape",
+        "Free State",
+        "Gauteng",
+        "KwaZulu-Natal",
+        "Limpopo",
+        "Mpumalanga",
+        "Northern Cape",
+        "North West",
+        "Western Cape"
+      ]
+    },
+    {
+      "id": "germany-federal-states-sixteen",
+      "title": "Name any one of the 16 federal states of Germany",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Baden-Württemberg",
+          "aliases": [
+            "Baden Wuerttemberg"
+          ]
+        },
+        {
+          "text": "Bavaria",
+          "aliases": [
+            "Bayern"
+          ]
+        },
+        "Berlin",
+        "Brandenburg",
+        "Bremen",
+        "Hamburg",
+        {
+          "text": "Hesse",
+          "aliases": [
+            "Hessen"
+          ]
+        },
+        {
+          "text": "Mecklenburg-Western Pomerania",
+          "aliases": [
+            "Mecklenburg-Vorpommern"
+          ]
+        },
+        {
+          "text": "Lower Saxony",
+          "aliases": [
+            "Niedersachsen"
+          ]
+        },
+        {
+          "text": "North Rhine-Westphalia",
+          "aliases": [
+            "Nordrhein-Westfalen"
+          ]
+        },
+        {
+          "text": "Rhineland-Palatinate",
+          "aliases": [
+            "Rheinland-Pfalz"
+          ]
+        },
+        "Saarland",
+        {
+          "text": "Saxony",
+          "aliases": [
+            "Sachsen"
+          ]
+        },
+        {
+          "text": "Saxony-Anhalt",
+          "aliases": [
+            "Sachsen-Anhalt"
+          ]
+        },
+        "Schleswig-Holstein",
+        {
+          "text": "Thuringia",
+          "aliases": [
+            "Thüringen",
+            "Thueringen"
+          ]
+        }
+      ]
+    }
+  ]
+}

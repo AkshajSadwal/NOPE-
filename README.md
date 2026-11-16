@@ -31,16 +31,20 @@ For the smoke test, start both services with `ORDINARY_EVENTS=0` and then run th
 - `shared/` holds the server-only environment, token, origin, and database utilities used by the two services.
 - `tests/` contains focused game and presentation checks. `references/` contains the provided robot screenshot and recording.
 
+## Lobby invites
+
+Both private and public waiting rooms show an eight-character room code plus separate **Copy code** and **Copy link** buttons. A private link such as `http://localhost:3000/?room=AB12CD34` immediately connects the new visitor and joins the lobby without clicking Join. A public lobby link adds `&join=public` to target that lobby while it is waiting; if it is already full, running, or no longer exists, the visitor instead joins the current public matchmaking queue. Private invites cannot bypass a full room or a running match. The invite link must use an address that recipients can actually reach (localhost works only on the same computer; use the configured LAN address or your deployed domain for others).
+
 ## Accounts, PostgreSQL and Google sign-in
 
-Guest play works without PostgreSQL or an environment file. If an Auth.js key is missing, guest-only startup saves a private key under the ignored `.local-data/` directory and reuses it on subsequent launches. For persistent credential accounts and stats, copy the template and update the database password in both `POSTGRES_PASSWORD` and `DATABASE_URL`. URL-encode the password in `DATABASE_URL` if needed.
+Guest play works without PostgreSQL or an environment file. In local development, if an Auth.js key is missing, startup saves a private key under the ignored `.local-data/` directory and reuses it on subsequent launches, even when a development database is configured. Production requires an explicit, stable `AUTH_SECRET` or `NEXTAUTH_SECRET`. For persistent credential accounts and stats, copy the template and update the database password in both `POSTGRES_PASSWORD` and `DATABASE_URL`. URL-encode the password in `DATABASE_URL` if needed.
 
 ```powershell
 Copy-Item .env.example .env
 node -p "require('node:crypto').randomBytes(48).toString('base64url')"
 ```
 
-For a fresh setup, run the Node command twice and store the two different values as `AUTH_SECRET` and `SOCKET_SECRET`. If you already have a working Auth.js key, keep it. The frontend uses `AUTH_SECRET` first and accepts `NEXTAUTH_SECRET` as its legacy alias. Use the workspace root `.env` for shared configuration. The frontend also reads its Next.js environment files before falling back to the local key. If an old cookie was encrypted with a key you no longer have, the app expires that cookie and you can sign in again once. Then apply the existing Prisma migration.
+For a fresh setup, run the Node command twice and store the two different values as `AUTH_SECRET` and `SOCKET_SECRET`. If you already have a working Auth.js key, keep it. The frontend uses `AUTH_SECRET` first and accepts `NEXTAUTH_SECRET` as its legacy alias. Use the workspace root `.env` for shared configuration. The frontend also reads its Next.js environment files before falling back to the local key. If an old cookie was encrypted with a key you no longer have, you may need to clear the site's old Auth.js session cookie and sign in again. Do not delete or change a working secret. Then apply the existing Prisma migration.
 
 ```powershell
 docker compose up -d --wait postgres
@@ -68,6 +72,8 @@ npm.cmd run categories:seed
 npm.cmd run categories:import -- path/to/reviewed-categories.json
 ```
 
-The import validates the file before replacing `backend/data/categories.json`. See [the sample](backend/data/sample.json) for the versioned schema. Each category needs a unique ID, a title, and 1–80 canonical answers. Aliases must resolve unambiguously after case, Unicode and whitespace normalization. Restart the backend after importing. Set `CATEGORY_CATALOG` to use a different absolute path or a path relative to this workspace. Set `NUMERIC_FALLBACK=0` when the curated catalog can cover the required answer counts.
+By default the backend combines all JSON files in `backend/data/categories/` at startup. Each file uses the [versioned schema](backend/data/sample.json). Each category needs a unique ID, a title, and 1–80 canonical answers. Aliases resolve to their canonical answers after case, Unicode and whitespace normalization. The import commands still produce `backend/data/categories.json`. Set `CATEGORY_CATALOG=backend/data/categories.json` to use that import instead of the folder, or point it to another file. Restart the backend after editing category files. Set `NUMERIC_FALLBACK=0` when the curated catalog can cover the required answer counts.
 
-The game currently uses sample categories and versioned demo number ranges. Epic effects await their definitions. [Decisions](DECISIONS.md)
+Keep `backend/data/voices/` in the backend deploy and forward `/voices/*` through the public backend origin configured as `SOCKET_ORIGIN`. Browsers that block announcement autoplay show a **Play announcement** button during the clip's playback window.
+
+Epic effects await their definitions. [Decisions](DECISIONS.md)

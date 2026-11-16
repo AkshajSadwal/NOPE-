@@ -1,0 +1,655 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "saka-calendar-months-12",
+      "title": "Name any one of the 12 months in India’s national Saka calendar",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Chaitra",
+          "aliases": [
+            "Caitra",
+            "चैत्र"
+          ]
+        },
+        {
+          "text": "Vaishakha",
+          "aliases": [
+            "Vaisakha",
+            "Baisakh"
+          ]
+        },
+        {
+          "text": "Jyeshtha",
+          "aliases": [
+            "Jyeshta",
+            "Jyaistha"
+          ]
+        },
+        {
+          "text": "Ashadha",
+          "aliases": [
+            "Asadha"
+          ]
+        },
+        {
+          "text": "Shravana",
+          "aliases": [
+            "Sravana",
+            "Sawan"
+          ]
+        },
+        {
+          "text": "Bhadra",
+          "aliases": [
+            "Bhadrapada",
+            "Bhadon"
+          ]
+        },
+        {
+          "text": "Ashvina",
+          "aliases": [
+            "Ashwin",
+            "Asvina"
+          ]
+        },
+        {
+          "text": "Kartika",
+          "aliases": [
+            "Kartik"
+          ]
+        },
+        {
+          "text": "Agrahayana",
+          "aliases": [
+            "Agrahayan"
+          ]
+        },
+        {
+          "text": "Pausha",
+          "aliases": [
+            "Pausa",
+            "Paus"
+          ]
+        },
+        {
+          "text": "Magha",
+          "aliases": [
+            "Magh"
+          ]
+        },
+        {
+          "text": "Phalguna",
+          "aliases": [
+            "Phalgun"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-vedangas",
+      "title": "Name any one of the six Vedangas",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Shiksha",
+          "aliases": [
+            "Siksha"
+          ]
+        },
+        "Kalpa",
+        {
+          "text": "Vyakarana",
+          "aliases": [
+            "Vyākaraṇa",
+            "Grammar"
+          ]
+        },
+        "Nirukta",
+        {
+          "text": "Chandas",
+          "aliases": [
+            "Chhanda",
+            "Prosody"
+          ]
+        },
+        {
+          "text": "Jyotisha",
+          "aliases": [
+            "Jyotish",
+            "Astronomy and astrology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-hindu-philosophy-schools",
+      "title": "Name any one of the six classical schools of Hindu philosophy",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Samkhya",
+          "aliases": [
+            "Sankhya",
+            "Sāṃkhya"
+          ]
+        },
+        "Yoga",
+        {
+          "text": "Nyaya",
+          "aliases": [
+            "Nyāya"
+          ]
+        },
+        {
+          "text": "Vaisheshika",
+          "aliases": [
+            "Vaisesika",
+            "Vaiśeṣika"
+          ]
+        },
+        {
+          "text": "Mimamsa",
+          "aliases": [
+            "Mīmāṃsā"
+          ]
+        },
+        {
+          "text": "Vedanta",
+          "aliases": [
+            "Vedānta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-indian-classical-music-notes",
+      "title": "Name any one of the seven notes in Indian classical music",
+      "topic": "Indian Culture",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Sa",
+          "aliases": [
+            "Shadja",
+            "Ṣaḍja",
+            "S"
+          ]
+        },
+        {
+          "text": "Re",
+          "aliases": [
+            "Ri",
+            "Rishabha",
+            "Ṛṣabha",
+            "R"
+          ]
+        },
+        {
+          "text": "Ga",
+          "aliases": [
+            "Gandhara",
+            "Gāndhāra",
+            "G"
+          ]
+        },
+        {
+          "text": "Ma",
+          "aliases": [
+            "Madhyama",
+            "M"
+          ]
+        },
+        {
+          "text": "Pa",
+          "aliases": [
+            "Panchama",
+            "Pañcama",
+            "P"
+          ]
+        },
+        {
+          "text": "Dha",
+          "aliases": [
+            "Dhaivata",
+            "धैवत",
+            "D"
+          ]
+        },
+        {
+          "text": "Ni",
+          "aliases": [
+            "Nishada",
+            "Niṣāda",
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-navagrahas",
+      "title": "Name any one of the nine Navagrahas in Hindu tradition",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Surya",
+          "aliases": [
+            "Surya Deva",
+            "Sun"
+          ]
+        },
+        {
+          "text": "Chandra",
+          "aliases": [
+            "Soma",
+            "Moon"
+          ]
+        },
+        {
+          "text": "Mangala",
+          "aliases": [
+            "Mangal",
+            "Kuja",
+            "Mars"
+          ]
+        },
+        {
+          "text": "Budha",
+          "aliases": [
+            "Mercury"
+          ]
+        },
+        {
+          "text": "Brihaspati",
+          "aliases": [
+            "Guru",
+            "Jupiter"
+          ]
+        },
+        {
+          "text": "Shukra",
+          "aliases": [
+            "Venus"
+          ]
+        },
+        {
+          "text": "Shani",
+          "aliases": [
+            "Shanidev",
+            "Saturn"
+          ]
+        },
+        "Rahu",
+        "Ketu"
+      ]
+    },
+    {
+      "id": "nine-navadurga-forms",
+      "title": "Name any one of the nine forms of Goddess Durga known as Navadurga",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Shailaputri",
+          "aliases": [
+            "Shail Putri",
+            "Shailaputri Mata"
+          ]
+        },
+        "Brahmacharini",
+        {
+          "text": "Chandraghanta",
+          "aliases": [
+            "Chandra Ghanta"
+          ]
+        },
+        {
+          "text": "Kushmanda",
+          "aliases": [
+            "Kusmanda"
+          ]
+        },
+        {
+          "text": "Skandamata",
+          "aliases": [
+            "Skanda Mata"
+          ]
+        },
+        "Katyayani",
+        {
+          "text": "Kalaratri",
+          "aliases": [
+            "Kaalratri",
+            "Kaal Ratri"
+          ]
+        },
+        {
+          "text": "Mahagauri",
+          "aliases": [
+            "Maha Gauri"
+          ]
+        },
+        {
+          "text": "Siddhidatri",
+          "aliases": [
+            "Siddhi Datri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-jain-great-vows",
+      "title": "Name any one of the five great vows in Jainism",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Ahimsa",
+          "aliases": [
+            "Non-violence",
+            "Nonviolence"
+          ]
+        },
+        {
+          "text": "Satya",
+          "aliases": [
+            "Truth"
+          ]
+        },
+        {
+          "text": "Asteya",
+          "aliases": [
+            "Achaurya",
+            "Non-stealing",
+            "Not stealing"
+          ]
+        },
+        {
+          "text": "Brahmacharya",
+          "aliases": [
+            "Celibacy",
+            "Chastity"
+          ]
+        },
+        {
+          "text": "Aparigraha",
+          "aliases": [
+            "Non-possession",
+            "Non-attachment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-jain-jewels",
+      "title": "Name any one of the three jewels of Jainism",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Right faith",
+          "aliases": [
+            "Samyak Darshan",
+            "Samyag Darshana",
+            "Right belief"
+          ]
+        },
+        {
+          "text": "Right knowledge",
+          "aliases": [
+            "Samyak Jnana",
+            "Samyag Jnana"
+          ]
+        },
+        {
+          "text": "Right conduct",
+          "aliases": [
+            "Samyak Charitra",
+            "Samyag Charitra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "24-jain-tirthankaras",
+      "title": "Name any one of the 24 Jain Tirthankaras of the present time cycle",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Rishabhanatha",
+          "aliases": [
+            "Rishabhadeva",
+            "Adinatha",
+            "Rishabh Nath"
+          ]
+        },
+        {
+          "text": "Ajitanatha",
+          "aliases": [
+            "Ajitnath"
+          ]
+        },
+        {
+          "text": "Sambhavanatha",
+          "aliases": [
+            "Sambhavnath"
+          ]
+        },
+        {
+          "text": "Abhinandananatha",
+          "aliases": [
+            "Abhinandana",
+            "Abhinandan Swami"
+          ]
+        },
+        {
+          "text": "Sumatinatha",
+          "aliases": [
+            "Sumatinath"
+          ]
+        },
+        {
+          "text": "Padmaprabha",
+          "aliases": [
+            "Padmaprabhu"
+          ]
+        },
+        {
+          "text": "Suparshvanatha",
+          "aliases": [
+            "Suparshva",
+            "Suparsvanatha"
+          ]
+        },
+        {
+          "text": "Chandraprabha",
+          "aliases": [
+            "Chandraprabhu",
+            "Chandraprabhaswami"
+          ]
+        },
+        {
+          "text": "Pushpadanta",
+          "aliases": [
+            "Suvidhinatha",
+            "Suvidhinath"
+          ]
+        },
+        {
+          "text": "Sitalanatha",
+          "aliases": [
+            "Shitalanatha",
+            "Sheetalnath"
+          ]
+        },
+        {
+          "text": "Shreyansanatha",
+          "aliases": [
+            "Shreyansnath"
+          ]
+        },
+        {
+          "text": "Vasupujya",
+          "aliases": [
+            "Vasupujya Swami"
+          ]
+        },
+        {
+          "text": "Vimalanatha",
+          "aliases": [
+            "Vimalnath"
+          ]
+        },
+        {
+          "text": "Anantanatha",
+          "aliases": [
+            "Anantnath"
+          ]
+        },
+        {
+          "text": "Dharmanatha",
+          "aliases": [
+            "Dharmnath"
+          ]
+        },
+        {
+          "text": "Shantinatha",
+          "aliases": [
+            "Shantinath"
+          ]
+        },
+        {
+          "text": "Kunthunatha",
+          "aliases": [
+            "Kunthunath"
+          ]
+        },
+        {
+          "text": "Aranatha",
+          "aliases": [
+            "Aranath"
+          ]
+        },
+        {
+          "text": "Mallinatha",
+          "aliases": [
+            "Mallinath"
+          ]
+        },
+        {
+          "text": "Munisuvrata",
+          "aliases": [
+            "Munisuvrat"
+          ]
+        },
+        {
+          "text": "Naminatha",
+          "aliases": [
+            "Naminath"
+          ]
+        },
+        {
+          "text": "Neminatha",
+          "aliases": [
+            "Neminath",
+            "Arishtanemi",
+            "Arishtanemi Ji"
+          ]
+        },
+        {
+          "text": "Parshvanatha",
+          "aliases": [
+            "Parshvanath",
+            "Parsvanatha"
+          ]
+        },
+        {
+          "text": "Mahavira",
+          "aliases": [
+            "Mahavir",
+            "Vardhamana",
+            "Vardhaman"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-buddhist-precepts",
+      "title": "Name any one of the five basic Buddhist precepts",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Refrain from harming living beings",
+          "aliases": [
+            "Do not kill",
+            "Refrain from killing",
+            "Not killing"
+          ]
+        },
+        {
+          "text": "Refrain from stealing",
+          "aliases": [
+            "Do not steal",
+            "Not stealing"
+          ]
+        },
+        {
+          "text": "Refrain from sexual misconduct",
+          "aliases": [
+            "Do not commit sexual misconduct"
+          ]
+        },
+        {
+          "text": "Refrain from false speech",
+          "aliases": [
+            "Do not lie",
+            "Not lying",
+            "Truthfulness"
+          ]
+        },
+        {
+          "text": "Refrain from intoxicants",
+          "aliases": [
+            "Avoid intoxicating drinks and drugs",
+            "Do not take intoxicants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-baskets-of-the-pali-tipitaka",
+      "title": "Name any one of the three baskets of the Pali Tipitaka",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Vinaya Pitaka",
+          "aliases": [
+            "Vinaya"
+          ]
+        },
+        {
+          "text": "Sutta Pitaka",
+          "aliases": [
+            "Sutta",
+            "Sutra Pitaka"
+          ]
+        },
+        {
+          "text": "Abhidhamma Pitaka",
+          "aliases": [
+            "Abhidhamma",
+            "Abhidharma Pitaka"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "version": "1.4",
+  "categories": [
+    {
+      "id": "six-trigonometric-functions",
+      "title": "Name any one of the six basic trigonometric functions",
+      "topic": "Maths",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sine",
+          "aliases": [
+            "Sin"
+          ]
+        },
+        {
+          "text": "Cosine",
+          "aliases": [
+            "Cos"
+          ]
+        },
+        {
+          "text": "Tangent",
+          "aliases": [
+            "Tan"
+          ]
+        },
+        {
+          "text": "Cotangent",
+          "aliases": [
+            "Cot"
+          ]
+        },
+        {
+          "text": "Secant",
+          "aliases": [
+            "Sec"
+          ]
+        },
+        {
+          "text": "Cosecant",
+          "aliases": [
+            "Cosec",
+            "Csc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-essential-amino-acids",
+      "title": "Name any one of the nine essential amino acids needed by the human body",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Histidine",
+        "Isoleucine",
+        "Leucine",
+        "Lysine",
+        "Methionine",
+        "Phenylalanine",
+        "Threonine",
+        {
+          "text": "Tryptophan",
+          "aliases": [
+            "Tryptophane"
+          ]
+        },
+        "Valine"
+      ]
+    },
+    {
+      "id": "six-major-nutrients",
+      "title": "Name any one of the six major classes of nutrients",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Carbohydrates",
+        {
+          "text": "Fats",
+          "aliases": [
+            "Lipids",
+            "Dietary fats"
+          ]
+        },
+        "Proteins",
+        "Vitamins",
+        "Minerals",
+        "Water"
+      ]
+    },
+    {
+      "id": "three-anatomical-planes",
+      "title": "Name any one of the three main anatomical planes of the human body",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sagittal Plane",
+          "aliases": [
+            "Sagittal"
+          ]
+        },
+        {
+          "text": "Coronal Plane",
+          "aliases": [
+            "Frontal Plane",
+            "Coronal",
+            "Frontal"
+          ]
+        },
+        {
+          "text": "Transverse Plane",
+          "aliases": [
+            "Horizontal Plane",
+            "Axial Plane",
+            "Transverse"
+          ]
+        }
+      ]
+    }
+  ]
+}

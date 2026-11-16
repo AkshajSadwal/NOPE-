@@ -1,0 +1,1033 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "six-phase-changes-of-matter",
+      "title": "Name any one of these six phase changes between states of matter",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Melting",
+          "aliases": [
+            "Fusion"
+          ]
+        },
+        {
+          "text": "Freezing",
+          "aliases": [
+            "Solidification"
+          ]
+        },
+        {
+          "text": "Vaporization",
+          "aliases": [
+            "Evaporation",
+            "Boiling"
+          ]
+        },
+        "Condensation",
+        "Sublimation",
+        {
+          "text": "Deposition",
+          "aliases": [
+            "Desublimation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-alkali-metals-group-one",
+      "title": "Name any one of these six alkali metals in Group 1 of the periodic table, excluding hydrogen",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Lithium",
+          "aliases": [
+            "Li"
+          ]
+        },
+        {
+          "text": "Sodium",
+          "aliases": [
+            "Na"
+          ]
+        },
+        {
+          "text": "Potassium",
+          "aliases": [
+            "K"
+          ]
+        },
+        {
+          "text": "Rubidium",
+          "aliases": [
+            "Rb"
+          ]
+        },
+        {
+          "text": "Caesium",
+          "aliases": [
+            "Cesium",
+            "Cs"
+          ]
+        },
+        {
+          "text": "Francium",
+          "aliases": [
+            "Fr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-alkaline-earth-metals-group-two",
+      "title": "Name any one of these six alkaline earth metals in Group 2 of the periodic table",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Beryllium",
+          "aliases": [
+            "Be"
+          ]
+        },
+        {
+          "text": "Magnesium",
+          "aliases": [
+            "Mg"
+          ]
+        },
+        {
+          "text": "Calcium",
+          "aliases": [
+            "Ca"
+          ]
+        },
+        {
+          "text": "Strontium",
+          "aliases": [
+            "Sr"
+          ]
+        },
+        {
+          "text": "Barium",
+          "aliases": [
+            "Ba"
+          ]
+        },
+        {
+          "text": "Radium",
+          "aliases": [
+            "Ra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-halogens-group-seventeen",
+      "title": "Name any one of these six halogens in Group 17 of the periodic table",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Fluorine",
+          "aliases": [
+            "F"
+          ]
+        },
+        {
+          "text": "Chlorine",
+          "aliases": [
+            "Cl"
+          ]
+        },
+        {
+          "text": "Bromine",
+          "aliases": [
+            "Br"
+          ]
+        },
+        {
+          "text": "Iodine",
+          "aliases": [
+            "I"
+          ]
+        },
+        {
+          "text": "Astatine",
+          "aliases": [
+            "At"
+          ]
+        },
+        {
+          "text": "Tennessine",
+          "aliases": [
+            "Ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-noble-gases-group-eighteen",
+      "title": "Name any one of these seven elements in Group 18 of the periodic table",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Helium",
+          "aliases": [
+            "He"
+          ]
+        },
+        {
+          "text": "Neon",
+          "aliases": [
+            "Ne"
+          ]
+        },
+        {
+          "text": "Argon",
+          "aliases": [
+            "Ar"
+          ]
+        },
+        {
+          "text": "Krypton",
+          "aliases": [
+            "Kr"
+          ]
+        },
+        {
+          "text": "Xenon",
+          "aliases": [
+            "Xe"
+          ]
+        },
+        {
+          "text": "Radon",
+          "aliases": [
+            "Rn"
+          ]
+        },
+        {
+          "text": "Oganesson",
+          "aliases": [
+            "Og"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eight-period-two-elements",
+      "title": "Name any one of these eight chemical elements in Period 2 of the periodic table",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Lithium",
+          "aliases": [
+            "Li"
+          ]
+        },
+        {
+          "text": "Beryllium",
+          "aliases": [
+            "Be"
+          ]
+        },
+        {
+          "text": "Boron",
+          "aliases": [
+            "B"
+          ]
+        },
+        {
+          "text": "Carbon",
+          "aliases": [
+            "C"
+          ]
+        },
+        {
+          "text": "Nitrogen",
+          "aliases": [
+            "N"
+          ]
+        },
+        {
+          "text": "Oxygen",
+          "aliases": [
+            "O"
+          ]
+        },
+        {
+          "text": "Fluorine",
+          "aliases": [
+            "F"
+          ]
+        },
+        {
+          "text": "Neon",
+          "aliases": [
+            "Ne"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eight-period-three-elements",
+      "title": "Name any one of these eight chemical elements in Period 3 of the periodic table",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sodium",
+          "aliases": [
+            "Na"
+          ]
+        },
+        {
+          "text": "Magnesium",
+          "aliases": [
+            "Mg"
+          ]
+        },
+        {
+          "text": "Aluminium",
+          "aliases": [
+            "Aluminum",
+            "Al"
+          ]
+        },
+        {
+          "text": "Silicon",
+          "aliases": [
+            "Si"
+          ]
+        },
+        {
+          "text": "Phosphorus",
+          "aliases": [
+            "P"
+          ]
+        },
+        {
+          "text": "Sulfur",
+          "aliases": [
+            "Sulphur",
+            "S"
+          ]
+        },
+        {
+          "text": "Chlorine",
+          "aliases": [
+            "Cl"
+          ]
+        },
+        {
+          "text": "Argon",
+          "aliases": [
+            "Ar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-periods-periodic-table",
+      "title": "Name any one of these seven periods in the modern periodic table",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Period 1",
+        "Period 2",
+        "Period 3",
+        "Period 4",
+        "Period 5",
+        "Period 6",
+        "Period 7"
+      ]
+    },
+    {
+      "id": "eighteen-groups-periodic-table",
+      "title": "Name any one of these eighteen groups in the modern periodic table",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Group 1",
+        "Group 2",
+        "Group 3",
+        "Group 4",
+        "Group 5",
+        "Group 6",
+        "Group 7",
+        "Group 8",
+        "Group 9",
+        "Group 10",
+        "Group 11",
+        "Group 12",
+        "Group 13",
+        "Group 14",
+        "Group 15",
+        "Group 16",
+        "Group 17",
+        "Group 18"
+      ]
+    },
+    {
+      "id": "four-common-states-of-matter",
+      "title": "Name any one of these four commonly taught states of matter",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Solid",
+        "Liquid",
+        "Gas",
+        "Plasma"
+      ]
+    },
+    {
+      "id": "three-primary-chemical-bond-types",
+      "title": "Name any one of these three primary types of chemical bond",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Ionic bond",
+          "aliases": [
+            "Electrovalent bond"
+          ]
+        },
+        "Covalent bond",
+        "Metallic bond"
+      ]
+    },
+    {
+      "id": "four-basic-school-chemical-reaction-types",
+      "title": "Name any one of these four reaction patterns in the school-level combination-decomposition-displacement model",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Combination reaction",
+          "aliases": [
+            "Synthesis reaction"
+          ]
+        },
+        "Decomposition reaction",
+        {
+          "text": "Single displacement reaction",
+          "aliases": [
+            "Single replacement reaction"
+          ]
+        },
+        {
+          "text": "Double displacement reaction",
+          "aliases": [
+            "Double replacement reaction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-element-property-classes",
+      "title": "Name any one of these three broad classes of elements by metallic properties",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Metals",
+        {
+          "text": "Nonmetals",
+          "aliases": [
+            "Non-metals"
+          ]
+        },
+        {
+          "text": "Metalloids",
+          "aliases": [
+            "Semimetals",
+            "Semi-metals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-types-of-friction",
+      "title": "Name any one of these four common types of friction taught in school physics",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Static friction",
+        {
+          "text": "Sliding friction",
+          "aliases": [
+            "Kinetic friction"
+          ]
+        },
+        "Rolling friction",
+        {
+          "text": "Fluid friction",
+          "aliases": [
+            "Viscous friction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-types-of-electric-current",
+      "title": "Name any one of these two basic types of electric current",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Direct current",
+          "aliases": [
+            "DC"
+          ]
+        },
+        {
+          "text": "Alternating current",
+          "aliases": [
+            "AC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-electric-circuit-arrangements",
+      "title": "Name any one of these three basic electric circuit arrangements",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Series circuit",
+        "Parallel circuit",
+        {
+          "text": "Series-parallel circuit",
+          "aliases": [
+            "Combination circuit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-types-of-magnets-school-classification",
+      "title": "Name any one of these three types of magnet in the common school classification",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Permanent magnet",
+        "Temporary magnet",
+        "Electromagnet"
+      ]
+    },
+    {
+      "id": "three-basic-optical-phenomena",
+      "title": "Name any one of these three basic optical phenomena involving light",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Reflection",
+        "Refraction",
+        "Diffraction"
+      ]
+    },
+    {
+      "id": "four-main-bacterial-shapes",
+      "title": "Name any one of these four basic bacterial shapes used in introductory biology",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Coccus",
+          "aliases": [
+            "Cocci"
+          ]
+        },
+        {
+          "text": "Bacillus",
+          "aliases": [
+            "Bacilli"
+          ]
+        },
+        {
+          "text": "Spirillum",
+          "aliases": [
+            "Spirilla"
+          ]
+        },
+        {
+          "text": "Vibrio",
+          "aliases": [
+            "Vibrios"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-amphibian-orders",
+      "title": "Name any one of these three living orders of amphibians",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Anura",
+          "aliases": [
+            "Frogs and toads"
+          ]
+        },
+        {
+          "text": "Caudata",
+          "aliases": [
+            "Urodela",
+            "Salamanders and newts"
+          ]
+        },
+        {
+          "text": "Gymnophiona",
+          "aliases": [
+            "Apoda",
+            "Caecilians"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-types-of-animal-skeleton",
+      "title": "Name any one of these three main types of animal skeleton",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Hydrostatic skeleton",
+        "Exoskeleton",
+        "Endoskeleton"
+      ]
+    },
+    {
+      "id": "three-types-of-animal-body-symmetry",
+      "title": "Name any one of these three basic body-symmetry patterns in animals",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Asymmetry",
+        "Radial symmetry",
+        "Bilateral symmetry"
+      ]
+    },
+    {
+      "id": "four-menstrual-cycle-phases",
+      "title": "Name any one of these four phases in the commonly taught menstrual cycle model",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Menstrual phase",
+          "aliases": [
+            "Menstruation"
+          ]
+        },
+        {
+          "text": "Follicular phase",
+          "aliases": [
+            "Pre-ovulatory phase"
+          ]
+        },
+        {
+          "text": "Ovulation",
+          "aliases": [
+            "Ovulatory phase"
+          ]
+        },
+        {
+          "text": "Luteal phase",
+          "aliases": [
+            "Post-ovulatory phase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-cell-cycle-phases",
+      "title": "Name any one of these four phases in the standard eukaryotic cell cycle model",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "G1 phase",
+          "aliases": [
+            "Gap 1"
+          ]
+        },
+        {
+          "text": "S phase",
+          "aliases": [
+            "Synthesis phase"
+          ]
+        },
+        {
+          "text": "G2 phase",
+          "aliases": [
+            "Gap 2"
+          ]
+        },
+        {
+          "text": "M phase",
+          "aliases": [
+            "Mitotic phase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-meiosis-divisions",
+      "title": "Name any one of these two divisions in meiosis",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Meiosis I",
+        "Meiosis II"
+      ]
+    },
+    {
+      "id": "three-plant-tissue-systems",
+      "title": "Name any one of these three tissue systems in a typical flowering plant",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Dermal tissue system",
+        "Ground tissue system",
+        "Vascular tissue system"
+      ]
+    },
+    {
+      "id": "two-plant-vascular-tissues",
+      "title": "Name any one of these two vascular tissues in plants",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Xylem",
+        "Phloem"
+      ]
+    },
+    {
+      "id": "three-basic-plant-root-systems",
+      "title": "Name any one of these three root-system types taught in school botany",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Taproot system",
+        "Fibrous root system",
+        "Adventitious root system"
+      ]
+    },
+    {
+      "id": "two-traditional-angiosperm-groups",
+      "title": "Name any one of these two traditional groups of flowering plants in the school-level classification",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Monocots",
+          "aliases": [
+            "Monocotyledons"
+          ]
+        },
+        {
+          "text": "Dicots",
+          "aliases": [
+            "Dicotyledons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-types-of-muscle-contraction",
+      "title": "Name any one of these three common types of skeletal-muscle contraction",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Concentric contraction",
+        "Eccentric contraction",
+        "Isometric contraction"
+      ]
+    },
+    {
+      "id": "three-types-of-cartilage",
+      "title": "Name any one of these three types of cartilage in the human body",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Hyaline cartilage",
+        "Elastic cartilage",
+        {
+          "text": "Fibrocartilage",
+          "aliases": [
+            "Fibrous cartilage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-types-of-bone-tissue",
+      "title": "Name any one of these two main types of bone tissue",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Compact bone",
+          "aliases": [
+            "Cortical bone"
+          ]
+        },
+        {
+          "text": "Spongy bone",
+          "aliases": [
+            "Cancellous bone",
+            "Trabecular bone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-cerebral-lobes",
+      "title": "Name any one of these four major lobes of the cerebral cortex in each hemisphere",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Frontal lobe",
+        "Parietal lobe",
+        "Temporal lobe",
+        "Occipital lobe"
+      ]
+    },
+    {
+      "id": "three-brainstem-parts",
+      "title": "Name any one of these three parts of the human brainstem",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Midbrain",
+        "Pons",
+        {
+          "text": "Medulla oblongata",
+          "aliases": [
+            "Medulla"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-parts-of-small-intestine",
+      "title": "Name any one of these three sections of the small intestine",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Duodenum",
+        "Jejunum",
+        "Ileum"
+      ]
+    },
+    {
+      "id": "four-anatomical-regions-of-colon",
+      "title": "Name any one of these four main anatomical sections of the colon",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Ascending colon",
+        "Transverse colon",
+        "Descending colon",
+        "Sigmoid colon"
+      ]
+    },
+    {
+      "id": "five-levels-biological-organisation",
+      "title": "Name any one of these five levels of organisation in the human body from smallest to largest",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        "Cell",
+        "Tissue",
+        "Organ",
+        "Organ system",
+        "Organism"
+      ]
+    },
+    {
+      "id": "four-levels-of-protein-structure",
+      "title": "Name any one of these four levels of protein structure",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Primary structure",
+        "Secondary structure",
+        "Tertiary structure",
+        "Quaternary structure"
+      ]
+    },
+    {
+      "id": "three-parts-of-a-nucleotide",
+      "title": "Name any one of these three parts of a nucleotide",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Phosphate group",
+        {
+          "text": "Five-carbon sugar",
+          "aliases": [
+            "Pentose sugar"
+          ]
+        },
+        "Nitrogenous base"
+      ]
+    },
+    {
+      "id": "two-types-of-immune-response",
+      "title": "Name any one of these two broad types of immune response in the basic biology model",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Innate immunity",
+          "aliases": [
+            "Innate immune response"
+          ]
+        },
+        {
+          "text": "Adaptive immunity",
+          "aliases": [
+            "Acquired immunity",
+            "Adaptive immune response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-classic-gas-laws",
+      "title": "Name any one of these four classic gas laws taught in introductory chemistry",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Boyle’s law",
+          "aliases": [
+            "Boyle law"
+          ]
+        },
+        {
+          "text": "Charles’s law",
+          "aliases": [
+            "Charles law"
+          ]
+        },
+        {
+          "text": "Gay-Lussac’s law",
+          "aliases": [
+            "Gay Lussac law"
+          ]
+        },
+        {
+          "text": "Avogadro’s law",
+          "aliases": [
+            "Avogadro law"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-main-pcr-cycle-stages",
+      "title": "Name any one of these three main stages of a standard PCR cycle",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Denaturation",
+        "Annealing",
+        {
+          "text": "Extension",
+          "aliases": [
+            "Elongation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-major-elements-of-living-matter",
+      "title": "Name any one of these six major chemical elements commonly summarised as CHNOPS in living matter",
+      "topic": "Science",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Carbon",
+          "aliases": [
+            "C"
+          ]
+        },
+        {
+          "text": "Hydrogen",
+          "aliases": [
+            "H"
+          ]
+        },
+        {
+          "text": "Nitrogen",
+          "aliases": [
+            "N"
+          ]
+        },
+        {
+          "text": "Oxygen",
+          "aliases": [
+            "O"
+          ]
+        },
+        {
+          "text": "Phosphorus",
+          "aliases": [
+            "P"
+          ]
+        },
+        {
+          "text": "Sulfur",
+          "aliases": [
+            "Sulphur",
+            "S"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-types-of-eukaryotic-cell-division",
+      "title": "Name any one of these two main types of cell division in eukaryotes",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        "Mitosis",
+        "Meiosis"
+      ]
+    },
+    {
+      "id": "three-common-gene-mutation-changes",
+      "title": "Name any one of these three basic gene-level mutation changes in the simple school classification",
+      "topic": "Science",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Substitution",
+          "aliases": [
+            "Base substitution"
+          ]
+        },
+        {
+          "text": "Insertion",
+          "aliases": [
+            "Base insertion"
+          ]
+        },
+        {
+          "text": "Deletion",
+          "aliases": [
+            "Base deletion"
+          ]
+        }
+      ]
+    }
+  ]
+}

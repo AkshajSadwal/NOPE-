@@ -1,0 +1,155 @@
+{
+  "version": "1.4",
+  "categories": [
+    {
+      "id": "four-orchestra-instrument-families",
+      "title": "Name any one of the four instrument families in a Western symphony orchestra",
+      "topic": "Music",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Strings",
+          "aliases": [
+            "String family"
+          ]
+        },
+        {
+          "text": "Woodwinds",
+          "aliases": [
+            "Woodwind",
+            "Woodwind family"
+          ]
+        },
+        {
+          "text": "Brass",
+          "aliases": [
+            "Brass family"
+          ]
+        },
+        {
+          "text": "Percussion",
+          "aliases": [
+            "Percussion family"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "satb-choir-voice-parts-four",
+      "title": "Name any one of the four standard voice parts in an SATB choir",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Soprano",
+        "Alto",
+        "Tenor",
+        "Bass"
+      ]
+    },
+    {
+      "id": "western-chromatic-pitch-classes-twelve",
+      "title": "Name any one of the 12 pitch classes in the standard Western equal-tempered chromatic scale",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "C",
+          "aliases": [
+            "C natural"
+          ]
+        },
+        {
+          "text": "C-sharp",
+          "aliases": [
+            "C#",
+            "C♯",
+            "D-flat",
+            "D flat",
+            "Db",
+            "D♭"
+          ]
+        },
+        {
+          "text": "D",
+          "aliases": [
+            "D natural"
+          ]
+        },
+        {
+          "text": "D-sharp",
+          "aliases": [
+            "D#",
+            "D♯",
+            "E-flat",
+            "E flat",
+            "Eb",
+            "E♭"
+          ]
+        },
+        {
+          "text": "E",
+          "aliases": [
+            "E natural"
+          ]
+        },
+        {
+          "text": "F",
+          "aliases": [
+            "F natural"
+          ]
+        },
+        {
+          "text": "F-sharp",
+          "aliases": [
+            "F#",
+            "F♯",
+            "G-flat",
+            "G flat",
+            "Gb",
+            "G♭"
+          ]
+        },
+        {
+          "text": "G",
+          "aliases": [
+            "G natural"
+          ]
+        },
+        {
+          "text": "G-sharp",
+          "aliases": [
+            "G#",
+            "G♯",
+            "A-flat",
+            "A flat",
+            "Ab",
+            "A♭"
+          ]
+        },
+        {
+          "text": "A",
+          "aliases": [
+            "A natural"
+          ]
+        },
+        {
+          "text": "A-sharp",
+          "aliases": [
+            "A#",
+            "A♯",
+            "B-flat",
+            "B flat",
+            "Bb",
+            "B♭"
+          ]
+        },
+        {
+          "text": "B",
+          "aliases": [
+            "B natural"
+          ]
+        }
+      ]
+    }
+  ]
+}

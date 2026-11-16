@@ -1,0 +1,321 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-css-position-values",
+      "title": "Name any one of the five common CSS position values",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "static",
+        "relative",
+        "absolute",
+        "fixed",
+        "sticky"
+      ]
+    },
+    {
+      "id": "five-css-selector-combinators",
+      "title": "Name any one of the five CSS selector combinators documented by MDN",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Descendant combinator",
+          "aliases": [
+            "Descendant"
+          ]
+        },
+        {
+          "text": "Child combinator",
+          "aliases": [
+            "Child"
+          ]
+        },
+        {
+          "text": "Next-sibling combinator",
+          "aliases": [
+            "Adjacent-sibling combinator"
+          ]
+        },
+        {
+          "text": "Subsequent-sibling combinator",
+          "aliases": [
+            "General-sibling combinator"
+          ]
+        },
+        {
+          "text": "Column combinator",
+          "aliases": [
+            "Column"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-sql-aggregate-functions",
+      "title": "Name any one of the five standard SQL aggregate functions commonly taught to beginners",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "MIN",
+        "MAX"
+      ]
+    },
+    {
+      "id": "four-basic-flowchart-symbols",
+      "title": "Name any one of the four basic symbols used in simple flowcharts",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Terminator",
+          "aliases": [
+            "Start/End symbol",
+            "Oval"
+          ]
+        },
+        {
+          "text": "Process",
+          "aliases": [
+            "Process symbol",
+            "Rectangle"
+          ]
+        },
+        {
+          "text": "Input/Output",
+          "aliases": [
+            "Data symbol",
+            "Parallelogram"
+          ]
+        },
+        {
+          "text": "Decision",
+          "aliases": [
+            "Decision symbol",
+            "Diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-basic-sql-join-types",
+      "title": "Name any one of the four common SQL join types taught in introductory database lessons",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "RIGHT JOIN",
+        "FULL OUTER JOIN"
+      ]
+    },
+    {
+      "id": "four-database-key-types",
+      "title": "Name any one of the four common key types in a relational database introduction",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Primary key",
+        "Foreign key",
+        "Candidate key",
+        "Super key"
+      ]
+    },
+    {
+      "id": "four-machine-cycle-stages",
+      "title": "Name any one of the four stages in the basic fetch-decode-execute-store machine cycle",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Fetch",
+        "Decode",
+        "Execute",
+        "Store"
+      ]
+    },
+    {
+      "id": "four-pillars-object-oriented-programming",
+      "title": "Name any one of the four commonly taught pillars of object-oriented programming",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Abstraction",
+        "Encapsulation",
+        "Inheritance",
+        "Polymorphism"
+      ]
+    },
+    {
+      "id": "four-sql-command-language-groups",
+      "title": "Name any one of the four command groups in the common SQL language classification",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "DDL",
+          "aliases": [
+            "Data Definition Language"
+          ]
+        },
+        {
+          "text": "DML",
+          "aliases": [
+            "Data Manipulation Language"
+          ]
+        },
+        {
+          "text": "DCL",
+          "aliases": [
+            "Data Control Language"
+          ]
+        },
+        {
+          "text": "TCL",
+          "aliases": [
+            "Transaction Control Language"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-basic-logic-gates",
+      "title": "Name any one of the seven basic logic gates taught in digital electronics",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "AND gate",
+        "OR gate",
+        "NOT gate",
+        "NAND gate",
+        "NOR gate",
+        "XOR gate",
+        "XNOR gate"
+      ]
+    },
+    {
+      "id": "seven-javascript-primitive-types",
+      "title": "Name any one of the seven primitive data types in JavaScript",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Boolean",
+        "Null",
+        "Undefined",
+        "Number",
+        "BigInt",
+        "String",
+        "Symbol"
+      ]
+    },
+    {
+      "id": "three-common-programming-paradigms",
+      "title": "Name any one of the three common programming paradigms introduced in computer science",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Procedural programming",
+        "Object-oriented programming",
+        "Functional programming"
+      ]
+    },
+    {
+      "id": "three-data-transmission-modes",
+      "title": "Name any one of the three data-transmission modes by direction of communication",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Simplex",
+        "Half-duplex",
+        "Full-duplex"
+      ]
+    },
+    {
+      "id": "three-javascript-variable-declaration-keywords",
+      "title": "Name any one of the three JavaScript keywords used to declare variables",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        "var",
+        "let",
+        "const"
+      ]
+    },
+    {
+      "id": "three-main-software-categories",
+      "title": "Name any one of the three broad software categories in a common school-computing classification",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "System software",
+        "Application software",
+        "Programming software"
+      ]
+    },
+    {
+      "id": "three-operating-system-interface-types",
+      "title": "Name any one of the three common types of operating-system user interface taught in school computing",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Command-line interface",
+          "aliases": [
+            "CLI"
+          ]
+        },
+        {
+          "text": "Graphical user interface",
+          "aliases": [
+            "GUI"
+          ]
+        },
+        "Menu-driven interface"
+      ]
+    },
+    {
+      "id": "two-computer-memory-types-by-volatility",
+      "title": "Name either of the two broad types of computer memory based on whether data is retained without power",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Volatile memory",
+          "aliases": [
+            "Temporary memory"
+          ]
+        },
+        {
+          "text": "Non-volatile memory",
+          "aliases": [
+            "Nonvolatile memory",
+            "Permanent memory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-computer-network-architectures",
+      "title": "Name either of the two basic computer-network architecture models",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Client-server",
+        "Peer-to-peer"
+      ]
+    },
+    {
+      "id": "two-data-transmission-methods",
+      "title": "Name either of the two basic methods of sending data bits",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Serial transmission",
+        "Parallel transmission"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "doraemon-main-five",
+      "title": "Name any one of the five main friends in Doraemon",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Doraemon",
+        {
+          "text": "Nobita",
+          "aliases": [
+            "Nobita Nobi",
+            "Noby Nobi"
+          ]
+        },
+        {
+          "text": "Shizuka",
+          "aliases": [
+            "Shizuka Minamoto",
+            "Sue"
+          ]
+        },
+        {
+          "text": "Gian",
+          "aliases": [
+            "Takeshi Goda",
+            "Takeshi Gouda",
+            "Takeshi",
+            "Big G"
+          ]
+        },
+        {
+          "text": "Suneo",
+          "aliases": [
+            "Suneo Honekawa",
+            "Sneech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motu-patlu-main-duo",
+      "title": "Name either of the two main characters in Motu Patlu",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Motu",
+        "Patlu"
+      ]
+    },
+    {
+      "id": "peppa-pig-main-family-four",
+      "title": "Name any one of the four members of Peppa Pig’s immediate family",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Peppa Pig",
+        "George Pig",
+        {
+          "text": "Mummy Pig",
+          "aliases": [
+            "Mother Pig"
+          ]
+        },
+        {
+          "text": "Daddy Pig",
+          "aliases": [
+            "Father Pig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paw-patrol-original-six-pups",
+      "title": "Name any one of the six original pups in PAW Patrol",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Chase",
+        "Marshall",
+        "Skye",
+        "Rocky",
+        "Rubble",
+        "Zuma"
+      ]
+    },
+    {
+      "id": "shinchan-nohara-family-five",
+      "title": "Name any one of the five members of the Nohara family in Crayon Shin-chan",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Shinnosuke Nohara",
+          "aliases": [
+            "Shin-chan",
+            "Shin Chan",
+            "Shin Nohara"
+          ]
+        },
+        {
+          "text": "Misae Nohara",
+          "aliases": [
+            "Misae"
+          ]
+        },
+        {
+          "text": "Hiroshi Nohara",
+          "aliases": [
+            "Hiroshi"
+          ]
+        },
+        {
+          "text": "Himawari Nohara",
+          "aliases": [
+            "Himawari"
+          ]
+        },
+        {
+          "text": "Shiro",
+          "aliases": [
+            "Shiro the dog",
+            "Whitey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masha-and-bear-main-duo",
+      "title": "Name either of the two main characters in Masha and the Bear",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Masha",
+        "The Bear"
+      ]
+    },
+    {
+      "id": "johto-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Johto region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Chikorita",
+        "Cyndaquil",
+        "Totodile"
+      ]
+    },
+    {
+      "id": "hoenn-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Hoenn region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Treecko",
+        "Torchic",
+        "Mudkip"
+      ]
+    },
+    {
+      "id": "sinnoh-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Sinnoh region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Turtwig",
+        "Chimchar",
+        "Piplup"
+      ]
+    },
+    {
+      "id": "unova-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Unova region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Snivy",
+        "Tepig",
+        "Oshawott"
+      ]
+    },
+    {
+      "id": "kalos-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Kalos region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Chespin",
+        "Fennekin",
+        "Froakie"
+      ]
+    },
+    {
+      "id": "alola-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Alola region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Rowlet",
+        "Litten",
+        "Popplio"
+      ]
+    },
+    {
+      "id": "galar-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Galar region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Grookey",
+        "Scorbunny",
+        "Sobble"
+      ]
+    },
+    {
+      "id": "paldea-pokemon-starters",
+      "title": "Name any one of the three first partner Pokémon from the Paldea region",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Sprigatito",
+        "Fuecoco",
+        "Quaxly"
+      ]
+    }
+  ]
+}

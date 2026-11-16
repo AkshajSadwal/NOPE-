@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-american-football-scoring-plays",
+      "title": "Name any one of the five scoring plays in American football",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Touchdown",
+        "Field goal",
+        "Safety",
+        "Extra point",
+        "Two-point conversion"
+      ]
+    },
+    {
+      "id": "four-baseball-infield-positions",
+      "title": "Name any one of the four infield positions in baseball",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "First baseman",
+        "Second baseman",
+        "Shortstop",
+        "Third baseman"
+      ]
+    },
+    {
+      "id": "seven-netball-playing-positions",
+      "title": "Name any one of the seven player positions in netball",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        "Goal shooter",
+        "Goal attack",
+        "Wing attack",
+        "Centre",
+        "Wing defence",
+        "Goal defence",
+        "Goal keeper"
+      ]
+    },
+    {
+      "id": "three-association-football-match-results",
+      "title": "Name any one of the three possible results for a team in an association-football match",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Win",
+        "Draw",
+        "Loss"
+      ]
+    },
+    {
+      "id": "three-basketball-scoring-values",
+      "title": "Name any one of the three point values for a successful scoring shot in basketball",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "One point",
+        "Two points",
+        "Three points"
+      ]
+    },
+    {
+      "id": "two-association-football-card-colours",
+      "title": "Name either of the two card colours used by referees in association football",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "answers": [
+        "Yellow card",
+        "Red card"
+      ]
+    }
+  ]
+}

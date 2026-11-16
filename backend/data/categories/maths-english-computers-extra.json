@@ -1,0 +1,358 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-platonic-solids",
+      "title": "Name any one of the five Platonic solids",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Tetrahedron",
+        {
+          "text": "Cube",
+          "aliases": [
+            "Hexahedron"
+          ]
+        },
+        "Octahedron",
+        "Dodecahedron",
+        "Icosahedron"
+      ]
+    },
+    {
+      "id": "seven-angle-types-by-measure",
+      "title": "Name any one of the seven angle types classified by their measure",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Zero angle",
+        {
+          "text": "Acute angle",
+          "aliases": [
+            "Acute"
+          ]
+        },
+        {
+          "text": "Right angle",
+          "aliases": [
+            "Right"
+          ]
+        },
+        {
+          "text": "Obtuse angle",
+          "aliases": [
+            "Obtuse"
+          ]
+        },
+        {
+          "text": "Straight angle",
+          "aliases": [
+            "Straight"
+          ]
+        },
+        {
+          "text": "Reflex angle",
+          "aliases": [
+            "Reflex"
+          ]
+        },
+        {
+          "text": "Full angle",
+          "aliases": [
+            "Complete angle",
+            "360-degree angle",
+            "Full rotation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-measures-of-central-tendency",
+      "title": "Name any one of the three common measures of central tendency",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "Mean",
+        "Median",
+        "Mode"
+      ]
+    },
+    {
+      "id": "eight-prime-numbers-below-twenty",
+      "title": "Name any one of the eight prime numbers less than 20",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "2",
+        "3",
+        "5",
+        "7",
+        "11",
+        "13",
+        "17",
+        "19"
+      ]
+    },
+    {
+      "id": "four-sentence-structures",
+      "title": "Name any one of the four sentence structures classified by structure",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "Simple sentence",
+        "Compound sentence",
+        "Complex sentence",
+        {
+          "text": "Compound-complex sentence",
+          "aliases": [
+            "Compound complex sentence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-fanboys-conjunctions",
+      "title": "Name any one of the seven coordinating conjunctions remembered by FANBOYS",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "For",
+        "And",
+        "Nor",
+        "But",
+        "Or",
+        "Yet",
+        "So"
+      ]
+    },
+    {
+      "id": "three-types-of-conjunctions",
+      "title": "Name any one of the three main types of conjunction",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "Coordinating conjunction",
+        "Subordinating conjunction",
+        "Correlative conjunction"
+      ]
+    },
+    {
+      "id": "three-english-articles",
+      "title": "Name any one of the three articles in English",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        "A",
+        "An",
+        "The"
+      ]
+    },
+    {
+      "id": "four-demonstrative-pronouns",
+      "title": "Name any one of the four demonstrative pronouns in English",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        "This",
+        "That",
+        "These",
+        "Those"
+      ]
+    },
+    {
+      "id": "five-interrogative-pronouns",
+      "title": "Name any one of the five common interrogative pronouns in English",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "Who",
+        "Whom",
+        "Whose",
+        "What",
+        "Which"
+      ]
+    },
+    {
+      "id": "twelve-traditional-english-tense-forms",
+      "title": "Name any one of the 12 tense forms in the traditional school grammar model",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "Simple present",
+        "Present continuous",
+        "Present perfect",
+        "Present perfect continuous",
+        "Simple past",
+        "Past continuous",
+        "Past perfect",
+        "Past perfect continuous",
+        "Simple future",
+        "Future continuous",
+        "Future perfect",
+        "Future perfect continuous"
+      ]
+    },
+    {
+      "id": "three-principal-verb-forms",
+      "title": "Name any one of the three principal forms of an English verb",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Base form",
+          "aliases": [
+            "Infinitive form",
+            "Present form"
+          ]
+        },
+        {
+          "text": "Simple past",
+          "aliases": [
+            "Past tense"
+          ]
+        },
+        {
+          "text": "Past participle",
+          "aliases": [
+            "Past participle form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-common-computer-number-systems",
+      "title": "Name any one of the four common number systems used in computing",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Binary",
+          "aliases": [
+            "Base 2"
+          ]
+        },
+        {
+          "text": "Octal",
+          "aliases": [
+            "Base 8"
+          ]
+        },
+        {
+          "text": "Decimal",
+          "aliases": [
+            "Base 10"
+          ]
+        },
+        {
+          "text": "Hexadecimal",
+          "aliases": [
+            "Hex",
+            "Base 16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-logic-gates",
+      "title": "Name any one of the three basic logic gates",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "AND gate",
+        "OR gate",
+        "NOT gate"
+      ]
+    },
+    {
+      "id": "three-programming-control-structures",
+      "title": "Name any one of the three basic control structures in structured programming",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        "Sequence",
+        {
+          "text": "Selection",
+          "aliases": [
+            "Decision",
+            "Branching",
+            "Conditional"
+          ]
+        },
+        {
+          "text": "Iteration",
+          "aliases": [
+            "Repetition",
+            "Looping"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-main-software-types",
+      "title": "Name either of the two main categories of computer software",
+      "topic": "Computers",
+      "difficulty": "easy",
+      "answers": [
+        "System software",
+        {
+          "text": "Application software",
+          "aliases": [
+            "Application program",
+            "Application",
+            "Apps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-main-computer-memory-types",
+      "title": "Name either of the two main categories of computer memory in the basic storage model",
+      "topic": "Computers",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Primary memory",
+          "aliases": [
+            "Main memory",
+            "Primary storage"
+          ]
+        },
+        {
+          "text": "Secondary memory",
+          "aliases": [
+            "Secondary storage",
+            "Auxiliary storage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-decimal-expansion-types",
+      "title": "Name any one of the three types of decimal expansion taught in school mathematics",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Terminating decimal",
+          "aliases": [
+            "Terminating"
+          ]
+        },
+        {
+          "text": "Recurring decimal",
+          "aliases": [
+            "Repeating decimal",
+            "Recurring"
+          ]
+        },
+        {
+          "text": "Non-terminating non-recurring decimal",
+          "aliases": [
+            "Non-repeating non-terminating decimal",
+            "Non-terminating non-recurring"
+          ]
+        }
+      ]
+    }
+  ]
+}

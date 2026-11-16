@@ -1,0 +1,59 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "three-living-camel-species",
+      "title": "Name any one of the three living species of camel",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Dromedary camel",
+          "aliases": [
+            "Arabian camel",
+            "One-humped camel",
+            "Camelus dromedarius"
+          ]
+        },
+        {
+          "text": "Domestic Bactrian camel",
+          "aliases": [
+            "Bactrian camel",
+            "Two-humped camel",
+            "Camelus bactrianus"
+          ]
+        },
+        {
+          "text": "Wild Bactrian camel",
+          "aliases": [
+            "Camelus ferus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-living-hippopotamus-species",
+      "title": "Name either of the two living species of hippopotamus",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Common hippopotamus",
+          "aliases": [
+            "Hippopotamus",
+            "River hippopotamus",
+            "Hippo",
+            "Hippopotamus amphibius"
+          ]
+        },
+        {
+          "text": "Pygmy hippopotamus",
+          "aliases": [
+            "Pygmy hippo",
+            "Choeropsis liberiensis"
+          ]
+        }
+      ]
+    }
+  ]
+}

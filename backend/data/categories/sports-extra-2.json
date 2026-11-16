@@ -1,0 +1,227 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "mens-decathlon-ten-events",
+      "title": "Name any one of the 10 events in the standard men’s decathlon",
+      "topic": "Athletics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "100 metres",
+          "aliases": [
+            "100 m",
+            "100m",
+            "100-meter sprint"
+          ]
+        },
+        {
+          "text": "Long jump",
+          "aliases": [
+            "Long jump event"
+          ]
+        },
+        {
+          "text": "Shot put",
+          "aliases": [
+            "Shot-put"
+          ]
+        },
+        {
+          "text": "High jump",
+          "aliases": [
+            "High jump event"
+          ]
+        },
+        {
+          "text": "400 metres",
+          "aliases": [
+            "400 m",
+            "400m",
+            "400-meter run"
+          ]
+        },
+        {
+          "text": "110 metres hurdles",
+          "aliases": [
+            "110 m hurdles",
+            "110m hurdles"
+          ]
+        },
+        {
+          "text": "Discus throw",
+          "aliases": [
+            "Discus"
+          ]
+        },
+        {
+          "text": "Pole vault",
+          "aliases": [
+            "Pole-vault"
+          ]
+        },
+        {
+          "text": "Javelin throw",
+          "aliases": [
+            "Javelin"
+          ]
+        },
+        {
+          "text": "1500 metres",
+          "aliases": [
+            "1500 m",
+            "1500m",
+            "1500-meter run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "womens-heptathlon-seven-events",
+      "title": "Name any one of the seven events in the standard women’s outdoor heptathlon",
+      "topic": "Athletics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "100 metres hurdles",
+          "aliases": [
+            "100 m hurdles",
+            "100m hurdles"
+          ]
+        },
+        {
+          "text": "High jump",
+          "aliases": [
+            "High jump event"
+          ]
+        },
+        {
+          "text": "Shot put",
+          "aliases": [
+            "Shot-put"
+          ]
+        },
+        {
+          "text": "200 metres",
+          "aliases": [
+            "200 m",
+            "200m",
+            "200-meter run"
+          ]
+        },
+        {
+          "text": "Long jump",
+          "aliases": [
+            "Long jump event"
+          ]
+        },
+        {
+          "text": "Javelin throw",
+          "aliases": [
+            "Javelin"
+          ]
+        },
+        {
+          "text": "800 metres",
+          "aliases": [
+            "800 m",
+            "800m",
+            "800-meter run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mens-artistic-gymnastics-six-apparatus",
+      "title": "Name any one of the six apparatus in men’s artistic gymnastics",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Floor exercise",
+          "aliases": [
+            "Floor"
+          ]
+        },
+        "Pommel horse",
+        {
+          "text": "Still rings",
+          "aliases": [
+            "Rings"
+          ]
+        },
+        {
+          "text": "Vault",
+          "aliases": [
+            "Vaulting table"
+          ]
+        },
+        "Parallel bars",
+        {
+          "text": "Horizontal bar",
+          "aliases": [
+            "High bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "womens-artistic-gymnastics-four-apparatus",
+      "title": "Name any one of the four apparatus in women’s artistic gymnastics",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Vault",
+          "aliases": [
+            "Vaulting table"
+          ]
+        },
+        {
+          "text": "Uneven bars",
+          "aliases": [
+            "Asymmetric bars"
+          ]
+        },
+        "Balance beam",
+        "Floor exercise"
+      ]
+    },
+    {
+      "id": "four-olympic-figure-skating-disciplines",
+      "title": "Name any one of the four individual disciplines in Olympic figure skating",
+      "topic": "Sports",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Men’s singles",
+          "aliases": [
+            "Men singles",
+            "Men’s single skating",
+            "Mens singles"
+          ]
+        },
+        {
+          "text": "Women’s singles",
+          "aliases": [
+            "Women singles",
+            "Women’s single skating",
+            "Womens singles"
+          ]
+        },
+        {
+          "text": "Pair skating",
+          "aliases": [
+            "Pairs"
+          ]
+        },
+        {
+          "text": "Ice dance",
+          "aliases": [
+            "Ice dancing"
+          ]
+        }
+      ]
+    }
+  ]
+}

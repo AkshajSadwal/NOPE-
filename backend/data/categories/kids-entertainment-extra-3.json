@@ -1,0 +1,80 @@
+{
+  "version": "1.4",
+  "categories": [
+    {
+      "id": "inside-out-original-five-emotions",
+      "title": "Name any one of the five original emotions in the first Inside Out film",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Joy",
+        "Sadness",
+        "Anger",
+        "Disgust",
+        "Fear"
+      ]
+    },
+    {
+      "id": "inside-out-2-five-new-emotions",
+      "title": "Name any one of the five new emotions introduced in Inside Out 2",
+      "topic": "Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Anxiety",
+        "Envy",
+        "Embarrassment",
+        "Ennui",
+        "Nostalgia"
+      ]
+    },
+    {
+      "id": "bluey-immediate-family-four",
+      "title": "Name any one of the four members of Bluey’s immediate family",
+      "topic": "Kids and Cartoons",
+      "difficulty": "easy",
+      "answers": [
+        "Bluey",
+        "Bingo",
+        "Bandit",
+        "Chilli"
+      ]
+    },
+    {
+      "id": "pokemon-legends-arceus-first-partners",
+      "title": "Name any one of the three first partner Pokémon in Pokémon Legends: Arceus",
+      "topic": "Kids and Games",
+      "difficulty": "medium",
+      "answers": [
+        "Rowlet",
+        "Cyndaquil",
+        "Oshawott"
+      ]
+    },
+    {
+      "id": "pokemon-types-eighteen",
+      "title": "Name any one of the 18 types in the Pokémon games",
+      "topic": "Kids and Games",
+      "difficulty": "medium",
+      "answers": [
+        "Normal",
+        "Fire",
+        "Water",
+        "Electric",
+        "Grass",
+        "Ice",
+        "Fighting",
+        "Poison",
+        "Ground",
+        "Flying",
+        "Psychic",
+        "Bug",
+        "Rock",
+        "Ghost",
+        "Dragon",
+        "Dark",
+        "Steel",
+        "Fairy"
+      ]
+    }
+  ]
+}

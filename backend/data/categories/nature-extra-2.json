@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "three-basic-symbiosis-types",
+      "title": "Name any one of the three basic types of symbiotic relationship",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Mutualism",
+        "Commensalism",
+        "Parasitism"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "india-classical-languages-11",
+      "title": "Name any one of the 11 classical languages recognised by the Government of India",
+      "topic": "India",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Tamil",
+          "aliases": [
+            "தமிழ்"
+          ]
+        },
+        {
+          "text": "Sanskrit",
+          "aliases": [
+            "संस्कृत"
+          ]
+        },
+        {
+          "text": "Telugu",
+          "aliases": [
+            "తెలుగు"
+          ]
+        },
+        {
+          "text": "Kannada",
+          "aliases": [
+            "ಕನ್ನಡ"
+          ]
+        },
+        {
+          "text": "Malayalam",
+          "aliases": [
+            "മലയാളം"
+          ]
+        },
+        {
+          "text": "Odia",
+          "aliases": [
+            "Oriya",
+            "ଓଡ଼ିଆ"
+          ]
+        },
+        {
+          "text": "Marathi",
+          "aliases": [
+            "मराठी"
+          ]
+        },
+        {
+          "text": "Assamese",
+          "aliases": [
+            "অসমীয়া"
+          ]
+        },
+        {
+          "text": "Bengali",
+          "aliases": [
+            "Bangla",
+            "বাংলা"
+          ]
+        },
+        {
+          "text": "Pali",
+          "aliases": [
+            "Pāli"
+          ]
+        },
+        {
+          "text": "Prakrit",
+          "aliases": [
+            "Prākrit",
+            "प्राकृत"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-char-dham-four",
+      "title": "Name any one of the four main Char Dham pilgrimage sites in India",
+      "topic": "India",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Badrinath",
+          "aliases": [
+            "Badrinath Temple"
+          ]
+        },
+        {
+          "text": "Dwarka",
+          "aliases": [
+            "Dwarka Dham",
+            "Dwarkadhish Temple"
+          ]
+        },
+        {
+          "text": "Jagannath Puri",
+          "aliases": [
+            "Puri",
+            "Shree Jagannath Temple"
+          ]
+        },
+        {
+          "text": "Rameswaram",
+          "aliases": [
+            "Ramanathaswamy Temple",
+            "Rameshwaram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-coin-denominations-six",
+      "title": "Name any one of the six coin denominations currently issued in India",
+      "topic": "India",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "50 paise",
+          "aliases": [
+            "50p",
+            "fifty paise",
+            "₹0.50",
+            "half rupee coin"
+          ]
+        },
+        {
+          "text": "₹1",
+          "aliases": [
+            "1 rupee",
+            "one rupee",
+            "one rupee coin"
+          ]
+        },
+        {
+          "text": "₹2",
+          "aliases": [
+            "2 rupees",
+            "two rupees",
+            "two rupee coin"
+          ]
+        },
+        {
+          "text": "₹5",
+          "aliases": [
+            "5 rupees",
+            "five rupees",
+            "five rupee coin"
+          ]
+        },
+        {
+          "text": "₹10",
+          "aliases": [
+            "10 rupees",
+            "ten rupees",
+            "ten rupee coin"
+          ]
+        },
+        {
+          "text": "₹20",
+          "aliases": [
+            "20 rupees",
+            "twenty rupees",
+            "twenty rupee coin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-banknote-language-panel-15",
+      "title": "Name any one of the 15 languages shown in the language panel on Indian banknotes",
+      "topic": "India",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Assamese",
+          "aliases": [
+            "Asamiya"
+          ]
+        },
+        {
+          "text": "Bengali",
+          "aliases": [
+            "Bangla"
+          ]
+        },
+        "Gujarati",
+        "Kannada",
+        "Kashmiri",
+        "Konkani",
+        "Malayalam",
+        "Marathi",
+        "Nepali",
+        {
+          "text": "Odia",
+          "aliases": [
+            "Oriya"
+          ]
+        },
+        "Punjabi",
+        "Sanskrit",
+        "Tamil",
+        "Telugu",
+        "Urdu"
+      ]
+    }
+  ]
+}

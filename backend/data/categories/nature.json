@@ -1,0 +1,406 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "five-vertebrate-groups",
+      "title": "Name any one of the five main groups of vertebrate animals",
+      "topic": "Nature",
+      "difficulty": "easy",
+      "answers": [
+        "Mammals",
+        "Birds",
+        "Fish",
+        "Reptiles",
+        "Amphibians"
+      ]
+    },
+    {
+      "id": "three-living-elephant-species",
+      "title": "Name any one of the three living species of elephant",
+      "topic": "Animals",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "African Bush Elephant",
+          "aliases": [
+            "African savanna elephant",
+            "African savannah elephant",
+            "Loxodonta africana",
+            "Elephas africanus"
+          ]
+        },
+        {
+          "text": "African forest elephant",
+          "aliases": [
+            "Loxodonta cyclotis",
+            "Elephas cyclotis"
+          ]
+        },
+        {
+          "text": "Asian elephant",
+          "aliases": [
+            "Asiatic elephant",
+            "Indian elephant",
+            "Elephas maximus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-living-alligator-species",
+      "title": "Name either of the two living species of alligator",
+      "topic": "Animals",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "American alligator",
+          "aliases": [
+            "Alligator mississippiensis"
+          ]
+        },
+        {
+          "text": "Chinese alligator",
+          "aliases": [
+            "Yangtze alligator",
+            "Alligator sinensis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eight-living-bear-species",
+      "title": "Name any one of the eight living bear species",
+      "topic": "Animals",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "American black bear",
+          "aliases": [
+            "Ursus americanus"
+          ]
+        },
+        {
+          "text": "Andean bear",
+          "aliases": [
+            "Spectacled bear",
+            "Tremarctos ornatus"
+          ]
+        },
+        {
+          "text": "Asiatic black bear",
+          "aliases": [
+            "Asian black bear",
+            "Himalayan black bear",
+            "Moon bear",
+            "Ursus thibetanus"
+          ]
+        },
+        {
+          "text": "Brown bear",
+          "aliases": [
+            "Ursus arctos"
+          ]
+        },
+        {
+          "text": "Giant panda",
+          "aliases": [
+            "Panda",
+            "Ailuropoda melanoleuca"
+          ]
+        },
+        {
+          "text": "Sloth bear",
+          "aliases": [
+            "Indian sloth bear",
+            "Labiated bear",
+            "Melursus ursinus"
+          ]
+        },
+        {
+          "text": "Sun bear",
+          "aliases": [
+            "Malayan sun bear",
+            "Helarctos malayanus",
+            "Ursus malayanus"
+          ]
+        },
+        {
+          "text": "Polar bear",
+          "aliases": [
+            "Ursus maritimus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-living-sea-turtle-species",
+      "title": "Name any one of the seven living species of sea turtle",
+      "topic": "Animals",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Leatherback sea turtle",
+          "aliases": [
+            "Leatherback turtle",
+            "Dermochelys coriacea"
+          ]
+        },
+        {
+          "text": "Green sea turtle",
+          "aliases": [
+            "Green turtle",
+            "Greenback turtle",
+            "Chelonia mydas"
+          ]
+        },
+        {
+          "text": "Hawksbill sea turtle",
+          "aliases": [
+            "Hawksbill turtle",
+            "Eretmochelys imbricata"
+          ]
+        },
+        {
+          "text": "Loggerhead sea turtle",
+          "aliases": [
+            "Loggerhead turtle",
+            "Caretta caretta"
+          ]
+        },
+        {
+          "text": "Kemp’s ridley sea turtle",
+          "aliases": [
+            "Kemp's ridley",
+            "Atlantic ridley",
+            "Gulf ridley",
+            "Lepidochelys kempii",
+            "Lepidochelys kempi"
+          ]
+        },
+        {
+          "text": "Olive ridley sea turtle",
+          "aliases": [
+            "Olive ridley",
+            "Pacific ridley",
+            "Pacific ridley sea turtle",
+            "Lepidochelys olivacea"
+          ]
+        },
+        {
+          "text": "Flatback sea turtle",
+          "aliases": [
+            "Flatback turtle",
+            "Australian flatback turtle",
+            "Natator depressus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-living-zebra-species",
+      "title": "Name any one of the three living species of zebra",
+      "topic": "Animals",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Plains zebra",
+          "aliases": [
+            "Common zebra",
+            "Equus quagga"
+          ]
+        },
+        {
+          "text": "Mountain zebra",
+          "aliases": [
+            "Equus zebra"
+          ]
+        },
+        {
+          "text": "Grévy’s zebra",
+          "aliases": [
+            "Grevy's zebra",
+            "Equus grevyi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-hyena-family-species",
+      "title": "Name any one of the four living species in the hyena family",
+      "topic": "Animals",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Spotted hyena",
+          "aliases": [
+            "Spotted hyaena",
+            "Laughing hyena",
+            "Crocuta crocuta"
+          ]
+        },
+        {
+          "text": "Striped hyena",
+          "aliases": [
+            "Striped hyaena",
+            "Hyaena hyaena"
+          ]
+        },
+        {
+          "text": "Brown hyena",
+          "aliases": [
+            "Brown hyaena",
+            "Strandwolf",
+            "Parahyaena brunnea"
+          ]
+        },
+        {
+          "text": "Aardwolf",
+          "aliases": [
+            "Earth wolf",
+            "Proteles cristata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-panthera-species",
+      "title": "Name any one of the five living species in the Panthera genus",
+      "topic": "Animals",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Lion",
+          "aliases": [
+            "Panthera leo"
+          ]
+        },
+        {
+          "text": "Tiger",
+          "aliases": [
+            "Panthera tigris"
+          ]
+        },
+        {
+          "text": "Leopard",
+          "aliases": [
+            "Panthera pardus"
+          ]
+        },
+        {
+          "text": "Jaguar",
+          "aliases": [
+            "Panthera onca"
+          ]
+        },
+        {
+          "text": "Snow leopard",
+          "aliases": [
+            "Ounce",
+            "Panthera uncia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-living-rhinoceros-species",
+      "title": "Name any one of the five living rhinoceros species",
+      "topic": "Animals",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "White rhinoceros",
+          "aliases": [
+            "White rhino",
+            "Square-lipped rhinoceros",
+            "Ceratotherium simum"
+          ]
+        },
+        {
+          "text": "Black rhinoceros",
+          "aliases": [
+            "Black rhino",
+            "Hook-lipped rhinoceros",
+            "Diceros bicornis"
+          ]
+        },
+        {
+          "text": "Indian rhinoceros",
+          "aliases": [
+            "Indian rhino",
+            "Greater one-horned rhinoceros",
+            "Greater one-horned rhino",
+            "One-horned rhino",
+            "Rhinoceros unicornis"
+          ]
+        },
+        {
+          "text": "Javan rhinoceros",
+          "aliases": [
+            "Javan rhino",
+            "Rhinoceros sondaicus"
+          ]
+        },
+        {
+          "text": "Sumatran rhinoceros",
+          "aliases": [
+            "Sumatran rhino",
+            "Hairy rhinoceros",
+            "Asian two-horned rhinoceros",
+            "Dicerorhinus sumatrensis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-living-orangutan-species",
+      "title": "Name any one of the three living orangutan species",
+      "topic": "Animals",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Bornean orangutan",
+          "aliases": [
+            "Bornean orang-utan",
+            "Pongo pygmaeus"
+          ]
+        },
+        {
+          "text": "Sumatran orangutan",
+          "aliases": [
+            "Sumatran orang-utan",
+            "Pongo abelii"
+          ]
+        },
+        {
+          "text": "Tapanuli orangutan",
+          "aliases": [
+            "Tapanuli orang-utan",
+            "Pongo tapanuliensis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-mammal-reproductive-groups",
+      "title": "Name any one of the three major groups of mammals based on reproduction",
+      "topic": "Nature",
+      "difficulty": "medium",
+      "answers": [
+        "Monotremes",
+        "Marsupials",
+        "Placental mammals"
+      ]
+    },
+    {
+      "id": "three-basic-animal-diet-groups",
+      "title": "Name any one of the three broad animal diet groups taught in basic science",
+      "topic": "Nature",
+      "difficulty": "easy",
+      "answers": [
+        "Herbivores",
+        "Carnivores",
+        "Omnivores"
+      ]
+    }
+  ]
+}

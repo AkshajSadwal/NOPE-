@@ -6,8 +6,10 @@ import { useRef, useState } from "react";
 import { reasons } from "./messages";
 import { Timer, useTime } from "./timer";
 import { AIOpponents } from "./ai-roster";
-import { RobotAvatar } from "./robot";
+import { Robot, RobotAvatar } from "./robot";
 import { RoundPresentation } from "./round-presentation";
+import { useAnnouncementAudio } from "../hooks/use-announcement-audio";
+import { MAX_ANSWER_LENGTH } from "../../shared/answers";
 
 const playable = ["INPUT", "CURSED", "LOCKED"];
 
@@ -34,7 +36,7 @@ function Draft({ round, room, online, issue }) {
   return <div className="answer-form">
     <label htmlFor="answer">Your answer <span className={"sync " + (sync === "Unsynced" ? "warn" : "")}>{isOpen ? sync : "Locked"}</span></label>
     <input id="answer" value={text} onChange={(event) => edit(event.target.value)} placeholder="Type an answer…" disabled={!isOpen}
-      maxLength={96} autoComplete="off" autoCorrect="off" spellCheck="false" enterKeyHint="done" />
+      maxLength={MAX_ANSWER_LENGTH} autoComplete="off" autoCorrect="off" spellCheck="false" enterKeyHint="done" />
     <div className="answer-status" role="status">
       {validation === "VALID" && <><Check size={16} className="accent" /> Valid answer</>}
       {validation === "ANSWER_ASSIST_NOT_PERMITTED" && <><X size={16} className="warn" /> Choose from your revealed answers.</>}
@@ -109,7 +111,7 @@ function Reveal({ round, name }) {
   return <>
     <div className="result-list">
       {round.ai.map((answer, i) => <div className="result-row ai-row" key={"ai-" + i}>
-        <RobotAvatar /> <strong>{i === 0 ? "AI opponent" : "Second AI"}</strong><span>{answer}</span>
+        <RobotAvatar mode={round.competitors[i]?.reaction === "success" ? "CELEBRATING" : "SAD"} /> <strong>{i === 0 ? "AI opponent" : "Second AI"}</strong><span>{answer}</span>
         <small>{round.competitors[i]?.status === "copied" ? "Copied a player’s answer" : "AI pick"}</small>
       </div>)}
       {round.results.map(({ key, answer, reason, saved, aiMatch, humanMatches }) => <div className="result-row" key={key}>
@@ -127,6 +129,7 @@ function Reveal({ round, name }) {
 
 export function Arena({ room, online, connection, issue, reduced }) {
   const [dismissedNotice, setDismissedNotice] = useState(null);
+  const [returning, setReturning] = useState(false);
   const { match } = room;
   const { round, state, roster, result } = match;
   const me = roster.find(({ key }) => key === room.me);
@@ -134,14 +137,25 @@ export function Arena({ room, online, connection, issue, reduced }) {
   const survivors = roster.filter(({ alive }) => alive).length;
   const scoring = state === "REVEAL" || state === "FINISHED";
   const presenting = state === "EVENT_SPIN" || state === "EVENT_ANNOUNCEMENT";
+  const voice = round?.announcement?.audio ?? round?.eliminationAudio;
+  const audio = useAnnouncementAudio(voice ? round.id + ":" + state : null, voice, room);
   const leave = () => issue("leave", { roomId: room.id });
+  const returnToPlay = async () => {
+    if (returning) return;
+    setReturning(true);
+    try {
+      await issue(room.mode === "private" ? "returnLobby" : "requeue", { roomId: room.id });
+    } finally {
+      setReturning(false);
+    }
+  };
   return <div className="game-layout">
     <section className="panel room-main arena-main">
       <div className="arena-top">
         <div className="section-label"><Activity size={16} /> {round ? "Round " + round.number : "Match"} {round && <span className={"phase " + round.phase}>{round.phase}</span>}</div>
         {!me?.alive && !result && <span className="spectator"><Eye size={16} /> Spectating</span>}
       </div>
-      {presenting && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online }} />}
+      {presenting && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, audio }} />}
       {["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"].includes(state) && <Special key={round.id + state} {...{ room, match, name, online, issue }} />}
       {playable.includes(state) && round.category && <>
         {round.event?.notice && dismissedNotice !== round.id && <div className="notice" role="status">
@@ -170,10 +184,19 @@ export function Arena({ room, online, connection, issue, reduced }) {
             result.kind === "DRAW" ? "Shared draw." : "Match ended early."}</h1>
           <p className="muted">{result.kind === "DRAW" ? result.keys.map(name).join(", ") :
             result.kind === "VOID" ? reasons[result.reason] ?? "This match was voided." : "Last human standing"}</p>
+          <div className="room-actions">
+            <button className="button primary" onClick={returnToPlay} disabled={!online || returning}>
+              {room.mode === "private" ? "Return to lobby" : "Queue again"}
+            </button>
+          </div>
         </div> : <>
           <h1>Answers revealed</h1><p className="muted">{round.category.title} · {survivors} surviving {survivors === 1 ? "player" : "players"}</p>
           <Timer room={room} deadline={match.deadline} caption={survivors <= 1 ? "Results in" : "Next round in"} />
         </>}
+        {round?.eliminationAudio && <div className="reveal-voice">
+          <Robot className="roster-robot" mode={audio.speaking ? "SPEAKING" : "HAPPY"} reduced={reduced} />
+          {audio.canResume && <button type="button" className="button secondary" onClick={audio.resume}>Play announcement</button>}
+        </div>}
         <Reveal round={round} name={name} />
       </>}
       {!presenting && <EventCard event={round?.event} name={name} />}
@@ -184,9 +207,10 @@ export function Arena({ room, online, connection, issue, reduced }) {
         {alive ? <Shield size={15} className="accent" /> : <LockKeyhole size={15} />} <span>{label}</span>
         {room.me === key && <em>You</em>}{!connected && alive && <em>Offline</em>}{quit && <em>Left</em>}
       </li>)}</ul>
-      {round && <AIOpponents key={round.id} entries={round.competitors} reduced={reduced} showRobot={!presenting} />}
-      <button className="button secondary" onClick={leave} disabled={!online}>
-        <DoorOpen size={17} /> {result ? "Back to home" : "Leave match"}
+      {round && <AIOpponents key={round.id} entries={round.competitors} reduced={reduced} showRobot={!presenting && !round.eliminationAudio}
+        phase={state} multipleCollisions={(round.results?.filter((row) => row.humanMatches > 0).length ?? 0) > 1} />}
+      <button className="button secondary" onClick={leave} disabled={!online || returning}>
+        <DoorOpen size={17} /> {result ? (room.mode === "private" ? "Leave room" : "Back to home") : "Leave match"}
       </button>
     </aside>
   </div>;

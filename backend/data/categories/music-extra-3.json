@@ -1,0 +1,194 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "seven-solfege-syllables",
+      "title": "Name any one of these seven basic solfège syllables",
+      "topic": "Music",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Do",
+          "aliases": [
+            "Ut"
+          ]
+        },
+        "Re",
+        "Mi",
+        "Fa",
+        {
+          "text": "Sol",
+          "aliases": [
+            "So"
+          ]
+        },
+        "La",
+        {
+          "text": "Ti",
+          "aliases": [
+            "Si"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-standard-guitar-strings",
+      "title": "Name any one of these six strings of a standard-tuned six-string guitar, from lowest to highest",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Low E",
+          "aliases": [
+            "E string tuned to E2"
+          ]
+        },
+        "A",
+        "D",
+        "G",
+        "B",
+        {
+          "text": "High E",
+          "aliases": [
+            "E string tuned to E4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-violin-strings",
+      "title": "Name any one of these four open strings of a violin",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "G",
+        "D",
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "five-treble-clef-staff-lines",
+      "title": "Name any one of these five note names on the lines of the treble clef staff from bottom to top",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "E",
+        "G",
+        "B",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "four-treble-clef-staff-spaces",
+      "title": "Name any one of these four note names in the spaces of the treble clef staff from bottom to top",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "F",
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "five-bass-clef-staff-lines",
+      "title": "Name any one of these five note names on the lines of the bass clef staff from bottom to top",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "G",
+        "B",
+        "D",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "four-bass-clef-staff-spaces",
+      "title": "Name any one of these four note names in the spaces of the bass clef staff from bottom to top",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "A",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "id": "four-string-quartet-instruments",
+      "title": "Name any one of these four instruments in a standard string quartet",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "First violin",
+        "Second violin",
+        "Viola",
+        "Cello"
+      ]
+    },
+    {
+      "id": "three-minor-scale-forms",
+      "title": "Name any one of these three common forms of the minor scale in Western music theory",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Natural minor",
+        "Harmonic minor",
+        "Melodic minor"
+      ]
+    },
+    {
+      "id": "four-triad-chord-qualities",
+      "title": "Name any one of these four basic triad chord qualities in Western music theory",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Major triad",
+        "Minor triad",
+        "Diminished triad",
+        "Augmented triad"
+      ]
+    },
+    {
+      "id": "three-musical-textures",
+      "title": "Name any one of these three basic musical textures",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Monophonic",
+          "aliases": [
+            "Monophony"
+          ]
+        },
+        {
+          "text": "Homophonic",
+          "aliases": [
+            "Homophony"
+          ]
+        },
+        {
+          "text": "Polyphonic",
+          "aliases": [
+            "Polyphony"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-open-strings-cello",
+      "title": "Name any one of these four open strings of a standard cello from lowest to highest",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "C",
+        "G",
+        "D",
+        "A"
+      ]
+    }
+  ]
+}

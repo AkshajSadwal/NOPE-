@@ -1,0 +1,1011 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "dashavatara-common-buddha-list",
+      "title": "Name any one of these ten avatars in the common Dashavatara list that includes Buddha",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Matsya",
+          "aliases": [
+            "Matsya Avatar"
+          ]
+        },
+        {
+          "text": "Kurma",
+          "aliases": [
+            "Kurma Avatar"
+          ]
+        },
+        {
+          "text": "Varaha",
+          "aliases": [
+            "Varaha Avatar"
+          ]
+        },
+        {
+          "text": "Narasimha",
+          "aliases": [
+            "Narsimha",
+            "Narasimha Avatar"
+          ]
+        },
+        {
+          "text": "Vamana",
+          "aliases": [
+            "Vamana Avatar"
+          ]
+        },
+        {
+          "text": "Parashurama",
+          "aliases": [
+            "Parashurama Avatar"
+          ]
+        },
+        {
+          "text": "Rama",
+          "aliases": [
+            "Ram",
+            "Rama Avatar"
+          ]
+        },
+        {
+          "text": "Krishna",
+          "aliases": [
+            "Krishna Avatar"
+          ]
+        },
+        {
+          "text": "Buddha",
+          "aliases": [
+            "Gautama Buddha",
+            "Buddha Avatar"
+          ]
+        },
+        {
+          "text": "Kalki",
+          "aliases": [
+            "Kalki Avatar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sixteen-hindu-samskaras-common-list",
+      "title": "Name any one of these sixteen Samskaras in a commonly taught traditional Hindu list",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Garbhadhana",
+          "aliases": [
+            "Garbhadhan"
+          ]
+        },
+        {
+          "text": "Pumsavana",
+          "aliases": [
+            "Punsavana"
+          ]
+        },
+        {
+          "text": "Simantonnayana",
+          "aliases": [
+            "Seemantonnayana",
+            "Simanta"
+          ]
+        },
+        {
+          "text": "Jatakarma",
+          "aliases": [
+            "Jaatakarma"
+          ]
+        },
+        {
+          "text": "Namakarana",
+          "aliases": [
+            "Namkaran",
+            "Naming ceremony"
+          ]
+        },
+        {
+          "text": "Nishkramana",
+          "aliases": [
+            "Nishkraman"
+          ]
+        },
+        {
+          "text": "Annaprashana",
+          "aliases": [
+            "Annaprasan",
+            "Annaprasana"
+          ]
+        },
+        {
+          "text": "Chudakarana",
+          "aliases": [
+            "Chudakarma",
+            "Mundan"
+          ]
+        },
+        {
+          "text": "Karnavedha",
+          "aliases": [
+            "Karnavedhan"
+          ]
+        },
+        {
+          "text": "Vidyarambha",
+          "aliases": [
+            "Vidyarambham",
+            "Aksharabhyasam"
+          ]
+        },
+        {
+          "text": "Upanayana",
+          "aliases": [
+            "Janeu",
+            "Yajnopavita"
+          ]
+        },
+        {
+          "text": "Vedarambha",
+          "aliases": [
+            "Vedarambh"
+          ]
+        },
+        {
+          "text": "Keshanta",
+          "aliases": [
+            "Keshant"
+          ]
+        },
+        {
+          "text": "Samavartana",
+          "aliases": [
+            "Samavartan"
+          ]
+        },
+        {
+          "text": "Vivaha",
+          "aliases": [
+            "Vivaah",
+            "Marriage"
+          ]
+        },
+        {
+          "text": "Antyeshti",
+          "aliases": [
+            "Antim Sanskar",
+            "Funeral rites"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twelve-jyotirlinga-shrines",
+      "title": "Name any one of these twelve Jyotirlinga shrines traditionally named in India",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Somnath",
+          "aliases": [
+            "Somnath Temple"
+          ]
+        },
+        {
+          "text": "Mallikarjuna",
+          "aliases": [
+            "Srisailam Mallikarjuna"
+          ]
+        },
+        {
+          "text": "Mahakaleshwar",
+          "aliases": [
+            "Mahakaleshwar Jyotirlinga",
+            "Mahakal"
+          ]
+        },
+        {
+          "text": "Omkareshwar",
+          "aliases": [
+            "Omkareshwara"
+          ]
+        },
+        {
+          "text": "Kedarnath",
+          "aliases": [
+            "Kedareshwar"
+          ]
+        },
+        {
+          "text": "Bhimashankar",
+          "aliases": [
+            "Bhimashankara"
+          ]
+        },
+        {
+          "text": "Kashi Vishwanath",
+          "aliases": [
+            "Vishwanath",
+            "Varanasi Vishwanath"
+          ]
+        },
+        {
+          "text": "Trimbakeshwar",
+          "aliases": [
+            "Tryambakeshwar",
+            "Trimbak"
+          ]
+        },
+        {
+          "text": "Vaidyanath",
+          "aliases": [
+            "Baidyanath",
+            "Vaijnath"
+          ]
+        },
+        {
+          "text": "Nageshwar",
+          "aliases": [
+            "Nageshwara"
+          ]
+        },
+        {
+          "text": "Rameshwaram",
+          "aliases": [
+            "Ramanathaswamy",
+            "Rameshwar"
+          ]
+        },
+        {
+          "text": "Grishneshwar",
+          "aliases": [
+            "Ghrishneshwar",
+            "Ghushmeshwar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-saptapuri-sacred-cities",
+      "title": "Name any one of these seven cities in the traditional Saptapuri list",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Ayodhya",
+          "aliases": [
+            "Saketa"
+          ]
+        },
+        "Mathura",
+        {
+          "text": "Haridwar",
+          "aliases": [
+            "Maya",
+            "Mayapuri"
+          ]
+        },
+        {
+          "text": "Varanasi",
+          "aliases": [
+            "Kashi",
+            "Banaras"
+          ]
+        },
+        {
+          "text": "Kanchipuram",
+          "aliases": [
+            "Kanchi"
+          ]
+        },
+        {
+          "text": "Ujjain",
+          "aliases": [
+            "Avantika",
+            "Avanti"
+          ]
+        },
+        {
+          "text": "Dwarka",
+          "aliases": [
+            "Dvaraka",
+            "Dwaravati"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-saptanadi-sacred-rivers",
+      "title": "Name any one of these seven rivers named in the traditional Saptanadi prayer",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Ganga",
+          "aliases": [
+            "Ganges"
+          ]
+        },
+        "Yamuna",
+        "Godavari",
+        "Saraswati",
+        "Narmada",
+        {
+          "text": "Sindhu",
+          "aliases": [
+            "Indus"
+          ]
+        },
+        {
+          "text": "Kaveri",
+          "aliases": [
+            "Cauvery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-niyamas-of-yoga",
+      "title": "Name any one of these five Niyamas in Patanjali Yoga",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Saucha",
+          "aliases": [
+            "Shaucha",
+            "Purity"
+          ]
+        },
+        {
+          "text": "Santosha",
+          "aliases": [
+            "Santosh",
+            "Contentment"
+          ]
+        },
+        {
+          "text": "Tapas",
+          "aliases": [
+            "Tapa",
+            "Discipline"
+          ]
+        },
+        {
+          "text": "Svadhyaya",
+          "aliases": [
+            "Swadhyaya",
+            "Self-study"
+          ]
+        },
+        {
+          "text": "Ishvara Pranidhana",
+          "aliases": [
+            "Ishvarapranidhana",
+            "Surrender to God"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-brahmaviharas-buddhism",
+      "title": "Name any one of these four Brahmaviharas in Buddhist teaching",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Metta",
+          "aliases": [
+            "Maitri",
+            "Loving-kindness"
+          ]
+        },
+        {
+          "text": "Karuna",
+          "aliases": [
+            "Compassion"
+          ]
+        },
+        {
+          "text": "Mudita",
+          "aliases": [
+            "Empathetic joy"
+          ]
+        },
+        {
+          "text": "Upekkha",
+          "aliases": [
+            "Upeksha",
+            "Equanimity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-constitutional-components-of-indian-parliament",
+      "title": "Name any one of these three components of the Parliament of India under the Constitution",
+      "topic": "Indian Civics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "President of India",
+          "aliases": [
+            "The President"
+          ]
+        },
+        {
+          "text": "Lok Sabha",
+          "aliases": [
+            "House of the People"
+          ]
+        },
+        {
+          "text": "Rajya Sabha",
+          "aliases": [
+            "Council of States"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-animal",
+      "title": "Name India's national animal",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Bengal Tiger",
+          "aliases": [
+            "Royal Bengal Tiger",
+            "Tiger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-bird",
+      "title": "Name India's national bird",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Indian Peafowl",
+          "aliases": [
+            "Peacock",
+            "Pavo cristatus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-flower",
+      "title": "Name India's national flower",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Lotus",
+          "aliases": [
+            "Indian lotus",
+            "Nelumbo nucifera"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-tree",
+      "title": "Name India's national tree",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Banyan",
+          "aliases": [
+            "Banyan tree",
+            "Indian banyan",
+            "Ficus benghalensis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-fruit",
+      "title": "Name the fruit commonly recognised as India's national fruit",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Mango",
+          "aliases": [
+            "Indian mango",
+            "Mangifera indica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-aquatic-animal",
+      "title": "Name India's national aquatic animal",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Ganges River Dolphin",
+          "aliases": [
+            "Gangetic dolphin",
+            "South Asian river dolphin",
+            "Platanista gangetica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-heritage-animal",
+      "title": "Name India's national heritage animal",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Asian Elephant",
+          "aliases": [
+            "Indian elephant",
+            "Elephas maximus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-anthem",
+      "title": "Name India's national anthem",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Jana Gana Mana",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "india-national-song",
+      "title": "Name India's national song",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Vande Mataram",
+          "aliases": [
+            "Bande Mataram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-national-emblem",
+      "title": "Name the historical monument whose Lion Capital forms India's national emblem",
+      "topic": "Indian General Knowledge",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Lion Capital of Ashoka",
+          "aliases": [
+            "Lion Capital of Sarnath",
+            "Ashoka Lion Capital"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-types-of-road-signs-india",
+      "title": "Name any one of these three main categories of road signs in the standard Indian road-sign system",
+      "topic": "Indian General Knowledge",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Regulatory signs",
+          "aliases": [
+            "Mandatory signs"
+          ]
+        },
+        {
+          "text": "Warning signs",
+          "aliases": [
+            "Cautionary signs"
+          ]
+        },
+        {
+          "text": "Informatory signs",
+          "aliases": [
+            "Information signs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-panj-pyare",
+      "title": "Name any one of these five members of the Panj Pyare in Sikh history",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Bhai Daya Singh",
+          "aliases": [
+            "Daya Singh"
+          ]
+        },
+        {
+          "text": "Bhai Dharam Singh",
+          "aliases": [
+            "Dharam Singh"
+          ]
+        },
+        {
+          "text": "Bhai Himmat Singh",
+          "aliases": [
+            "Himmat Singh"
+          ]
+        },
+        {
+          "text": "Bhai Mohkam Singh",
+          "aliases": [
+            "Mohkam Singh"
+          ]
+        },
+        {
+          "text": "Bhai Sahib Singh",
+          "aliases": [
+            "Sahib Singh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-major-indian-classical-music-systems",
+      "title": "Name any one of these two major systems of Indian classical music",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Hindustani classical music",
+          "aliases": [
+            "Hindustani music"
+          ]
+        },
+        {
+          "text": "Carnatic classical music",
+          "aliases": [
+            "Karnatic music",
+            "Carnatic music"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eighteen-maha-puranas-traditional-list",
+      "title": "Name any one of these eighteen Maha Puranas in a commonly taught traditional list",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        "Agni Purana",
+        {
+          "text": "Bhagavata Purana",
+          "aliases": [
+            "Srimad Bhagavatam"
+          ]
+        },
+        "Bhavishya Purana",
+        "Brahma Purana",
+        "Brahmanda Purana",
+        "Brahmavaivarta Purana",
+        "Garuda Purana",
+        "Kurma Purana",
+        "Linga Purana",
+        "Markandeya Purana",
+        "Matsya Purana",
+        {
+          "text": "Narada Purana",
+          "aliases": [
+            "Naradiya Purana"
+          ]
+        },
+        "Padma Purana",
+        "Shiva Purana",
+        "Skanda Purana",
+        "Vamana Purana",
+        "Varaha Purana",
+        "Vishnu Purana"
+      ]
+    },
+    {
+      "id": "eighteen-bhagavad-gita-chapters",
+      "title": "Name any one of these eighteen chapters of the Bhagavad Gita",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Arjuna Vishada Yoga",
+          "aliases": [
+            "Arjuna Visada Yoga"
+          ]
+        },
+        {
+          "text": "Sankhya Yoga",
+          "aliases": [
+            "Sankhya Yog"
+          ]
+        },
+        "Karma Yoga",
+        {
+          "text": "Jnana Karma Sannyasa Yoga",
+          "aliases": []
+        },
+        "Karma Sannyasa Yoga",
+        {
+          "text": "Dhyana Yoga",
+          "aliases": [
+            "Atma Samyama Yoga"
+          ]
+        },
+        {
+          "text": "Jnana Vijnana Yoga",
+          "aliases": []
+        },
+        {
+          "text": "Aksara Brahma Yoga",
+          "aliases": [
+            "Akshara Brahma Yoga"
+          ]
+        },
+        "Raja Vidya Raja Guhya Yoga",
+        "Vibhuti Yoga",
+        {
+          "text": "Visvarupa Darsana Yoga",
+          "aliases": [
+            "Vishvarupa Darshana Yoga"
+          ]
+        },
+        "Bhakti Yoga",
+        {
+          "text": "Ksetra Ksetrajna Vibhaga Yoga",
+          "aliases": [
+            "Kshetra Kshetrajna Vibhaga Yoga"
+          ]
+        },
+        "Gunatraya Vibhaga Yoga",
+        {
+          "text": "Purusottama Yoga",
+          "aliases": [
+            "Purushottama Yoga"
+          ]
+        },
+        {
+          "text": "Daivasura Sampad Vibhaga Yoga",
+          "aliases": []
+        },
+        {
+          "text": "Sraddhatraya Vibhaga Yoga",
+          "aliases": [
+            "Shraddhatraya Vibhaga Yoga"
+          ]
+        },
+        {
+          "text": "Moksha Sannyasa Yoga",
+          "aliases": [
+            "Moksha Sanyasa Yoga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-kleshas-patanjali-yoga",
+      "title": "Name any one of these five Kleshas named in Patanjali Yoga Sutra 2.3",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Avidya",
+          "aliases": [
+            "Ignorance"
+          ]
+        },
+        {
+          "text": "Asmita",
+          "aliases": [
+            "Egoism"
+          ]
+        },
+        {
+          "text": "Raga",
+          "aliases": [
+            "Attachment"
+          ]
+        },
+        {
+          "text": "Dvesha",
+          "aliases": [
+            "Dveṣa",
+            "Aversion"
+          ]
+        },
+        {
+          "text": "Abhinivesha",
+          "aliases": [
+            "Abhiniveśa",
+            "Clinging to life"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-shad-ripu-inner-enemies",
+      "title": "Name any one of these six inner enemies in the traditional Shad Ripu list",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Kama",
+          "aliases": [
+            "Desire"
+          ]
+        },
+        {
+          "text": "Krodha",
+          "aliases": [
+            "Anger"
+          ]
+        },
+        {
+          "text": "Lobha",
+          "aliases": [
+            "Greed"
+          ]
+        },
+        {
+          "text": "Moha",
+          "aliases": [
+            "Delusion"
+          ]
+        },
+        {
+          "text": "Mada",
+          "aliases": [
+            "Pride"
+          ]
+        },
+        {
+          "text": "Matsarya",
+          "aliases": [
+            "Envy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-pillars-sikhism",
+      "title": "Name any one of these three pillars of Sikh life commonly taught in Sikhism",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Naam Japna",
+          "aliases": [
+            "Naam Japo",
+            "Remembering God"
+          ]
+        },
+        {
+          "text": "Kirat Karni",
+          "aliases": [
+            "Kirat Karo",
+            "Honest living"
+          ]
+        },
+        {
+          "text": "Vand Chakna",
+          "aliases": [
+            "Vand Chhakna",
+            "Sharing with others"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-mandukya-states-of-consciousness",
+      "title": "Name any one of these four states of consciousness described in the Mandukya Upanishad",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Waking",
+          "aliases": [
+            "Jagrat",
+            "Vaishvanara"
+          ]
+        },
+        {
+          "text": "Dreaming",
+          "aliases": [
+            "Svapna",
+            "Taijasa"
+          ]
+        },
+        {
+          "text": "Deep Sleep",
+          "aliases": [
+            "Sushupti",
+            "Prajna"
+          ]
+        },
+        {
+          "text": "Turiya",
+          "aliases": [
+            "The Fourth State",
+            "Transcendental awareness"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ten-dasha-mahavidyas",
+      "title": "Name any one of these ten Mahavidyas in the traditional Hindu list",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Kali",
+          "aliases": []
+        },
+        {
+          "text": "Tara",
+          "aliases": []
+        },
+        {
+          "text": "Tripura Sundari",
+          "aliases": [
+            "Shodashi",
+            "Lalita"
+          ]
+        },
+        {
+          "text": "Bhuvaneshwari",
+          "aliases": [
+            "Bhuvaneśvarī"
+          ]
+        },
+        {
+          "text": "Bhairavi",
+          "aliases": []
+        },
+        {
+          "text": "Chhinnamasta",
+          "aliases": [
+            "Chinnamasta"
+          ]
+        },
+        {
+          "text": "Dhumavati",
+          "aliases": []
+        },
+        {
+          "text": "Bagalamukhi",
+          "aliases": [
+            "Pitambara"
+          ]
+        },
+        {
+          "text": "Matangi",
+          "aliases": []
+        },
+        {
+          "text": "Kamala",
+          "aliases": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "version": "1.2",
+  "categories": [
+    {
+      "id": "un-official-languages-six",
+      "title": "Name any one of the six official languages of the United Nations",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Arabic",
+        "Chinese",
+        "English",
+        "French",
+        "Russian",
+        "Spanish"
+      ]
+    },
+    {
+      "id": "eu-member-countries-27",
+      "title": "Name any one of the 27 countries in the European Union",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Austria",
+        "Belgium",
+        "Bulgaria",
+        {
+          "text": "Croatia",
+          "aliases": [
+            "Hrvatska"
+          ]
+        },
+        "Cyprus",
+        {
+          "text": "Czechia",
+          "aliases": [
+            "Czech Republic"
+          ]
+        },
+        "Denmark",
+        "Estonia",
+        "Finland",
+        "France",
+        "Germany",
+        "Greece",
+        "Hungary",
+        "Ireland",
+        "Italy",
+        "Latvia",
+        "Lithuania",
+        "Luxembourg",
+        "Malta",
+        {
+          "text": "Netherlands",
+          "aliases": [
+            "The Netherlands",
+            "Holland"
+          ]
+        },
+        "Poland",
+        "Portugal",
+        "Romania",
+        "Slovakia",
+        "Slovenia",
+        "Spain",
+        "Sweden"
+      ]
+    },
+    {
+      "id": "asean-member-countries-11",
+      "title": "Name any one of the 11 ASEAN member countries",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Brunei",
+        {
+          "text": "Cambodia",
+          "aliases": [
+            "Kingdom of Cambodia"
+          ]
+        },
+        "Indonesia",
+        {
+          "text": "Laos",
+          "aliases": [
+            "Lao PDR",
+            "Lao People’s Democratic Republic"
+          ]
+        },
+        "Malaysia",
+        "Myanmar",
+        {
+          "text": "Philippines",
+          "aliases": [
+            "The Philippines"
+          ]
+        },
+        "Singapore",
+        "Thailand",
+        {
+          "text": "Timor-Leste",
+          "aliases": [
+            "East Timor"
+          ]
+        },
+        "Vietnam"
+      ]
+    },
+    {
+      "id": "five-major-circles-of-latitude",
+      "title": "Name any one of the five major circles of latitude on Earth",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Equator",
+          "aliases": [
+            "0 degree latitude",
+            "0° latitude"
+          ]
+        },
+        {
+          "text": "Tropic of Cancer",
+          "aliases": [
+            "Northern Tropic"
+          ]
+        },
+        {
+          "text": "Tropic of Capricorn",
+          "aliases": [
+            "Southern Tropic"
+          ]
+        },
+        "Arctic Circle",
+        "Antarctic Circle"
+      ]
+    },
+    {
+      "id": "four-geographic-hemispheres",
+      "title": "Name any one of the four geographic hemispheres of Earth",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Northern Hemisphere",
+        "Southern Hemisphere",
+        "Eastern Hemisphere",
+        "Western Hemisphere"
+      ]
+    },
+    {
+      "id": "caspian-sea-border-countries-five",
+      "title": "Name any one of the five countries that border the Caspian Sea",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Azerbaijan",
+        "Iran",
+        "Kazakhstan",
+        "Russia",
+        "Turkmenistan"
+      ]
+    },
+    {
+      "id": "central-american-countries-seven",
+      "title": "Name any one of the seven countries in Central America",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Belize",
+        "Costa Rica",
+        "El Salvador",
+        "Guatemala",
+        "Honduras",
+        "Nicaragua",
+        "Panama"
+      ]
+    },
+    {
+      "id": "saarc-member-countries-eight",
+      "title": "Name any one of the eight SAARC member countries",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Afghanistan",
+        "Bangladesh",
+        "Bhutan",
+        "India",
+        "Maldives",
+        "Nepal",
+        "Pakistan",
+        "Sri Lanka"
+      ]
+    },
+    {
+      "id": "gcc-member-countries-six",
+      "title": "Name any one of the six Gulf Cooperation Council countries",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Bahrain",
+        "Kuwait",
+        "Oman",
+        "Qatar",
+        "Saudi Arabia",
+        {
+          "text": "United Arab Emirates",
+          "aliases": [
+            "UAE"
+          ]
+        }
+      ]
+    }
+  ]
+}

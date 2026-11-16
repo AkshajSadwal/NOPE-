@@ -1,0 +1,635 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "chhota-bheem-seven-main-friends",
+      "title": "Name any one of the seven main friends in Chhota Bheem",
+      "topic": "Indian Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Chhota Bheem",
+        "Chutki",
+        "Raju",
+        "Jaggu",
+        "Kalia",
+        "Dholu",
+        "Bholu"
+      ]
+    },
+    {
+      "id": "eight-ashtalakshmi-forms",
+      "title": "Name any one of the eight forms of Ashtalakshmi",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Adi Lakshmi",
+          "aliases": [
+            "Maha Lakshmi"
+          ]
+        },
+        "Dhana Lakshmi",
+        "Dhanya Lakshmi",
+        "Gaja Lakshmi",
+        "Santana Lakshmi",
+        {
+          "text": "Veera Lakshmi",
+          "aliases": [
+            "Dhairya Lakshmi"
+          ]
+        },
+        "Vijaya Lakshmi",
+        "Vidya Lakshmi"
+      ]
+    },
+    {
+      "id": "eight-indian-states-tropic-cancer",
+      "title": "Name any one of the eight Indian states crossed by the Tropic of Cancer",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Gujarat",
+        "Rajasthan",
+        "Madhya Pradesh",
+        "Chhattisgarh",
+        "Jharkhand",
+        "West Bengal",
+        "Tripura",
+        "Mizoram"
+      ]
+    },
+    {
+      "id": "eighteen-mahabharata-parvas",
+      "title": "Name any one of the eighteen Parvas in the Mahabharata",
+      "topic": "Indian Epics",
+      "difficulty": "medium",
+      "answers": [
+        "Adi Parva",
+        "Sabha Parva",
+        "Vana Parva",
+        "Virata Parva",
+        "Udyoga Parva",
+        "Bhishma Parva",
+        "Drona Parva",
+        "Karna Parva",
+        "Shalya Parva",
+        "Sauptika Parva",
+        "Stri Parva",
+        "Shanti Parva",
+        "Anushasana Parva",
+        "Ashvamedhika Parva",
+        "Ashramavasika Parva",
+        "Mausala Parva",
+        "Mahaprasthanika Parva",
+        "Svargarohana Parva"
+      ]
+    },
+    {
+      "id": "five-panchabhutas",
+      "title": "Name any one of the five Panchabhutas or classical elements in Indian philosophy",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Prithvi",
+          "aliases": [
+            "Earth"
+          ]
+        },
+        {
+          "text": "Apas",
+          "aliases": [
+            "Ap",
+            "Jala",
+            "Water"
+          ]
+        },
+        {
+          "text": "Agni",
+          "aliases": [
+            "Fire"
+          ]
+        },
+        {
+          "text": "Vayu",
+          "aliases": [
+            "Air"
+          ]
+        },
+        {
+          "text": "Akasha",
+          "aliases": [
+            "Akash",
+            "Space",
+            "Ether"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-panchamahayajnas",
+      "title": "Name any one of the five traditional Panchamahayajnas",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Brahma Yajna",
+          "aliases": [
+            "Rishi Yajna"
+          ]
+        },
+        "Deva Yajna",
+        {
+          "text": "Pitri Yajna",
+          "aliases": [
+            "Pitr Yajna"
+          ]
+        },
+        "Bhuta Yajna",
+        {
+          "text": "Manushya Yajna",
+          "aliases": [
+            "Nri Yajna",
+            "Atithi Yajna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-rivers-of-punjab-historic-region",
+      "title": "Name any one of the five rivers that gave the Punjab region its traditional name",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Jhelum",
+        "Chenab",
+        "Ravi",
+        "Beas",
+        "Sutlej"
+      ]
+    },
+    {
+      "id": "five-states-main-ganga-channel",
+      "title": "Name any one of the five Indian states through which the main Ganga river flows",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Uttarakhand",
+        "Uttar Pradesh",
+        "Bihar",
+        "Jharkhand",
+        "West Bengal"
+      ]
+    },
+    {
+      "id": "five-states-main-godavari-river",
+      "title": "Name any one of the five Indian states through which the main Godavari River flows",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Maharashtra",
+        "Telangana",
+        "Chhattisgarh",
+        "Odisha",
+        "Andhra Pradesh"
+      ]
+    },
+    {
+      "id": "four-amnaya-peethas",
+      "title": "Name any one of the four traditional Amnaya Peethas associated with Adi Shankaracharya",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Sringeri Sharada Peetham",
+          "aliases": [
+            "Sringeri Math"
+          ]
+        },
+        {
+          "text": "Dwarka Sharada Peetham",
+          "aliases": [
+            "Kalika Math"
+          ]
+        },
+        {
+          "text": "Govardhan Math",
+          "aliases": [
+            "Govardhan Peeth",
+            "Puri Govardhan Math"
+          ]
+        },
+        {
+          "text": "Jyotir Math",
+          "aliases": [
+            "Jyotirmath",
+            "Joshimath"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-char-dham-india",
+      "title": "Name any one of the four traditional Char Dham pilgrimage places in India",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Badrinath",
+          "aliases": [
+            "Badrinath Dham"
+          ]
+        },
+        {
+          "text": "Dwarka",
+          "aliases": [
+            "Dwaraka"
+          ]
+        },
+        {
+          "text": "Puri",
+          "aliases": [
+            "Jagannath Puri",
+            "Shree Jagannath Temple"
+          ]
+        },
+        {
+          "text": "Rameswaram",
+          "aliases": [
+            "Rameshwaram",
+            "Ramanathaswamy Temple"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-indian-states-border-bhutan",
+      "title": "Name any one of the four Indian states that share a land border with Bhutan",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Sikkim",
+        "West Bengal",
+        "Assam",
+        "Arunachal Pradesh"
+      ]
+    },
+    {
+      "id": "four-indian-states-border-myanmar",
+      "title": "Name any one of the four Indian states that share a land border with Myanmar",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Arunachal Pradesh",
+        "Nagaland",
+        "Manipur",
+        "Mizoram"
+      ]
+    },
+    {
+      "id": "four-kumaras",
+      "title": "Name any one of the four Kumaras in Hindu tradition",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        "Sanaka",
+        "Sanandana",
+        "Sanatana",
+        {
+          "text": "Sanatkumara",
+          "aliases": [
+            "Sanat Kumara"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-states-main-krishna-river",
+      "title": "Name any one of the four Indian states through which the Krishna River flows",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Maharashtra",
+        "Karnataka",
+        "Telangana",
+        "Andhra Pradesh"
+      ]
+    },
+    {
+      "id": "four-vedic-literature-divisions",
+      "title": "Name any one of the four traditional divisions of Vedic literature",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Samhitas",
+          "aliases": [
+            "Samhita"
+          ]
+        },
+        {
+          "text": "Brahmanas",
+          "aliases": [
+            "Brahmana"
+          ]
+        },
+        {
+          "text": "Aranyakas",
+          "aliases": [
+            "Aranyaka"
+          ]
+        },
+        {
+          "text": "Upanishads",
+          "aliases": [
+            "Upanishad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-navarasas",
+      "title": "Name any one of the nine Rasas in the classical Indian arts tradition",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Shringara",
+          "aliases": [
+            "Sringara",
+            "Love"
+          ]
+        },
+        {
+          "text": "Hasya",
+          "aliases": [
+            "Hāsya",
+            "Laughter"
+          ]
+        },
+        {
+          "text": "Karuna",
+          "aliases": [
+            "Karuṇā",
+            "Compassion"
+          ]
+        },
+        {
+          "text": "Raudra",
+          "aliases": [
+            "Roudra",
+            "Fury"
+          ]
+        },
+        {
+          "text": "Veera",
+          "aliases": [
+            "Vira",
+            "Heroism"
+          ]
+        },
+        {
+          "text": "Bhayanaka",
+          "aliases": [
+            "Bhayanakam",
+            "Fear"
+          ]
+        },
+        {
+          "text": "Bibhatsa",
+          "aliases": [
+            "Bībhatsa",
+            "Disgust"
+          ]
+        },
+        {
+          "text": "Adbhuta",
+          "aliases": [
+            "Adbhut",
+            "Wonder"
+          ]
+        },
+        {
+          "text": "Shanta",
+          "aliases": [
+            "Shānta",
+            "Peace"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-india-land-border-countries-mha-list",
+      "title": "Name any one of the seven countries listed by India’s Ministry of Home Affairs as sharing a land border with India",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Bangladesh",
+        "Pakistan",
+        "China",
+        "Nepal",
+        "Bhutan",
+        "Myanmar",
+        "Afghanistan"
+      ]
+    },
+    {
+      "id": "seven-valmiki-ramayana-kandas",
+      "title": "Name any one of the seven Kandas in the traditional Valmiki Ramayana",
+      "topic": "Indian Epics",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Bala Kanda",
+          "aliases": [
+            "Balakanda"
+          ]
+        },
+        {
+          "text": "Ayodhya Kanda",
+          "aliases": [
+            "Ayodhyakanda"
+          ]
+        },
+        {
+          "text": "Aranya Kanda",
+          "aliases": [
+            "Aranyakanda"
+          ]
+        },
+        {
+          "text": "Kishkindha Kanda",
+          "aliases": [
+            "Kishkindhakanda"
+          ]
+        },
+        {
+          "text": "Sundara Kanda",
+          "aliases": [
+            "Sundarakanda"
+          ]
+        },
+        {
+          "text": "Yuddha Kanda",
+          "aliases": [
+            "Yuddhakanda",
+            "Lanka Kanda"
+          ]
+        },
+        {
+          "text": "Uttara Kanda",
+          "aliases": [
+            "Uttarakanda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sixteen-unesco-india-intangible-heritage",
+      "title": "Name any one of the sixteen UNESCO intangible cultural heritage elements inscribed with India",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Deepavali",
+          "aliases": [
+            "Diwali"
+          ]
+        },
+        {
+          "text": "Nowruz",
+          "aliases": [
+            "Navroz",
+            "Nawrouz",
+            "Novruz",
+            "Nauryz",
+            "Nooruz",
+            "Nevruz"
+          ]
+        },
+        {
+          "text": "Garba of Gujarat",
+          "aliases": [
+            "Garba"
+          ]
+        },
+        {
+          "text": "Durga Puja in Kolkata",
+          "aliases": [
+            "Durga Puja"
+          ]
+        },
+        "Kumbh Mela",
+        "Yoga",
+        "Traditional brass and copper craft of utensil making among the Thatheras of Jandiala Guru",
+        {
+          "text": "Sankirtana of Manipur",
+          "aliases": [
+            "Manipuri Sankirtana"
+          ]
+        },
+        "Buddhist chanting of Ladakh",
+        {
+          "text": "Chhau dance",
+          "aliases": [
+            "Chhau"
+          ]
+        },
+        {
+          "text": "Kalbelia folk songs and dances of Rajasthan",
+          "aliases": [
+            "Kalbelia"
+          ]
+        },
+        {
+          "text": "Mudiyettu of Kerala",
+          "aliases": [
+            "Mudiyettu"
+          ]
+        },
+        {
+          "text": "Ramman of the Garhwal Himalayas",
+          "aliases": [
+            "Ramman"
+          ]
+        },
+        {
+          "text": "Kutiyattam",
+          "aliases": [
+            "Koodiyattam"
+          ]
+        },
+        {
+          "text": "Tradition of Vedic chanting",
+          "aliases": [
+            "Vedic chanting"
+          ]
+        },
+        {
+          "text": "Ramlila",
+          "aliases": [
+            "Ram Lila"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-jain-ratnatraya",
+      "title": "Name any one of the three Ratnatraya or jewels of Jainism",
+      "topic": "Indian Culture",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Samyak Darshan",
+          "aliases": [
+            "Right faith",
+            "Right perception"
+          ]
+        },
+        {
+          "text": "Samyak Jnana",
+          "aliases": [
+            "Right knowledge"
+          ]
+        },
+        {
+          "text": "Samyak Charitra",
+          "aliases": [
+            "Right conduct"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-states-main-narmada-river",
+      "title": "Name any one of the three Indian states through which the Narmada River flows",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Gujarat"
+      ]
+    },
+    {
+      "id": "two-states-main-kaveri-river",
+      "title": "Name either of the two Indian states through which the main Kaveri River flows",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Karnataka",
+        "Tamil Nadu"
+      ]
+    },
+    {
+      "id": "two-states-main-mahanadi-river",
+      "title": "Name any one of the two Indian states through which the main Mahanadi River flows",
+      "topic": "Indian Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Chhattisgarh",
+        "Odisha"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { configureAuthSecret } from "./auth-environment.js";
 loadEnvironment();
 const command = process.argv[2];
 if (command !== "build") {
+  if (command === "start") process.env.NODE_ENV ||= "production";
   nextEnv.loadEnvConfig(process.cwd(), command === "dev");
   configureAuthSecret();
   requireSecret("SOCKET_SECRET");

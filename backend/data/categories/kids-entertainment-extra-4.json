@@ -1,0 +1,324 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-furious-five-kung-fu-panda",
+      "title": "Name any one of these five members of the Furious Five in Kung Fu Panda",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Tigress",
+        "Monkey",
+        "Mantis",
+        "Viper",
+        "Crane"
+      ]
+    },
+    {
+      "id": "four-madagascar-penguins",
+      "title": "Name any one of these four main penguins in Madagascar",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        "Skipper",
+        "Kowalski",
+        "Rico",
+        "Private"
+      ]
+    },
+    {
+      "id": "three-caballeros",
+      "title": "Name any one of these three members of Disney’s The Three Caballeros",
+      "topic": "Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Donald Duck",
+          "aliases": [
+            "Donald"
+          ]
+        },
+        {
+          "text": "José Carioca",
+          "aliases": []
+        },
+        {
+          "text": "Panchito Pistoles",
+          "aliases": [
+            "Panchito"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-golden-ticket-children-charlie",
+      "title": "Name any one of these five children who find golden tickets in Charlie and the Chocolate Factory",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Charlie Bucket",
+          "aliases": [
+            "Charlie"
+          ]
+        },
+        {
+          "text": "Augustus Gloop",
+          "aliases": [
+            "Augustus"
+          ]
+        },
+        {
+          "text": "Veruca Salt",
+          "aliases": [
+            "Veruca"
+          ]
+        },
+        {
+          "text": "Violet Beauregarde",
+          "aliases": [
+            "Violet"
+          ]
+        },
+        {
+          "text": "Mike Teavee",
+          "aliases": [
+            "Mike TV",
+            "Mike"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-planeteers-captain-planet",
+      "title": "Name any one of these five Planeteers in Captain Planet",
+      "topic": "Children’s Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        "Kwame",
+        "Wheeler",
+        "Linka",
+        "Gi",
+        "Ma-Ti"
+      ]
+    },
+    {
+      "id": "five-original-mighty-morphin-power-rangers",
+      "title": "Name any one of these five original teenage Power Rangers in the first Mighty Morphin Power Rangers team",
+      "topic": "Children’s Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Jason Lee Scott",
+          "aliases": [
+            "Jason",
+            "Red Ranger"
+          ]
+        },
+        {
+          "text": "Zack Taylor",
+          "aliases": [
+            "Zack",
+            "Black Ranger"
+          ]
+        },
+        {
+          "text": "Billy Cranston",
+          "aliases": [
+            "Billy",
+            "Blue Ranger"
+          ]
+        },
+        {
+          "text": "Trini Kwan",
+          "aliases": [
+            "Trini",
+            "Yellow Ranger"
+          ]
+        },
+        {
+          "text": "Kimberly Hart",
+          "aliases": [
+            "Kimberly",
+            "Pink Ranger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-original-team-avatar-members",
+      "title": "Name any one of these four original core members of Team Avatar before Zuko joins",
+      "topic": "Children’s Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        "Aang",
+        "Katara",
+        "Sokka",
+        {
+          "text": "Toph Beifong",
+          "aliases": [
+            "Toph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-members-fellowship-of-the-ring",
+      "title": "Name any one of these nine members of the Fellowship of the Ring in The Lord of the Rings",
+      "topic": "Children’s Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Frodo Baggins",
+          "aliases": [
+            "Frodo"
+          ]
+        },
+        {
+          "text": "Samwise Gamgee",
+          "aliases": [
+            "Sam"
+          ]
+        },
+        {
+          "text": "Meriadoc Brandybuck",
+          "aliases": [
+            "Merry"
+          ]
+        },
+        {
+          "text": "Peregrin Took",
+          "aliases": [
+            "Pippin"
+          ]
+        },
+        "Gandalf",
+        {
+          "text": "Aragorn",
+          "aliases": [
+            "Strider"
+          ]
+        },
+        "Legolas",
+        "Gimli",
+        "Boromir"
+      ]
+    },
+    {
+      "id": "four-hogwarts-founders",
+      "title": "Name any one of these four founders of Hogwarts in the Harry Potter books",
+      "topic": "Children’s Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        "Godric Gryffindor",
+        "Helga Hufflepuff",
+        "Rowena Ravenclaw",
+        "Salazar Slytherin"
+      ]
+    },
+    {
+      "id": "three-little-pigs-disney-brothers",
+      "title": "Name any one of these three pig brothers in Disney’s The Three Little Pigs",
+      "topic": "Children’s Entertainment",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Fifer Pig",
+          "aliases": [
+            "Fifer"
+          ]
+        },
+        {
+          "text": "Fiddler Pig",
+          "aliases": [
+            "Fiddler"
+          ]
+        },
+        {
+          "text": "Practical Pig",
+          "aliases": [
+            "Practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-original-ghostbusters-team",
+      "title": "Name any one of these four original Ghostbusters in the 1984 film",
+      "topic": "Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        "Peter Venkman",
+        "Ray Stantz",
+        "Egon Spengler",
+        "Winston Zeddemore"
+      ]
+    },
+    {
+      "id": "five-original-xmen-team",
+      "title": "Name any one of these five original X-Men in the 1963 comic-book team",
+      "topic": "Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Cyclops",
+          "aliases": [
+            "Scott Summers"
+          ]
+        },
+        {
+          "text": "Iceman",
+          "aliases": [
+            "Bobby Drake"
+          ]
+        },
+        {
+          "text": "Angel",
+          "aliases": [
+            "Warren Worthington III"
+          ]
+        },
+        {
+          "text": "Beast",
+          "aliases": [
+            "Hank McCoy"
+          ]
+        },
+        {
+          "text": "Marvel Girl",
+          "aliases": [
+            "Jean Grey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-original-guardians-first-film-team",
+      "title": "Name any one of these five original Guardians in the first Guardians of the Galaxy film",
+      "topic": "Entertainment",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Star-Lord",
+          "aliases": [
+            "Peter Quill"
+          ]
+        },
+        "Gamora",
+        {
+          "text": "Drax",
+          "aliases": [
+            "Drax the Destroyer"
+          ]
+        },
+        {
+          "text": "Rocket",
+          "aliases": [
+            "Rocket Raccoon"
+          ]
+        },
+        "Groot"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-angle-types-by-measure",
+      "title": "Name any one of the five standard angle types from zero to less than 360 degrees",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Acute angle",
+        "Right angle",
+        "Obtuse angle",
+        "Straight angle",
+        "Reflex angle"
+      ]
+    },
+    {
+      "id": "five-common-number-sets",
+      "title": "Name any one of the five common sets of real numbers taught in school mathematics",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        "Natural numbers",
+        "Whole numbers",
+        "Integers",
+        "Rational numbers",
+        "Irrational numbers"
+      ]
+    },
+    {
+      "id": "five-noun-types-school-grammar",
+      "title": "Name any one of the five noun types in a common Indian school-grammar classification",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "Proper noun",
+        "Common noun",
+        "Collective noun",
+        "Abstract noun",
+        "Material noun"
+      ]
+    },
+    {
+      "id": "four-basic-algebra-properties",
+      "title": "Name any one of the four basic properties of arithmetic used in algebra",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Commutative property",
+        "Associative property",
+        "Distributive property",
+        "Identity property"
+      ]
+    },
+    {
+      "id": "four-basic-set-operations",
+      "title": "Name any one of the four basic operations on sets",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Union",
+        "Intersection",
+        "Set difference",
+        "Complement"
+      ]
+    },
+    {
+      "id": "four-common-statistical-sampling-methods",
+      "title": "Name any one of the four common probability-sampling methods taught in introductory statistics",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Simple random sampling",
+        "Systematic sampling",
+        "Stratified sampling",
+        "Cluster sampling"
+      ]
+    },
+    {
+      "id": "four-interval-types-on-number-line",
+      "title": "Name any one of the four basic interval types on a number line",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Open interval",
+        "Closed interval",
+        "Left-open right-closed interval",
+        "Left-closed right-open interval"
+      ]
+    },
+    {
+      "id": "four-statistical-measurement-scales",
+      "title": "Name any one of the four levels of measurement used in statistics",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Nominal scale",
+        "Ordinal scale",
+        "Interval scale",
+        "Ratio scale"
+      ]
+    },
+    {
+      "id": "six-basic-inequality-symbols",
+      "title": "Name any one of these six basic comparison symbols used in mathematics",
+      "topic": "Mathematics",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Less than",
+          "aliases": [
+            "<"
+          ]
+        },
+        {
+          "text": "Greater than",
+          "aliases": [
+            ">"
+          ]
+        },
+        {
+          "text": "Equal to",
+          "aliases": [
+            "="
+          ]
+        },
+        {
+          "text": "Less than or equal to",
+          "aliases": [
+            "≤",
+            "Less than or equal"
+          ]
+        },
+        {
+          "text": "Greater than or equal to",
+          "aliases": [
+            "≥",
+            "Greater than or equal"
+          ]
+        },
+        {
+          "text": "Not equal to",
+          "aliases": [
+            "≠"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-polynomial-types-by-term-count",
+      "title": "Name any one of the three named polynomial types with one, two or three terms",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Monomial",
+        "Binomial",
+        "Trinomial"
+      ]
+    },
+    {
+      "id": "three-types-of-quadratic-equation-roots",
+      "title": "Name any one of the three possible root-patterns of a quadratic equation with real coefficients",
+      "topic": "Mathematics",
+      "difficulty": "medium",
+      "answers": [
+        "Two distinct real roots",
+        "One repeated real root",
+        "Two non-real complex conjugate roots"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 export const errors = {
   ROOM_NOT_FOUND: "That invite code doesn’t match an open room.",
   ROOM_CLOSED: "That room is full or its match already started.",
+  ALREADY_IN_ROOM: "Leave your current room before joining another invite.",
+  MATCH_NOT_FINISHED: "Wait for the match results before returning to a lobby.",
+  PRIVATE_ROOM_ONLY: "Only private matches return to their original lobby.",
+  PUBLIC_ROOM_ONLY: "Only finished public matches can queue again.",
   SERVER_BUSY: "All rooms are busy. Try again in a moment.",
   RETRY_CODE: "A room code conflicted. Try creating the room again.",
   VOTE_CLOSED: "Voting is closed.",

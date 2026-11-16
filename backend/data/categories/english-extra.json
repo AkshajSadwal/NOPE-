@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "twenty-one-english-consonant-letters",
+      "title": "Name any one of these twenty-one consonant letters in the English alphabet",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    {
+      "id": "three-grammatical-persons",
+      "title": "Name any one of these three grammatical persons in English",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        "First person",
+        "Second person",
+        "Third person"
+      ]
+    },
+    {
+      "id": "three-degrees-of-adjective-comparison",
+      "title": "Name any one of these three degrees of comparison of adjectives",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        "Positive degree",
+        "Comparative degree",
+        "Superlative degree"
+      ]
+    },
+    {
+      "id": "two-grammatical-voices",
+      "title": "Name any one of these two grammatical voices in English",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        "Active voice",
+        "Passive voice"
+      ]
+    },
+    {
+      "id": "two-grammatical-numbers",
+      "title": "Name any one of these two grammatical numbers in English",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        "Singular",
+        "Plural"
+      ]
+    },
+    {
+      "id": "four-traditional-conditional-types",
+      "title": "Name any one of these four traditional types of English conditional sentence",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "Zero conditional",
+        "First conditional",
+        "Second conditional",
+        "Third conditional"
+      ]
+    },
+    {
+      "id": "five-principal-english-verb-forms",
+      "title": "Name any one of these five principal forms of an English verb in modern grammar teaching",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Base form",
+          "aliases": [
+            "Infinitive without to"
+          ]
+        },
+        "Third-person singular present",
+        "Past tense",
+        "Past participle",
+        {
+          "text": "Present participle",
+          "aliases": [
+            "-ing form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-end-punctuation-marks",
+      "title": "Name any one of these three basic punctuation marks used at the end of a sentence",
+      "topic": "English",
+      "difficulty": "easy",
+      "answers": [
+        {
+          "text": "Full stop",
+          "aliases": [
+            "Period"
+          ]
+        },
+        "Question mark",
+        {
+          "text": "Exclamation mark",
+          "aliases": [
+            "Exclamation point"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-basic-clause-types-by-function",
+      "title": "Name any one of these three clause types by their function in a sentence",
+      "topic": "English",
+      "difficulty": "medium",
+      "answers": [
+        "Noun clause",
+        {
+          "text": "Adjective clause",
+          "aliases": [
+            "Relative clause"
+          ]
+        },
+        "Adverb clause"
+      ]
+    }
+  ]
+}

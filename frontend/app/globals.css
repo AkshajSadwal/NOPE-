@@ -96,6 +96,8 @@ footer span:last-child { display: flex; align-items: center; gap: .5rem; }
 .room-main { min-height: 340px; padding: clamp(1.1rem, 3.4vw, 2.25rem); }
 .room-main h1, .account-panel h1 { font: 850 clamp(1.9rem, 4.2vw, 3rem)/1.08 var(--display); letter-spacing: -.055em; margin: .8rem 0 .65rem; overflow-wrap: anywhere; }
 .invite { display: flex; justify-content: space-between; align-items: center; gap: .65rem; border: 1px dashed #526349; padding: 1rem; border-radius: 11px; margin-top: 1.4rem; background: #101a11; }
+.invite-buttons { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+.invite-buttons .button { white-space: nowrap; }
 .invite strong { font: 750 clamp(1.2rem, 4vw, 2rem)/1 var(--mono); color: var(--lime); letter-spacing: .09em; }
 .invite-link { display: block; width: 100%; margin-top: .55rem; font: .78rem/1.4 var(--mono); }
 .room-actions { display: flex; gap: .65rem; align-items: end; flex-wrap: wrap; margin-top: 1.25rem; }
@@ -197,3 +199,5 @@ footer span:last-child { display: flex; align-items: center; gap: .5rem; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 [data-reduced="true"] *, [data-reduced="true"] *::before, [data-reduced="true"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+
+@media (max-width: 600px) { .invite { flex-wrap: wrap; } .invite-buttons { justify-content: flex-start; } }

@@ -11,7 +11,7 @@ export function configureAuthSecret(env = process.env, root = projectRoot) {
     return;
   }
 
-  if (env.DATABASE_URL) throw new Error("Set a stable AUTH_SECRET or NEXTAUTH_SECRET before enabling accounts.");
+  if (env.NODE_ENV === "production") throw new Error("Set a stable AUTH_SECRET or NEXTAUTH_SECRET in production.");
   const file = resolve(root, ".local-data", "auth-secret");
   mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
   try {

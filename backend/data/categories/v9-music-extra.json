@@ -1,0 +1,217 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "five-c-major-pentatonic-notes",
+      "title": "Name any one of the five notes in the C-major pentatonic scale",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "C",
+        "D",
+        "E",
+        "G",
+        "A"
+      ]
+    },
+    {
+      "id": "five-jackson-5-members",
+      "title": "Name any one of the five original members of The Jackson 5",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Jackie Jackson",
+        "Tito Jackson",
+        "Jermaine Jackson",
+        "Marlon Jackson",
+        "Michael Jackson"
+      ]
+    },
+    {
+      "id": "five-treble-clef-staff-line-notes",
+      "title": "Name any one of the five note names on the lines of a treble-clef staff",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "E4",
+        "G4",
+        "B4",
+        "D5",
+        "F5"
+      ]
+    },
+    {
+      "id": "four-basic-triad-qualities",
+      "title": "Name any one of the four basic qualities of a three-note triad chord",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Major",
+        "Minor",
+        "Diminished",
+        "Augmented"
+      ]
+    },
+    {
+      "id": "four-bass-clef-space-notes",
+      "title": "Name any one of the four note names found in the spaces of a bass clef staff",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "A2",
+        "C3",
+        "E3",
+        "G3"
+      ]
+    },
+    {
+      "id": "four-standard-viola-strings",
+      "title": "Name any one of the four open strings of a standard-tuned viola",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "C3",
+        "G3",
+        "D4",
+        "A4"
+      ]
+    },
+    {
+      "id": "four-standard-violin-strings",
+      "title": "Name any one of the four open strings of a standard-tuned violin",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "G3",
+        "D4",
+        "A4",
+        "E5"
+      ]
+    },
+    {
+      "id": "four-treble-clef-space-notes",
+      "title": "Name any one of the four note names found in the spaces of a treble clef staff",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "F4",
+        "A4",
+        "C5",
+        "E5"
+      ]
+    },
+    {
+      "id": "seven-bts-members",
+      "title": "Name any one of the seven members of BTS",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "RM",
+        {
+          "text": "Jin",
+          "aliases": [
+            "Kim Seok-jin"
+          ]
+        },
+        {
+          "text": "Suga",
+          "aliases": [
+            "Min Yoongi"
+          ]
+        },
+        {
+          "text": "J-Hope",
+          "aliases": [
+            "Jung Hoseok"
+          ]
+        },
+        "Jimin",
+        "V",
+        {
+          "text": "Jungkook",
+          "aliases": [
+            "Jeon Jung-kook"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seven-diatonic-scale-degrees",
+      "title": "Name any one of the seven scale degrees in a major or natural minor diatonic scale",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Tonic",
+        "Supertonic",
+        "Mediant",
+        "Subdominant",
+        "Dominant",
+        "Submediant",
+        "Leading tone"
+      ]
+    },
+    {
+      "id": "six-strings-standard-guitar-tuning",
+      "title": "Name any one of the six strings in standard guitar tuning",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Low E string",
+          "aliases": [
+            "6th string",
+            "E2",
+            "Low E"
+          ]
+        },
+        {
+          "text": "A string",
+          "aliases": [
+            "5th string",
+            "A2"
+          ]
+        },
+        {
+          "text": "D string",
+          "aliases": [
+            "4th string",
+            "D3"
+          ]
+        },
+        {
+          "text": "G string",
+          "aliases": [
+            "3rd string",
+            "G3"
+          ]
+        },
+        {
+          "text": "B string",
+          "aliases": [
+            "2nd string",
+            "B3"
+          ]
+        },
+        {
+          "text": "High E string",
+          "aliases": [
+            "1st string",
+            "E4",
+            "High E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-notes-of-a-major-triad",
+      "title": "Name any one of the three notes that make up a basic major triad",
+      "topic": "Music",
+      "difficulty": "medium",
+      "answers": [
+        "Root",
+        "Major third",
+        "Perfect fifth"
+      ]
+    }
+  ]
+}

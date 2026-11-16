@@ -20,6 +20,19 @@ describe("workspace Auth.js key", () => {
     }
   });
 
+  it("creates a stable local secret with a development database", () => {
+    const workspace = mkdtempSync(join(tmpdir(), "word-survival-auth-db-"));
+    try {
+      const first = { NODE_ENV: "development", DATABASE_URL: "postgresql://localhost/test" };
+      const second = { NODE_ENV: "development", DATABASE_URL: "postgresql://localhost/test" };
+      configureAuthSecret(first, workspace);
+      configureAuthSecret(second, workspace);
+      expect(first.AUTH_SECRET).toBe(second.AUTH_SECRET);
+    } finally {
+      rmSync(workspace, { recursive: true, force: true });
+    }
+  });
+
   it("prefers AUTH_SECRET and accepts NEXTAUTH_SECRET for database-backed accounts", () => {
     const legacy = "a".repeat(32);
     const primary = "b".repeat(32);
@@ -28,6 +41,6 @@ describe("workspace Auth.js key", () => {
     expect(env.AUTH_SECRET).toBe(legacy);
     configureAuthSecret(Object.assign(env, { AUTH_SECRET: primary }));
     expect(env.AUTH_SECRET).toBe(primary);
-    expect(() => configureAuthSecret({ DATABASE_URL: "test" })).toThrow(/stable AUTH_SECRET/u);
+    expect(() => configureAuthSecret({ DATABASE_URL: "test", NODE_ENV: "production" })).toThrow(/stable AUTH_SECRET/u);
   });
 });

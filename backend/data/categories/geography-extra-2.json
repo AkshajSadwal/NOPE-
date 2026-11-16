@@ -1,0 +1,313 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "canada-provinces-and-territories-thirteen",
+      "title": "Name any one of the 13 provinces and territories of Canada",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        {
+          "text": "Alberta",
+          "aliases": [
+            "AB",
+            "Alta."
+          ]
+        },
+        {
+          "text": "British Columbia",
+          "aliases": [
+            "BC",
+            "B.C."
+          ]
+        },
+        {
+          "text": "Manitoba",
+          "aliases": [
+            "MB",
+            "Man."
+          ]
+        },
+        {
+          "text": "New Brunswick",
+          "aliases": [
+            "NB",
+            "N.B."
+          ]
+        },
+        {
+          "text": "Newfoundland and Labrador",
+          "aliases": [
+            "NL",
+            "N.L.",
+            "Newfoundland"
+          ]
+        },
+        {
+          "text": "Nova Scotia",
+          "aliases": [
+            "NS",
+            "N.S."
+          ]
+        },
+        {
+          "text": "Ontario",
+          "aliases": [
+            "ON",
+            "Ont."
+          ]
+        },
+        {
+          "text": "Prince Edward Island",
+          "aliases": [
+            "PE",
+            "P.E.I.",
+            "PEI"
+          ]
+        },
+        {
+          "text": "Quebec",
+          "aliases": [
+            "Québec",
+            "QC",
+            "Que."
+          ]
+        },
+        {
+          "text": "Saskatchewan",
+          "aliases": [
+            "SK",
+            "Sask."
+          ]
+        },
+        {
+          "text": "Northwest Territories",
+          "aliases": [
+            "NT",
+            "N.W.T."
+          ]
+        },
+        {
+          "text": "Nunavut",
+          "aliases": [
+            "NU"
+          ]
+        },
+        {
+          "text": "Yukon",
+          "aliases": [
+            "YT",
+            "Yukon Territory",
+            "Yk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arctic-council-states-eight",
+      "title": "Name any one of the eight Arctic States",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Canada",
+        {
+          "text": "Denmark",
+          "aliases": [
+            "Kingdom of Denmark"
+          ]
+        },
+        "Finland",
+        "Iceland",
+        "Norway",
+        {
+          "text": "Russia",
+          "aliases": [
+            "Russian Federation"
+          ]
+        },
+        "Sweden",
+        {
+          "text": "United States",
+          "aliases": [
+            "United States of America",
+            "USA",
+            "US"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "south-america-sovereign-countries-twelve",
+      "title": "Name any one of the 12 sovereign countries in South America",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Argentina",
+        {
+          "text": "Bolivia",
+          "aliases": [
+            "Plurinational State of Bolivia"
+          ]
+        },
+        "Brazil",
+        "Chile",
+        "Colombia",
+        "Ecuador",
+        "Guyana",
+        "Paraguay",
+        "Peru",
+        "Suriname",
+        "Uruguay",
+        {
+          "text": "Venezuela",
+          "aliases": [
+            "Bolivarian Republic of Venezuela"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black-sea-coast-countries-six",
+      "title": "Name any one of the six countries that border the Black Sea",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Bulgaria",
+        "Georgia",
+        "Romania",
+        {
+          "text": "Russia",
+          "aliases": [
+            "Russian Federation"
+          ]
+        },
+        {
+          "text": "Türkiye",
+          "aliases": [
+            "Turkey"
+          ]
+        },
+        "Ukraine"
+      ]
+    },
+    {
+      "id": "lake-victoria-border-countries-three",
+      "title": "Name any one of the three countries that border Lake Victoria",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Kenya",
+        "Tanzania",
+        {
+          "text": "Uganda",
+          "aliases": [
+            "Republic of Uganda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-guinea-island-countries-two",
+      "title": "Name either of the two countries that share the island of New Guinea",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Indonesia",
+        {
+          "text": "Papua New Guinea",
+          "aliases": [
+            "PNG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lake-titicaca-border-countries-two",
+      "title": "Name either of the two countries that border Lake Titicaca",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Bolivia",
+        "Peru"
+      ]
+    },
+    {
+      "id": "bering-strait-separated-countries-two",
+      "title": "Name either of the two countries separated by the Bering Strait",
+      "topic": "Geography",
+      "difficulty": "easy",
+      "answers": [
+        "Russia",
+        {
+          "text": "United States",
+          "aliases": [
+            "United States of America",
+            "USA",
+            "US"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-england-us-states-six",
+      "title": "Name any one of the six states in New England, USA",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Connecticut",
+        "Maine",
+        "Massachusetts",
+        "New Hampshire",
+        "Rhode Island",
+        "Vermont"
+      ]
+    },
+    {
+      "id": "abc-caribbean-islands-three",
+      "title": "Name any one of the three ABC islands in the Caribbean",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Aruba",
+        "Bonaire",
+        {
+          "text": "Curaçao",
+          "aliases": [
+            "Curacao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adriatic-sea-coast-countries-six",
+      "title": "Name any one of the six countries with a coast on the Adriatic Sea",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Albania",
+        {
+          "text": "Bosnia and Herzegovina",
+          "aliases": [
+            "Bosnia-Herzegovina",
+            "Bosnia Herzegovina"
+          ]
+        },
+        "Croatia",
+        "Italy",
+        "Montenegro",
+        "Slovenia"
+      ]
+    },
+    {
+      "id": "south-caucasus-countries-three",
+      "title": "Name any one of the three countries in the South Caucasus",
+      "topic": "Geography",
+      "difficulty": "medium",
+      "answers": [
+        "Armenia",
+        "Azerbaijan",
+        "Georgia"
+      ]
+    }
+  ]
+}
