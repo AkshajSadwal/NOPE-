@@ -4,6 +4,6 @@ node_modules/
 .local-data/
 .env*
 !.env.example
-data/categories.json
+backend/data/categories.json
 *.log
 coverage/

@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Crosshair, Hash, Radio, Settings2, Shield, Swords, UserRound, Users, X, Zap } from "lucide-react";
+import { Account } from "./account";
+import { Arena } from "./arena";
+import { Lobby } from "./lobby";
+import { message } from "./messages";
+import { useLive } from "../hooks/use-live";
+
+const seats = Array.from({ length: 19 }, (_, i) => i + 2);
+
+function Home({ busy, join, invite }) {
+  const [create, setCreate] = useState(false);
+  return <div className="home">
+    <section className="hero">
+      <div className="hero-grid" aria-hidden="true"><div /><div /><Crosshair /></div>
+      <div className="section-label hero-label"><span className="dot" /> Live multiplayer word game</div>
+      <h1>WORD<br /><span>SURVIVAL</span></h1>
+      <p>Think fast. Think different.</p>
+      <div className="hero-rules">
+        <div><Hash size={18} /><div><strong>Pick a valid answer</strong><span>Every round has a category and a deadline.</span></div></div>
+        <div><Swords size={18} /><div><strong>Avoid matching answers</strong><span>Share a word with a player or the AI and you’re out.</span></div></div>
+        <div><Shield size={18} /><div><strong>Be the last human standing</strong><span>The answer pool shrinks as you advance.</span></div></div>
+      </div>
+    </section>
+    <section className="play-rail" aria-label="Play Word Survival">
+      <div className="rail-heading"><h2>Play</h2><span className="muted">Guest play available</span></div>
+      <button className="quick" disabled={busy} onClick={() => join({ mode: "public" })}>
+        <span className="quick-icon"><Zap size={27} fill="currentColor" /></span>
+        <span><strong>Quick play</strong><small>Public matchmaking · up to 10</small></span>
+        <ArrowUpRight className="quick-arrow" size={24} />
+      </button>
+      <div className="action-card">
+        <button className="action-heading" onClick={() => setCreate(!create)} aria-expanded={create}>
+          <span className="action-icon"><Users size={21} /></span><span><strong>Private room</strong><small>Invite 2–20 players</small></span><ArrowRight size={20} />
+        </button>
+        {create && <form className="create-form" onSubmit={(event) => { event.preventDefault(); join({ mode: "create", capacity: Number(new FormData(event.currentTarget).get("capacity")) }); }}>
+          <label>Seat limit<select name="capacity" defaultValue={8}>{seats.map((seat) => <option key={seat}>{seat}</option>)}</select></label>
+          <button className="button primary" disabled={busy}>Create room</button>
+        </form>}
+      </div>
+      <form className="action-card join-card" onSubmit={(event) => { event.preventDefault(); join({ mode: "private", code: new FormData(event.currentTarget).get("code") }); }}>
+        <label htmlFor="join-code"><Hash size={19} /> Join with a code</label>
+        <div><input id="join-code" key={invite} name="code" placeholder="Room code" defaultValue={invite}
+          autoComplete="off" maxLength={8} minLength={8} required spellCheck="false" />
+          <button className="button secondary" disabled={busy}>Join <ArrowRight size={16} /></button></div>
+      </form>
+    </section>
+  </div>;
+}
+
+export default function Arcade() {
+  const live = useLive();
+  const { room, status, command, error, setError, identity, connection } = live;
+  const [page, setPage] = useState("home");
+  const [info, setInfo] = useState({ loading: true, user: null, accounts: false, google: false });
+  const [invite, setInvite] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const stop = new AbortController();
+    queueMicrotask(() => {
+      if (stop.signal.aborted) return;
+      setReduced(localStorage.getItem("ws-reduced-motion") === "true");
+      const query = new URLSearchParams(location.search);
+      setInvite(query.get("room")?.toUpperCase().slice(0, 8) ?? "");
+      if (query.has("error")) { setPage("account"); setError("ACCOUNT_UNAVAILABLE"); }
+    });
+    fetch("/api/identity", { signal: stop.signal }).then((response) => response.json())
+      .then((value) => setInfo({ ...value, loading: false }))
+      .catch(() => { if (!stop.signal.aborted) setInfo({ loading: false, user: null, accounts: false, google: false }); });
+    return () => stop.abort();
+  }, [setError]);
+
+  async function issue(name, payload, quiet = false) {
+    const response = await command(name, payload, { connect: name === "join" });
+    if (!quiet) setError(response.error ?? null);
+    return response;
+  }
+  async function join(payload) {
+    setBusy(true);
+    try {
+      const result = await issue("join", payload);
+      if (!result.error) setPage("home");
+    } finally { setBusy(false); }
+  }
+  function toggleMotion(event) {
+    const enabled = event.target.checked;
+    setReduced(enabled);
+    localStorage.setItem("ws-reduced-motion", String(enabled));
+  }
+
+  return <div className="shell" data-reduced={reduced}>
+    <header className="site-header">
+      <button className="brand" onClick={() => setPage("home")} aria-label="Word Survival home">
+        <span><Crosshair size={22} /></span><strong>WORD<span>SURVIVAL</span></strong>
+      </button>
+      <nav aria-label="Player controls">
+        {identity && <span className="identity"><span className="dot" /> {identity.name}</span>}
+        {!room && <button className="button secondary header-button" disabled={info.loading} onClick={() => setPage(page === "account" ? "home" : "account")}><UserRound size={17} /> {info.user ? "Profile" : "Sign in"}</button>}
+        <button className="icon-button" aria-label="Settings" aria-pressed={page === "settings"} onClick={() => setPage(page === "settings" ? "home" : "settings")}><Settings2 size={18} /></button>
+      </nav>
+    </header>
+    <main>
+      {error && <div className="notice" role="alert"><span>{message(error)}</span><button className="icon-button" onClick={() => setError(null)} aria-label="Dismiss message"><X size={16} /></button></div>}
+      {room && status !== "online" && <div className="notice" role="status"><span><Radio size={17} /> {status === "connecting" ? "Connecting…" : message("CONNECTION")}</span>
+        {status === "offline" && <button className="button secondary" onClick={() => live.connect().catch((failure) => setError(failure.message))}>Reconnect</button>}
+      </div>}
+      {page === "settings" && <section className="panel account-panel">
+        <button className="icon-button corner" onClick={() => setPage("home")} aria-label="Close settings"><X size={18} /></button>
+        <Settings2 size={24} className="accent" /><h1>Settings</h1>
+        <label className="setting"><span><strong>Reduce motion</strong><small>Disable transitions and animated effects.</small></span><input type="checkbox" checked={reduced} onChange={toggleMotion} /></label>
+        <button className="button secondary" onClick={() => setPage("home")}>Done</button>
+      </section>}
+      {page === "account" && !room && <Account info={info} close={() => setPage("home")} />}
+      {room && <div className={page === "settings" ? "behind-settings" : ""} hidden={page === "settings"}>
+        {room.match ? <Arena key={room.match.id} {...{ room, connection, issue, reduced }} online={status === "online"} />
+          : <Lobby key={room.id} {...{ room, issue, reduced }} online={status === "online"} />}
+      </div>}
+      {!room && page === "home" && <Home busy={busy || status === "connecting"} {...{ join, invite }} />}
+    </main>
+    <footer><span>WORD SURVIVAL</span><span><Radio size={14} /> {status === "online" ? "Connected" : status === "connecting" ? "Connecting" : "Real-time multiplayer"}</span></footer>
+  </div>;
+}

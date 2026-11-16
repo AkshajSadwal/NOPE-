@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: word_survival
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - word_survival_db:/var/lib/postgresql/data
     healthcheck:

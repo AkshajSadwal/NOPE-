@@ -35,11 +35,12 @@ async function until(read, label, timeout = 7000) {
 async function player(request = browser()) {
   const response = await request("/api/identity", { method: "POST" });
   assert.equal(response.status, 200);
-  const { token, identity } = await response.json();
-  const socket = io(origin, { autoConnect: false, auth: { token }, extraHeaders: { Origin: origin } });
+  const { token, identity, socketUrl } = await response.json();
+  const socket = io(socketUrl, { autoConnect: false, auth: { token }, extraHeaders: { Origin: origin }, reconnectionDelay: 200 });
   const actor = {
     socket,
     identity,
+    socketUrl,
     room: null,
     async command(name, body) { return socket.timeout(2500).emitWithAck(name, body); },
     wait(predicate, label, timeout) { return until(() => predicate(actor.room) && actor.room, label, timeout); },
@@ -98,6 +99,13 @@ async function privateMatch(host, guest) {
   await ok(guest, "join", { mode: "private", code: lobby.code });
   await host.wait((room) => room?.roster.length === 2, "two private seats");
   await ok(host, "start", { roomId: lobby.id });
+  const spinning = await host.wait((room) => room?.match?.state === "EVENT_SPIN", "event wheel");
+  const firstSpin = spinning.match.round.spin;
+  assert.equal(firstSpin.outcome, "NO");
+  guest.room = null;
+  guest.socket.io.engine.close();
+  const rejoined = await guest.wait((room) => room?.match?.round?.spin, "wheel snapshot after reconnect");
+  assert.deepEqual(rejoined.match.round.spin, firstSpin);
   const current = await host.wait((room) => room?.match?.state === "INPUT", "input opens");
   const roundId = current.match.round.id;
   assert.equal(current.match.round.ai, null);
@@ -113,7 +121,7 @@ async function privateMatch(host, guest) {
   await host.wait((room) => room?.match?.round.own.seq === 1, "restored draft and assist");
   assert.equal(host.room.match.round.assist[0], answer);
   await ok(guest, "draft", { roundId, seq: 1, text: answer });
-  await host.wait((room) => room?.match?.result?.kind === "DRAW", "actual match reaches a draw", 33_000);
+  await host.wait((room) => room?.match?.result?.kind === "DRAW", "actual match reaches a draw", 42_000);
   assert.equal(host.room.match.round.results.length, 2);
   assert.deepEqual(host.room.match.round.results.map(({ reason }) => reason), ["ANSWER_COLLISION", "ANSWER_COLLISION"]);
   await host.verifyDraw?.();
@@ -137,7 +145,7 @@ async function publicRoom() {
   const again = await p.wait((room) => room?.state === "COUNTDOWN_VOTE", "fresh countdown after grace");
   assert.equal(again.yes, 4);
   assert(again.deadline - again.now > 4800);
-  await p.wait((room) => room?.match?.state === "INPUT", "public match begins");
+  await p.wait((room) => room?.match?.state === "INPUT", "public match begins", 18_000);
 }
 
 try {
@@ -147,8 +155,13 @@ try {
   const signedIn = await account();
   const host = signedIn ?? await player();
   const guest = await player();
+  assert.equal((await fetch(new URL("/health", host.socketUrl))).status, 200);
+  const wrongOrigin = await fetch(new URL("/socket.io/?EIO=4&transport=polling", host.socketUrl), {
+    headers: { Origin: "https://unlisted.example" },
+  });
+  assert.equal(wrongOrigin.status, 403);
   await Promise.all([privateMatch(host, guest), publicRoom()]);
-  console.log("Smoke passed: home, two simultaneous multiplayer rooms, vote grace, locked votes, private assist, reconnect, and final draw.");
+  console.log("Smoke passed: separate HTTP and socket origins, two simultaneous rooms, synchronized wheel, vote grace, private assist, reconnect, and final draw.");
   if (signedIn) console.log("PostgreSQL credentials, case-insensitive uniqueness, profile edits, and persisted draw passed.");
 } finally {
   for (const socket of sockets) socket.disconnect();

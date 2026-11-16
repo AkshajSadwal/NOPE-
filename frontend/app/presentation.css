@@ -1,0 +1,154 @@
+.round-modal {
+  width: min(calc(100% - 2rem), 34rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 1.9rem);
+  border: 1px solid #534667;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 16%, #312444 0%, #1d1828 55%, #141219 100%);
+  color: var(--fg);
+  box-shadow: 0 28px 100px #0009, inset 0 1px #f5daf01a;
+  text-align: center;
+  transform-origin: center;
+}
+.round-modal::backdrop { background: #0a080ecc; }
+.presentation-kicker { justify-content: center; color: #d2bddf; }
+.wheel-content h2 { font: 900 clamp(2rem, 7vw, 3.65rem)/1 var(--display); letter-spacing: -.075em; margin: .4rem 0 .9rem; }
+.wheel-frame { width: min(17rem, 100%, 46dvh); margin: .5rem auto 0; aspect-ratio: 1; position: relative; }
+.wheel-disc {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  filter: drop-shadow(0 8px 16px #0d0a14cc);
+}
+.wheel-disc path { stroke: #241634; stroke-width: 1.8; stroke-linejoin: round; }
+.wheel-yes { fill: #bafb69; }
+.wheel-no { fill: #6747b6; }
+.wheel-disc text { fill: #fff9ff; font: 900 13px var(--mono); letter-spacing: .025em; }
+.wheel-disc .wheel-yes + text { fill: #202d13; }
+.wheel-outline { fill: none; stroke: #f6e9ff; stroke-width: 2.5; }
+.wheel-hub {
+  width: 24%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #f5e6ff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 32%, #5c4975, #211929 80%);
+  box-shadow: 0 2px 9px #170f21d9;
+}
+.wheel-hub .robot-stage { width: 86%; height: 86%; }
+.wheel-hub .robot-shadow { bottom: 13%; }
+.wheel-pointer {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  transform: translate(-50%, -13%);
+  border: solid transparent;
+  border-width: 25px 11px 0;
+  border-top-color: #faf3ff;
+  filter: drop-shadow(0 2px 2px #15101f);
+}
+.wheel-status { min-height: 2.35rem; margin-top: .65rem; color: #eedffc; font: 750 .8rem/2.35rem var(--mono); text-transform: uppercase; letter-spacing: .11em; }
+.wheel-status[data-outcome] { font-size: 1.38rem; color: #d9c6ff; }
+.wheel-status[data-outcome="YES"] { color: var(--lime); }
+.presentation-leave { min-height: 34px; color: #cab8d4; font-size: .76rem; padding: .25rem .7rem; border-radius: 6px; }
+.presentation-leave:hover:not(:disabled) { color: white; background: #493953; }
+
+.announcement-content { display: grid; justify-items: center; }
+.speech-bubble {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: clamp(.95rem, 4vw, 1.55rem);
+  margin-top: .7rem;
+  border-radius: 19px;
+  background: #f6f2f8;
+  color: #21182a;
+  box-shadow: 0 9px 25px #09070d80;
+  isolation: isolate;
+}
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  background: #f6f2f8;
+  bottom: -8px;
+  left: 50%;
+  width: 19px;
+  height: 19px;
+  border-radius: 0 0 3px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+.speech-bubble h2 { margin: 0 0 .55rem; font: 900 clamp(1.15rem, 5vw, 1.85rem)/1.08 var(--display); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.speech-copy { display: grid; line-height: 1.48; white-space: pre-wrap; overflow-wrap: anywhere; }
+.speech-copy p { grid-area: 1 / 1; }
+.speech-measure { visibility: hidden; }
+.speech-words { font-weight: 560; }
+.speech-measure { font-weight: 560; }
+.announcement-content .robot-stage { margin-top: .35rem; width: min(13rem, 80%); height: clamp(6.25rem, 19dvh, 9.8rem); }
+
+.robot-stage { position: relative; display: grid; place-items: center; isolation: isolate; }
+.robot-surface { position: absolute; inset: 0; }
+.robot-stage canvas { display: block; width: 100%; height: 100%; }
+.robot-shadow {
+  position: absolute;
+  width: 58%;
+  height: 14%;
+  bottom: 6%;
+  left: 21%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #07060caa, transparent 72%);
+  z-index: -1;
+}
+.robot-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #878099;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 24%, #554765, #2a2235 78%);
+}
+.avatar-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13%;
+  width: 74%;
+  aspect-ratio: 1.45;
+  border-radius: 49% 55% 47% 44% / 56% 47% 52% 47%;
+  transform: rotate(5deg);
+  background: radial-gradient(ellipse at 33% 23%, #fff9ec 8%, #e4ddcf 57%, #9c9290 100%);
+  box-shadow: 0 2px 4px #100e19aa, inset 0 0 1px #fff;
+}
+.avatar-body i { width: 13%; height: 27%; border-radius: 50%; background: #282038; }
+.robot-fallback { position: absolute; inset: 50% auto auto 50%; width: 80%; height: auto; aspect-ratio: 1.4; transform: translate(-50%, -50%); background: transparent; border: 0; }
+.robot-fallback .avatar-body { animation: avatar-float 3.8s ease-in-out infinite; }
+@keyframes avatar-float { 50% { transform: translateY(-6%) rotate(-3deg); } }
+
+.ai-roster { border-top: 1px solid var(--line); margin: .6rem 0 .9rem; }
+.roster-robot { width: min(9rem, 90%); height: 100px; margin: .2rem auto -.15rem; }
+.ai-entry { display: flex; align-items: center; gap: .6rem; padding-block: .49rem; min-width: 0; }
+.ai-entry + .ai-entry { border-top: 1px solid var(--line); }
+.ai-entry > div { min-width: 0; flex: 1; }
+.ai-entry strong, .ai-entry span:not(.robot-avatar) { display: block; }
+.ai-entry strong { font-size: .82rem; }
+.ai-entry span:not(.robot-avatar) { color: var(--muted); font-size: .72rem; white-space: normal; }
+.ai-entry b { color: #e0cefa; border: 1px solid #6b597e; background: #33273d; padding: .2rem .35rem; border-radius: 5px; font: 700 .63rem/1 var(--mono); }
+.ai-entry[data-status="absent"] .robot-avatar { opacity: .45; }
+.ai-row > .robot-avatar { width: 24px; height: 24px; }
+@media (max-width: 490px) {
+  .round-modal { border-radius: 17px; padding-inline: .95rem; }
+  .wheel-pointer { border-width: 20px 8px 0; }
+  .speech-bubble { border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .robot-fallback .avatar-body { animation: none; }
+}
+[data-reduced="true"] .robot-fallback .avatar-body { animation: none; }
