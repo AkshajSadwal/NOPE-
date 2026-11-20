@@ -2,7 +2,10 @@ export const LIMIT = 80;
 
 export const defaults = Object.freeze({
   ordinaryEvents: process.env.ORDINARY_EVENTS !== "0",
-  epicEvents: process.env.EPIC_EVENTS === "1",
+  epicEvents: process.env.EPIC_EVENTS !== "0",
+  epicIntroMs: 6500,
+  epicTieHoldMs: 850,
+  epicFlipMs: 1950,
   brutalCount: process.env.BRUTAL_COUNT === "max" ? "max" : "players",
   numericFallback: process.env.NUMERIC_FALLBACK !== "0",
   votedMs: 5000,

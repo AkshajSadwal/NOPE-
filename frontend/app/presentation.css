@@ -99,6 +99,49 @@
 .home-robot { width: clamp(7.5rem, 13vw, 10rem); height: 118px; flex: none; }
 .mascot-welcome p { color: #f0ecf7; font-size: .8rem; font-weight: 650; }
 .mascot-welcome p span { display: block; color: var(--muted); margin-top: .35rem; font-size: .73rem; font-weight: 400; }
+.fu-button { display: block; position: relative; padding: 0; border: 0; border-radius: 14px; background: transparent; }
+.fu-button:hover { background: #eef2ff08; }
+.fu-button > .robot-stage { width: 100%; height: 100%; }
+.fu-butterfly-flight {
+  position: absolute; inset: 0; pointer-events: none;
+  animation: fu-butterfly-flight linear both;
+}
+.fu-butterfly {
+  position: absolute; top: -.47rem; left: -.55rem; display: flex; justify-content: center;
+  width: 1.1rem; height: .94rem; transform: rotate(-12deg); perspective: 24px;
+  filter: drop-shadow(0 0 4px #4db9ff80);
+}
+.fu-butterfly::after { content: ""; position: absolute; inset: 18% calc(50% - 1px); border-radius: 70%; background: #253970; }
+.fu-butterfly i {
+  position: relative; width: 50%; height: 74%; transform-origin: right 66%;
+  animation: fu-wingbeat 190ms ease-in-out infinite;
+}
+.fu-butterfly i + i { scale: -1 1; transform-origin: center; animation-name: fu-wingbeat-right; }
+.fu-butterfly i::before, .fu-butterfly i::after {
+  content: ""; position: absolute; right: 0; width: 100%; height: 72%;
+  border-radius: 24% 80% 31% 90%; background: radial-gradient(at 35% 32%, #a6edff, #36aff5 55%, #4670eb 88%);
+}
+.fu-butterfly i::after { top: 53%; width: 72%; height: 56%; border-radius: 80% 20% 80% 36%; background: #4c89f3; }
+@keyframes fu-wingbeat { 50% { transform: rotateY(59deg); } }
+@keyframes fu-wingbeat-right { 50% { transform: translateX(-20%) rotateY(59deg); } }
+@keyframes fu-butterfly-flight {
+  0% { transform: translate(6%, 55%); opacity: 0; }
+  15% { transform: translate(23%, 27%); opacity: 1; }
+  34% { transform: translate(51%, 14%); }
+  51% { transform: translate(56%, 28%); }
+  65% { transform: translate(64%, 18%); }
+  84% { transform: translate(81%, 26%); opacity: 1; }
+  100% { transform: translate(96%, 9%); opacity: 0; }
+}
+.fu-heart {
+  position: absolute; top: 13%; left: 67%; color: #f799bd; font-size: 1.05rem; line-height: 1;
+  text-shadow: 0 0 .45rem #f799bd66; pointer-events: none; animation: fu-heart 1.4s ease-out both;
+}
+@keyframes fu-heart {
+  0% { transform: translateY(.35rem) scale(.65); opacity: 0; }
+  24% { opacity: 1; }
+  100% { transform: translateY(-.72rem); opacity: 0; }
+}
 .mascot-portrait { display: block; width: 112%; max-width: none; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 2px #100c1b60); }
 .robot-avatar[data-expression="SAD"] .mascot-portrait { transform: translateY(2px) rotate(-8deg); opacity: .72; }
 .robot-avatar[data-expression="CELEBRATING"] { border-color: #bafb69; background: radial-gradient(circle at 38% 24%, #4a5349, #252d2a 78%); }
@@ -141,8 +184,28 @@
   box-shadow: 0 2px 4px #100e19aa, inset 0 0 1px #fff;
 }
 .avatar-body i { width: 13%; height: 27%; border-radius: 50%; background: #282038; }
+.avatar-body[data-has-portrait="true"], [data-robot-theme="epic"] .mascot-portrait { display: none; }
+[data-robot-theme="epic"] .avatar-body {
+  display: flex;
+  background: radial-gradient(ellipse at 33% 23%, #55505e, #302e38 60%, #17151e);
+  box-shadow: 0 2px 4px #100e19aa, inset 0 0 1px #a88498;
+}
+[data-robot-theme="epic"] .avatar-body i {
+  background: #e82d55;
+  transform: rotate(19deg);
+  clip-path: polygon(0 23%, 100% 0, 100% 100%, 0 100%);
+}
+[data-robot-theme="epic"] .avatar-body i:first-child { transform: scaleX(-1) rotate(19deg); }
 .robot-fallback { position: absolute; inset: 50% auto auto 50%; width: 80%; height: auto; aspect-ratio: 1.4; transform: translate(-50%, -50%); background: transparent; border: 0; }
 .robot-fallback .avatar-body { animation: avatar-float 3.8s ease-in-out infinite; }
+[data-robot-mode="PETTING"] .mascot-portrait { display: none; }
+[data-robot-mode="PETTING"] .avatar-body { position: relative; display: flex; }
+[data-robot-mode="PETTING"] .avatar-body i { height: 5%; border-radius: 100%; }
+[data-robot-mode="PETTING"] .avatar-body::after {
+  content: ""; position: absolute; width: 11%; height: 10%; top: 58%; left: 44.5%;
+  border-bottom: 2px solid #282038; border-radius: 0 0 50% 50%;
+}
+[data-robot-mode="BUTTERFLY"] .robot-fallback { rotate: -9deg; }
 @keyframes avatar-float { 50% { transform: translateY(-6%) rotate(-3deg); } }
 
 .ai-roster { border-top: 1px solid var(--line); margin: .6rem 0 .9rem; }
@@ -156,10 +219,38 @@
 .ai-entry b { color: #e0cefa; border: 1px solid #6b597e; background: #33273d; padding: .2rem .35rem; border-radius: 5px; font: 700 .63rem/1 var(--mono); }
 .ai-entry[data-status="absent"] .robot-avatar { opacity: .45; }
 .ai-row > .robot-avatar { width: 24px; height: 24px; }
+.epic-host { display: flex; align-items: center; gap: 1rem; margin-block: -.65rem .8rem; }
+.epic-mascot { width: 6rem; height: 4.2rem; flex: none; }
+.epic-intro .epic-mascot { width: clamp(6rem, 25vw, 11rem); height: clamp(5rem, 19vw, 8.5rem); }
+.epic-intro p { max-width: 38ch; }
+.epic-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: .8rem; }
+.epic-choice {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .65rem;
+  min-height: 3.65rem; padding: .75rem; border: 1px solid #625263; border-radius: .75rem;
+  color: #f6eef7; background: #2a202e; text-align: left; overflow-wrap: anywhere;
+}
+.epic-choice b { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: .4rem; background: #51384c; }
+button.epic-choice:not(:disabled) { cursor: pointer; }
+button.epic-choice:not(:disabled):hover { border-color: #eab5cc; }
+.epic-choice:focus-visible { outline: 2px solid #f6bfd5; outline-offset: 3px; }
+.epic-choice[aria-pressed="true"], .epic-choice[data-winner="true"] { border-color: #ff94b8; background: #4b263b; }
+.epic-choice[aria-pressed="true"] b, .epic-choice[data-winner="true"] b { color: #331322; background: #ffb4ce; }
+.epic-choice small { grid-column: 2; color: #dbbdcf; }
+.epic-reveal { margin-block: .9rem; }
+.epic-coin-stage { display: grid; place-items: end center; height: 7rem; padding-bottom: .5rem; perspective: 380px; }
+.epic-coin { position: relative; width: 4rem; aspect-ratio: 1; transform-style: preserve-3d; }
+.epic-coin span, .epic-coin-static {
+  display: grid; place-items: center; width: 4rem; aspect-ratio: 1; border: .22rem double #ffe6a1;
+  border-radius: 50%; color: #371d0e; background: radial-gradient(circle at 37% 29%, #fff1ba, #ca8c3d);
+  font-weight: 800; box-shadow: 0 2px 8px #160e1c66;
+}
+.epic-coin span { position: absolute; inset: 0; backface-visibility: hidden; transform: translateZ(2px); }
+.epic-coin span + span { transform: rotateX(180deg) translateZ(2px); }
 @media (max-width: 490px) {
   .round-modal { border-radius: 17px; padding-inline: .95rem; }
   .wheel-pointer { border-width: 20px 8px 0; }
   .speech-bubble { border-radius: 15px; }
+  .epic-choices { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .robot-fallback .avatar-body { animation: none; }

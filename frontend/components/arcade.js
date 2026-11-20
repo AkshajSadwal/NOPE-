@@ -8,7 +8,7 @@ import { Lobby } from "./lobby";
 import { message } from "./messages";
 import { useLive } from "../hooks/use-live";
 import { useRoomChat } from "./room-chat";
-import { Robot } from "./robot";
+import { Fu } from "./robot";
 
 const seats = Array.from({ length: 19 }, (_, i) => i + 2);
 
@@ -27,7 +27,7 @@ function Home({ busy, join, invite, reduced }) {
       </div>
     </section>
     <section className="play-rail" aria-label="Play Word Survival">
-      <div className="mascot-welcome"><Robot className="home-robot" mode="idle" reduced={reduced} /><p>Your host. Your rival.<span>Try to outthink me.</span></p></div>
+      <div className="mascot-welcome"><Fu className="home-robot" reduced={reduced} /><p>Fu<span>Tap to pet</span></p></div>
       <div className="rail-heading"><h2>Play</h2><span className="muted">Guest play available</span></div>
       <button className="quick" disabled={busy} onClick={() => join({ mode: "public" })}>
         <span className="quick-icon"><Zap size={27} fill="currentColor" /></span>

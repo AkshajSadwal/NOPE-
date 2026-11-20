@@ -2,6 +2,7 @@ import { categoryView, normalize, planCategory } from "./categories.js";
 import { eventSchedule, jackpot, selectEvent, setupInput, smallerCategoryNotice, voteWinner } from "./events.js";
 import { newSeed, pick, sample, seeded } from "./random.js";
 import { announcementTimeline, competitorStatus, eliminationTimeline, spinTimeline } from "./presentation.js";
+import { EPIC_ANSWER_MS, EPIC_CHANCE, planEpicRound, resolveEpicRound } from "./epic.js";
 
 const byKey = (list, key) => list.find((item) => item.key === key);
 const specialState = { 12: "PREDICT", 20: "CATEGORY_VOTE" };
@@ -52,7 +53,7 @@ export function resolveAnswers(round, rng, quit = () => false) {
 }
 
 export class Match {
-  constructor({ id, mode, capacity, players, catalog, settings, clock, audit, notify, seed = newSeed(), epic = null, forcedEvent }) {
+  constructor({ id, mode, capacity, players, catalog, settings, clock, audit, notify, seed = newSeed(), forcedEvent }) {
     this.id = id;
     this.mode = mode;
     this.capacity = capacity;
@@ -67,8 +68,9 @@ export class Match {
     this.seed = seed;
     this.rng = seeded(seed);
     this.scheduleRng = seeded(seed + ":schedule");
-    this.epicRoll = settings.epicEvents ? this.rng() : null;
-    this.epicActive = this.epicRoll !== null && this.epicRoll < 0.05 && Boolean(epic?.activate(this));
+    this.epicRoll = settings.epicEvents ? seeded(seed + ":epic")() : null;
+    this.epicActive = this.epicRoll !== null && this.epicRoll < EPIC_CHANCE;
+    this.roundLimit = this.epicActive ? this.players.length : null;
     this.forcedEvent = forcedEvent;
     this.started = clock.now();
     this.used = new Set();
@@ -84,9 +86,11 @@ export class Match {
   start() {
     this.audit("match:start", {
       id: this.id, mode: this.mode, capacity: this.capacity, started: this.started, players: this.players.length,
-      epicRoll: this.epicRoll, epicActive: this.epicActive, seed: this.seed, catalog: this.catalog.version, gameVersion: "0.7.0",
+      epicRoll: this.epicRoll, epicActive: this.epicActive, roundLimit: this.roundLimit,
+      seed: this.seed, catalog: this.catalog.version, gameVersion: "0.7.0",
     });
-    this.nextRound();
+    if (this.epicActive) this.transition("EPIC_INTRO", this.settings.epicIntroMs, () => this.nextRound());
+    else this.nextRound();
   }
 
   transition(state, ms, callback) {
@@ -124,11 +128,14 @@ export class Match {
       return;
     }
     this.number++;
-    const base = planCategory(this, roster.length, this.settings, this.rng);
+    const epic = this.epicActive ? planEpicRound(this.catalog, this.used, this.round?.category.id, this.rng) : null;
+    if (this.epicActive && !epic) return this.void("CONTENT_UNAVAILABLE");
+    const base = epic ? { phase: "epic", interval: epic.bounds, category: epic.category, earlyBrutal: false }
+      : planCategory(this, roster.length, this.settings, this.rng);
     if (base.error) return this.void(base.error);
     const slot = (this.number - 1) % 3;
-    if (slot === 0) this.schedule = eventSchedule(this.scheduleRng);
-    const schedule = this.schedule[slot];
+    if (!epic && slot === 0) this.schedule = eventSchedule(this.scheduleRng);
+    const schedule = this.schedule?.[slot] ?? null;
     const plan = !this.epicActive && (this.forcedEvent || (this.settings.ordinaryEvents && schedule.active))
       ? selectEvent(this, base, roster, this.settings, this.rng, this.forcedEvent)
       : { base, category: base.category };
@@ -148,6 +155,11 @@ export class Match {
       params: { role: plan.role ?? null, baseCount: plan.baseCount ?? null, options: plan.pairs ?? [] },
       auditTimes: {}, ai: [], rows: null,
     };
+    if (epic) {
+      round.epicChoices = epic.choices;
+      this.openInput();
+      return;
+    }
     if (plan.candidates && !plan.event) round.params.error = "EVENT_POOL_UNAVAILABLE";
     const visualRandom = seeded(this.seed + ":wheel:" + round.number);
     round.spin = spinTimeline(this.clock.now(), plan.event, Math.floor(visualRandom() * 4), this.settings);
@@ -189,14 +201,14 @@ export class Match {
   openInput() {
     const round = this.round;
     const id = round.event?.id;
-    const duration = this.settings.answerMs[round.phase] +
+    const duration = this.epicActive ? EPIC_ANSWER_MS : this.settings.answerMs[round.phase] +
       (id === 7 ? 5000 : id === 8 ? -5000 : 0);
-    if (this.used.has(round.category.id) || (this.previous != null && round.category.count >= this.previous && !round.event?.shrinkOverride) ||
-      (round.category.count > round.interval.max && !round.event?.capOverride)) {
+    if (!this.epicActive && (this.used.has(round.category.id) || (this.previous != null && round.category.count >= this.previous && !round.event?.shrinkOverride) ||
+      (round.category.count > round.interval.max && !round.event?.capOverride))) {
       this.void("RULE_CONFLICT");
       return;
     }
-    setupInput(round, this.rng);
+    if (!this.epicActive) setupInput(round, this.rng);
     round.started = this.clock.now();
     round.lockAt = round.started + duration - (id === 17 ? 2000 : 0);
     round.revealAt = round.started + duration + (id === 6 ? 6700 : 0);
@@ -229,7 +241,8 @@ export class Match {
     const round = this.round;
     const current = round.drafts.get(key);
     if (current && seq <= current.seq) return { error: "STALE_DRAFT" };
-    const validation = checkedAnswer(round, key, text);
+    if (this.epicActive && !Object.hasOwn(round.epicChoices, text)) return { error: "INVALID_EPIC_CHOICE" };
+    const validation = this.epicActive ? { answer: round.epicChoices[text] } : checkedAnswer(round, key, text);
     round.drafts.set(key, {
       text, seq, ts: this.clock.now(), edits: (current?.edits ?? 0) + 1,
       firstValid: current?.firstValid ?? (validation.answer ? this.clock.now() - round.started : null),
@@ -241,7 +254,7 @@ export class Match {
   assist(key, roundId) {
     if (roundId !== this.round?.id || !this.canInput(key)) return { error: "INPUT_CLOSED" };
     const round = this.round;
-    if (round.event?.id === 16) return { error: "ASSIST_DISABLED" };
+    if (this.epicActive || round.event?.id === 16) return { error: "ASSIST_DISABLED" };
     if (!round.assists.has(key)) {
       const answers = sample(round.category.answers, Math.ceil(round.category.count / 2), this.rng);
       const previous = round.drafts.get(key);
@@ -274,6 +287,18 @@ export class Match {
   resolve() {
     const round = this.round;
     if (round.rows || !draftVisibleStates.includes(this.state)) return;
+    if (this.epicActive) {
+      const { rows, ...vote } = resolveEpicRound(round, seeded(this.seed + ":coin:" + round.number),
+        (key) => byKey(this.players, key).quit);
+      round.rows = rows;
+      round.epicVote = vote;
+      if (vote.tied) {
+        const flipAt = this.clock.now() + this.settings.epicTieHoldMs;
+        round.coin = { flipAt, landsAt: flipAt + this.settings.epicFlipMs };
+        this.transitionAt("EPIC_TIE", round.coin.landsAt, () => this.commitRound());
+      } else this.commitRound();
+      return;
+    }
     round.rows = resolveAnswers(round, this.rng, (key) => byKey(this.players, key).quit);
     if (round.event?.id === 15 && round.ai.length) round.aiAt = this.clock.now();
     for (const { key, connected } of this.players) round.connectedAtLock[key] ??= connected;
@@ -310,7 +335,7 @@ export class Match {
     }
     const winners = round.rows.filter(({ reason }) => !reason).map(({ key }) => key);
     const draw = round.rows.filter(({ reason }) => reason !== "FORFEIT").map(({ key }) => key);
-    const outcome = winners.length === 1 ? { kind: "WIN", keys: winners } :
+    const outcome = this.epicActive ? this.epicOutcome(winners) : winners.length === 1 ? { kind: "WIN", keys: winners } :
       winners.length === 0 ? draw.length ? { kind: "DRAW", keys: draw } : { kind: "VOID", keys: [], reason: "ALL_PLAYERS_LEFT" } : null;
     this.audit("round", this.roundRecord(outcome));
     const now = this.clock.now();
@@ -318,18 +343,27 @@ export class Match {
     round.eliminationAudio = eliminationTimeline(now, eliminated, this.settings.voices,
       seeded(this.seed + ":elimination-voice:" + round.number));
     this.transitionAt("REVEAL", round.eliminationAudio?.endsAt ?? now + this.settings.revealMs, () => {
-      if (outcome) this.finish(outcome.kind, outcome.keys, outcome.reason);
+      const final = this.epicActive ? this.epicOutcome(winners.filter((key) => !byKey(this.players, key).quit)) : outcome;
+      if (final) this.finish(final.kind, final.keys, final.reason);
       else this.nextRound();
     });
   }
 
+  epicOutcome(winners) {
+    if (!winners.length) return { kind: "DRAW", keys: [], reason: "EPIC_NO_SURVIVORS" };
+    if (winners.length === 1) return { kind: "WIN", keys: winners };
+    return this.number === this.roundLimit ? { kind: "DRAW", keys: winners } : null;
+  }
+
   roundRecord(outcome) {
     const round = this.round;
-    const { role, baseCount, options, exclusions, trap, spy, leak, initial, ...effects } = round.params;
+    const { role, baseCount, options, exclusions = [], trap, spy, leak, initial, ...effects } = round.params;
     return {
       matchId: this.id, number: round.number, phase: round.phase, earlyBrutal: this.earlyBrutal,
       category: round.category.id, version: round.category.version, count: round.category.count,
       bounds: round.interval, started: round.started, lockAt: round.lockAt, revealAt: round.revealAt,
+      ...(this.epicActive && { epic: { ...round.epicVote, coin: round.coin ?? null,
+        choices: Object.fromEntries(Object.entries(round.epicChoices).map(([side, { id }]) => [side, id])) } }),
       ai: { mode: round.event?.id === 15 ? "copied" : round.ai.length ? "random" : "absent",
         at: round.aiAt, answers: round.ai.map(({ id }) => id), excluded: exclusions.map(({ id }) => id),
         matches: round.ai.map((answer) => round.rows.filter((row) => row.answer === answer).length) },
@@ -344,7 +378,7 @@ export class Match {
         const draft = round.drafts.get(row.key);
         return {
           player: row.key, type: byKey(this.players, row.key).type, answer: row.answer?.id ?? row.attempted?.id ?? null,
-          valid: Boolean(row.answer), alias: Boolean(row.answer && normalize(draft.text) !== normalize(row.answer.text)),
+          valid: Boolean(row.answer), alias: Boolean(!this.epicActive && row.answer && normalize(draft.text) !== normalize(row.answer.text)),
           edits: draft?.edits ?? 0, firstValidMs: draft?.firstValid ?? null,
           lastAt: draft?.ts ?? null, connected: round.connectedAtLock[row.key],
           assist: assist ? { at: assist.at, size: assist.answers.length, ids: assist.answers.map(({ id }) => id),
@@ -363,8 +397,12 @@ export class Match {
       player.quit = true;
       player.alive = false;
       player.connected = false;
-      if (this.players.every((other) => other.quit) && this.state !== "REVEAL") this.void("ALL_PLAYERS_LEFT");
-      else this.notify();
+      if (this.players.every((other) => other.quit) && this.state !== "REVEAL") return this.void("ALL_PLAYERS_LEFT");
+      if (this.epicActive && ["EPIC_INTRO", "INPUT"].includes(this.state)) {
+        const remaining = this.players.filter(({ alive }) => alive);
+        if (remaining.length === 1) return this.finish("WIN", [remaining[0].key]);
+      }
+      this.notify();
     }
   }
 
@@ -383,15 +421,16 @@ export class Match {
     const { round, state, result } = this;
     const player = byKey(this.players, key);
     const roster = this.players.map(({ key, name, connected, alive, quit }) => ({ key, name, connected, alive, quit }));
-    const view = { id: this.id, state, deadline: this.deadline, roster, result };
+    const view = { id: this.id, state, deadline: this.deadline, roster, result,
+      variant: this.epicActive ? "epic" : "standard", roundLimit: this.roundLimit };
     if (!round) return view;
-    const visible = draftVisibleStates.includes(state) || ["FATE_VOTE", "REVEAL", "FINISHED"].includes(state);
+    const visible = draftVisibleStates.includes(state) || ["EPIC_TIE", "FATE_VOTE", "REVEAL", "FINISHED"].includes(state);
     const eventId = round.event?.id;
     const own = round.drafts.get(key);
     const assist = round.assists.get(key);
     const cleared = own && assist?.clearSeq === own.seq;
     const validation = visible && own && eventId !== 16
-      ? cleared ? "ANSWER_ASSIST_NOT_PERMITTED" : checkedAnswer(round, key, own.text).reason ?? "VALID"
+      ? this.epicActive ? "VALID" : cleared ? "ANSWER_ASSIST_NOT_PERMITTED" : checkedAnswer(round, key, own.text).reason ?? "VALID"
       : null;
     const canViewDrafts = player?.alive && draftVisibleStates.includes(state);
     const targets = canViewDrafts
@@ -413,10 +452,16 @@ export class Match {
         spin: preparing ? round.spin : null,
         announcement: state === "EVENT_ANNOUNCEMENT" ? round.announcement : null,
         eliminationAudio: state === "REVEAL" ? round.eliminationAudio : null,
-        competitors: competitorStatus(round, { preparing, accepting: visible, revealed: Boolean(showResults) }),
+        ...(this.epicActive && { epic: {
+          choices: Object.entries(round.epicChoices).map(([side, { text }]) => ({ side, text })),
+          totals: state === "EPIC_TIE" || showResults ? round.epicVote.totals : null,
+          winner: showResults ? round.epicVote.winner : null,
+          coin: round.coin ?? null,
+        } }),
+        competitors: this.epicActive ? [] : competitorStatus(round, { preparing, accepting: visible, revealed: Boolean(showResults) }),
         category: visible && round.started != null ? categoryView(round.category) : null,
         canInput: this.canInput(key), lockAt: visible && round.started != null ? this.inputDeadline(key) : null,
-        revealAt: round.revealAt, started: round.started, assistEnabled: preparing || eventId !== 16,
+        revealAt: round.revealAt, started: round.started, assistEnabled: !this.epicActive && (preparing || eventId !== 16),
         assist: assist?.answers.map(({ text }) => text) ?? null,
         own: { seq: own?.seq ?? 0, text: cleared ? "" : own?.text ?? "", validation },
         drafts: targets.map((other) => ({ key: other, text: round.drafts.get(other)?.text ?? "" })),

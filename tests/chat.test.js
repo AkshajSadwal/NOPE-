@@ -5,18 +5,20 @@ import { io as connectClient } from "socket.io-client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { makeCatalog } from "../backend/game/categories.js";
 import { defaults } from "../backend/game/settings.js";
+import * as random from "../backend/game/random.js";
 import { realtime } from "../backend/server/realtime.js";
 import { issue } from "../shared/security.js";
+import { makeClock } from "./helpers/clock.js";
 
-let server, sockets, origin;
+let server, sockets, origin, clock;
 
 beforeEach(async () => {
   vi.stubEnv("SOCKET_SECRET", "test-only-socket-secret-for-room-chat");
   sockets = [];
   const http = createServer();
-  const clock = { value: 1000, now: () => clock.value, set: () => null, clear: () => {} };
+  clock = makeClock(1000);
   server = realtime(http, {
-    clock, settings: { ...defaults, ordinaryEvents: false },
+    clock, settings: { ...defaults, epicEvents: false, ordinaryEvents: false },
     catalog: makeCatalog({ version: "test", categories: [] }), audit: () => {},
   });
   http.listen(0, "127.0.0.1");
@@ -28,7 +30,86 @@ afterEach(async () => {
   for (const { socket } of sockets ?? []) socket.disconnect();
   server?.rooms.shutdown();
   await server?.io.close();
+  vi.restoreAllMocks();
   vi.unstubAllEnvs();
+});
+
+function atMatchState(actor, state) {
+  return new Promise((resolve) => {
+    const listener = ({ room }) => {
+      if (room?.match?.state !== state) return;
+      actor.socket.off("state", listener);
+      resolve(room);
+    };
+    actor.socket.on("state", listener);
+  });
+}
+
+it.each(["public", "private"])("synchronizes the Epic reveal and suppresses chat in a %s match", async (mode) => {
+  const seed = Array.from({ length: 200 }, (_, i) => `socket-${i}`).find((value) => random.seeded(value + ":epic")() < 0.10);
+  expect(seed).toBeDefined();
+  vi.spyOn(random, "newSeed").mockReturnValue(seed);
+  const { rooms } = server;
+  const voice = { path: "/voices/demo.mp3", durationMs: 50 };
+  Object.assign(rooms.settings, { epicEvents: true, voices: new Map([["elimination-1", voice], ["elimination-2", voice]]) });
+  const [first, second, third] = await Promise.all([player("first", "First"), player("second", "Second"), player("third", "Third")]);
+  rooms.preferred.capacity = 3;
+  await join(first, mode === "private" ? { mode: "create", capacity: 3 } : { mode });
+  await join(second, { mode, code: first.room.code });
+  await join(third, { mode, code: first.room.code });
+  const room = rooms.rooms.get(first.room.id);
+  const intro = atMatchState(second, "EPIC_INTRO");
+  if (mode === "public") clock.tick(room.deadline - clock.now());
+  else expect(await first.command("start", { roomId: room.id })).toEqual({ ok: true });
+  expect((await intro).match).toMatchObject({ variant: "epic", roundLimit: 3 });
+  expect(await second.send("Blocked in Epic")).toEqual({ error: "CHAT_DISABLED" });
+  const messages = second.messages.length;
+  room.chat.publish({ id: "filtered", roomId: room.id });
+  const pick = (actor, text, seq = 1) => actor.command("draft", { roundId: room.match.round.id, seq, text });
+  const advance = async (state, actors = [first, second, third]) => {
+    const snapshots = actors.map((actor) => atMatchState(actor, state));
+    clock.tick(room.match.deadline - clock.now());
+    return Promise.all(snapshots);
+  };
+  await advance("INPUT");
+  expect(second.messages).toHaveLength(messages);
+  await Promise.all([pick(first, "A"), pick(second, "A"), pick(third, "B")]);
+  await advance("REVEAL");
+  expect(third.room.match.roster.find(({ key }) => key === third.room.me).alive).toBe(false);
+  expect(await third.send("Spectator chat")).toEqual({ error: "CHAT_DISABLED" });
+  await advance("INPUT");
+  expect(await pick(third, "A")).toEqual({ error: "INPUT_CLOSED" });
+  await Promise.all([pick(first, "A"), pick(second, "B")]);
+  const [tieA, tieB] = await advance("EPIC_TIE");
+  expect(tieA.match.round.epic).toEqual(tieB.match.round.epic);
+  expect(tieA.match.round).toMatchObject({ epic: { winner: null, totals: { A: 1, B: 1 } }, results: null, eliminationAudio: null });
+  expect(tieA.match.roster.filter(({ alive }) => alive)).toHaveLength(2);
+  clock.tick(rooms.settings.epicTieHoldMs + 10);
+  third.socket.disconnect();
+  const spectator = await player("third", "Third");
+  expect(spectator.room.now).toBeGreaterThan(tieA.match.round.epic.coin.flipAt);
+  expect(spectator.room.match.round.epic).toEqual(tieA.match.round.epic);
+  expect(spectator.room.match.round.own.text).toBe("");
+  expect(spectator.histories).toHaveLength(0);
+  const landed = await advance("REVEAL", [first, second, spectator]);
+  const winner = landed[0].match.round.epic.winner;
+  expect(["A", "B"]).toContain(winner);
+  for (const snapshot of landed) {
+    expect(snapshot.match.round.epic.winner).toBe(winner);
+    expect(snapshot.match.round.eliminationAudio).toMatchObject({ startedAt: tieA.match.round.epic.coin.landsAt });
+    expect(snapshot.match.roster.filter(({ alive }) => alive)).toHaveLength(1);
+  }
+  const afterLanding = await player("third", "Third");
+  expect(afterLanding.room.match.round.epic.winner).toBe(winner);
+  expect(room.match.round.eliminationAudio).toEqual(afterLanding.room.match.round.eliminationAudio);
+  await advance("FINISHED", [first, second, afterLanding]);
+  expect(first.room.match.round.eliminationAudio).toBeNull();
+  const history = once(first.socket, "chat:history");
+  const command = mode === "private" ? "returnLobby" : "requeue";
+  expect(await first.command(command, { roomId: room.id })).toEqual({ ok: true });
+  await history;
+  expect(first.room.chatEnabled).toBe(true);
+  expect(await first.send("Back in chat")).toEqual({ ok: true });
 });
 
 async function player(id, name, type = "guest") {

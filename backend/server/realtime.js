@@ -53,12 +53,13 @@ export function realtime(http, { clock, settings, catalog, audit }) {
       const socket = sockets.get(id);
       if (!socket) return;
       socket.emit("state", { boot, room: value });
-      const roomId = value?.id ?? null;
+      const roomId = value?.chatEnabled ? value.id : null;
       if (socket.data.chatRoom === roomId) return;
       socket.data.chatRoom = roomId;
       if (roomId) socket.emit("chat:history", { roomId, messages: rooms.rooms.get(roomId).chat.messages });
     },
     publishChat(room, message) {
+      if (!room.chatEnabled) return;
       for (const id of room.roster.keys()) {
         const socket = sockets.get(id);
         if (socket?.data.chatRoom === room.id) socket.emit("chat:message", message);
@@ -129,6 +130,7 @@ export function realtime(http, { clock, settings, catalog, audit }) {
       if (!seat?.connected || current.id !== parsed.data.roomId || !rooms.rooms.has(current.id)) {
         return ack({ error: "STALE_ROOM" });
       }
+      if (!current.chatEnabled) return ack({ error: "CHAT_DISABLED" });
       // The nickname comes from the current server-issued ticket. The public
       // sender identifier is the room seat key, never an account or guest ID.
       current.chat.append(text, { key: seat.key, name: identity.name });

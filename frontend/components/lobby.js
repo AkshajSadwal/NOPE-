@@ -67,7 +67,7 @@ export function Lobby({ room, issue, online, reduced, chat }) {
         <span className={"dot " + (connected ? "" : "gray")} /><span>{name}</span>
         {room.host === key && <em>Host</em>}{room.me === key && <em>You</em>}{!connected && <em>Reconnecting</em>}
       </li>)}</ul>
-      <AIOpponents entries={[{ status: "waiting" }]} reduced={reduced} cue={room.roster.length} />
+      <AIOpponents entries={[{ status: "waiting" }]} reduced={reduced} cue={room.roster.length} pettable />
       <button className="button secondary" onClick={() => issue("leave", inputs)} disabled={!online}><DoorOpen size={17} /> Leave lobby</button>
     </aside>
     </div>

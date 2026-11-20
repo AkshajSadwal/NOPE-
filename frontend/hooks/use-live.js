@@ -69,7 +69,7 @@ export function useLive() {
             sessionStorage.removeItem("ws-room-identity");
           }
           setRoom(room ? { ...room, socketUrl, clientTime: performance.now() } : null);
-          setChat((current) => !room ? null : current?.roomId === room.id ? current : { roomId: room.id, messages: [] });
+          setChat((current) => !room?.chatEnabled ? null : current?.roomId === room.id ? current : { roomId: room.id, messages: [] });
         });
         client.on("chat:history", ({ roomId, messages }) => {
           setChat((current) => current?.roomId === roomId ? { roomId, messages } : current);

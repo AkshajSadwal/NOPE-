@@ -5,7 +5,7 @@ import { AmbientLight, DirectionalLight, NeutralToneMapping, PerspectiveCamera, 
 import { createCharacterController } from "../lib/mascot-controller";
 import { applyCharacterPose, createMascot, FULL_FUR_COUNT, LOW_FUR_COUNT } from "../lib/mascot-model";
 import { getMascotPortrait, publishMascotPortrait } from "../lib/mascot-portrait";
-export default function RobotScene({ fallback, visible, still, mode, enteredAt, wordMs, cue }) {
+export default function RobotScene({ fallback, visible, still, mode, enteredAt, wordMs, cue, theme }) {
   const surface = useRef(null);
   const controls = useRef(null);
   const settings = useRef({ visible, still, mode, enteredAt, wordMs, cue });
@@ -39,8 +39,8 @@ export default function RobotScene({ fallback, visible, still, mode, enteredAt, 
       light.position.set(x, y, z);
       scene.add(light);
     }
-    const mascot = createMascot(scene);
-    if (!getMascotPortrait()) {
+    const mascot = createMascot(scene, theme);
+    if (theme !== "epic" && !getMascotPortrait()) {
       camera.aspect = 1.25; camera.updateProjectionMatrix();
       renderer.setSize(180, 144, false);
       applyCharacterPose(mascot, createCharacterController().sample({ still: true }, 0), 0, true);
@@ -62,7 +62,11 @@ export default function RobotScene({ fallback, visible, still, mode, enteredAt, 
       frame = 0;
       const config = settings.current;
       if (!canDraw || !config.visible || document.hidden) return;
-      if (config.cue !== lastCue) { controller.react("HAPPY", now); lastCue = config.cue; }
+      if (config.cue !== lastCue) {
+        const joined = typeof config.cue === "number" && typeof lastCue === "number" && config.cue > lastCue;
+        controller.react(joined ? "GREETING" : "CURIOUS", now);
+        lastCue = config.cue;
+      }
       const pose = controller.sample(config, now);
       applyCharacterPose(mascot, pose, now, config.still);
       canvas.style.opacity = String(pose.opacity);
@@ -118,12 +122,12 @@ export default function RobotScene({ fallback, visible, still, mode, enteredAt, 
       renderer.forceContextLoss();
       canvas.remove();
     };
-  }, [failed]);
+  }, [failed, theme]);
 
   useEffect(() => {
     settings.current = { visible, still, mode, enteredAt, wordMs, cue };
     controls.current?.refresh();
   }, [visible, still, mode, enteredAt, wordMs, cue]);
 
-  return failed ? fallback : <div ref={surface} className="robot-surface" />;
+  return failed ? fallback : <span ref={surface} className="robot-surface" />;
 }

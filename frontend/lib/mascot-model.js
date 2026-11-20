@@ -2,7 +2,7 @@ import {
   BufferGeometry, Color, DataTexture, DoubleSide, Float32BufferAttribute, Group,
   InstancedBufferAttribute, InstancedBufferGeometry, LinearFilter, Mesh,
   MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, RedFormat,
-  RepeatWrapping, SphereGeometry, Vector3,
+  QuadraticBezierCurve3, RepeatWrapping, SphereGeometry, TubeGeometry, Vector3,
 } from "three";
 import { seededRandom } from "./mascot-controller";
 
@@ -101,16 +101,18 @@ function velvetTexture() {
   return texture;
 }
 
-export function createMascot(scene) {
+export function createMascot(scene, theme = "standard") {
+  const epic = theme === "epic";
+  const furColor = epic ? "#32313b" : "#ffffff";
   const group = new Group(); scene.add(group);
   const coat = velvetTexture(), geometry = pebbleGeometry();
   const body = new Mesh(geometry, new MeshPhysicalMaterial({
-    color: "#ffffff", roughness: 1, metalness: 0, bumpMap: coat, bumpScale: 0.016,
-    sheen: 0.8, sheenRoughness: 1, sheenColor: new Color("#f4f7ff"),
+    color: furColor, roughness: 1, metalness: 0, bumpMap: coat, bumpScale: 0.016,
+    sheen: epic ? 0.24 : 0.8, sheenRoughness: 1, sheenColor: new Color(epic ? "#786779" : "#f4f7ff"),
   }));
   group.add(body);
   const sway = { value: 0 };
-  const furMaterial = new MeshStandardMaterial({ color: "#ffffff", roughness: 1, side: DoubleSide, vertexColors: true });
+  const furMaterial = new MeshStandardMaterial({ color: furColor, roughness: 1, side: DoubleSide, vertexColors: true });
   furMaterial.onBeforeCompile = (shader) => {
     shader.uniforms.coatTime = sway;
     shader.vertexShader = `attribute vec3 strandRoot, strandNormal, strandTangent;
@@ -129,8 +131,9 @@ export function createMascot(scene) {
   fur.frustumCulled = false; group.add(fur);
   const shape = new SphereGeometry(1, 24, 18);
   const ink = new MeshPhysicalMaterial({ color: "#171525", roughness: 0.2, clearcoat: 0.75, clearcoatRoughness: 0.18 });
-  const socket = new MeshStandardMaterial({ color: "#bcc0ce", roughness: 1 });
-  const glint = new MeshBasicMaterial({ color: "#ffffff" });
+  const socket = new MeshStandardMaterial({ color: epic ? "#291723" : "#bcc0ce", roughness: 1 });
+  const glint = new MeshBasicMaterial({ color: epic ? "#ffabbc" : "#ffffff" });
+  const iris = epic ? new MeshStandardMaterial({ color: "#a81039", emissive: "#ba1040", emissiveIntensity: 0.55, roughness: 0.28 }) : ink;
   const face = new Group(); group.add(face);
   const eyes = [];
   const detail = (parent, material, position, scale) => {
@@ -139,21 +142,35 @@ export function createMascot(scene) {
   for (const x of [-0.26, 0.26]) {
     const eye = new Group(); eye.position.set(x, -0.04, x > 0 ? 0.638 : 0.615); face.add(eye);
     detail(eye, socket, [0, 0, -0.024], [0.12, 0.147, 0.035]);
-    detail(eye, ink, [0, 0, 0], [0.103, 0.129, 0.049]);
+    detail(eye, iris, [0, 0, 0], [0.103, 0.129, 0.049]);
     detail(eye, glint, [-0.024, 0.039, 0.043], [0.018, 0.023, 0.007]);
     detail(eye, glint, [0.024, -0.033, 0.046], [0.007, 0.009, 0.004]);
     eyes.push(eye);
+    if (epic) {
+      const brow = detail(face, ink, [x, 0.056, eye.position.z + 0.039], [0.15, 0.032, 0.041]);
+      brow.rotation.z = Math.sign(x) * 0.35;
+    }
   }
   const mouth = detail(face, ink, [0, -0.275, 0.672], [0.041, 0.018, 0.019]);
-  return { group, face, eyes, mouth, coat, fur, sway };
+  const smileArc = new QuadraticBezierCurve3(
+    new Vector3(-0.075, -0.235, 0.644), new Vector3(0, -0.335, 0.69), new Vector3(0.075, -0.235, 0.644),
+  );
+  const smile = new Mesh(new TubeGeometry(smileArc, 12, 0.012, 6, false), ink);
+  smile.visible = false;
+  face.add(smile);
+  return { group, face, eyes, mouth, smile, coat, fur, sway };
 }
 
 export function applyCharacterPose(robot, pose, now, still) {
-  const { group, eyes, face, mouth } = robot;
+  const { group, eyes, face, mouth, smile } = robot;
   group.position.set(pose.x, pose.y, 0); group.rotation.set(pose.rx, pose.ry, pose.rz);
   group.scale.set(1.17 * pose.scale / Math.sqrt(pose.stretch), 1.17 * pose.scale * pose.stretch, 1.17 * pose.scale);
   face.position.set(pose.gazeX, pose.gazeY, 0);
-  eyes.forEach((eye, index) => { eye.scale.set(pose.eyeX, pose.eyeY, 1); eye.rotation.z = (index ? -1 : 1) * pose.eyeTilt; });
+  eyes.forEach((eye, index) => {
+    eye.scale.set(pose.eyeX, pose.eyeY * (index === 0 ? 1 - 0.9 * pose.wink : 1), 1);
+    eye.rotation.z = (index ? -1 : 1) * pose.eyeTilt;
+  });
   mouth.visible = pose.mouth > 0.05; mouth.scale.y = 0.008 + pose.mouth * 0.032;
+  smile.visible = pose.smile >= 0.5;
   robot.sway.value = still ? 0 : now / 1000;
 }

@@ -9,6 +9,7 @@ import { AIOpponents } from "./ai-roster";
 import { Robot, RobotAvatar } from "./robot";
 import { RoundPresentation } from "./round-presentation";
 import { RoomChat } from "./room-chat";
+import { EpicChoices, EpicReveal } from "./epic-round";
 import { useAnnouncementAudio } from "../hooks/use-announcement-audio";
 import { MAX_ANSWER_LENGTH } from "../../shared/answers";
 
@@ -112,7 +113,7 @@ function Reveal({ round, name }) {
   return <>
     <div className="result-list">
       {round.ai.map((answer, i) => <div className="result-row ai-row" key={"ai-" + i}>
-        <RobotAvatar mode={round.competitors[i]?.reaction === "success" ? "CELEBRATING" : "SAD"} /> <strong>{i === 0 ? "AI opponent" : "Second AI"}</strong><span>{answer}</span>
+        <RobotAvatar mode={round.competitors[i]?.reaction === "success" ? "CELEBRATING" : "SAD"} /> <strong>{i === 0 ? "Fu" : "Second AI"}</strong><span>{answer}</span>
         <small>{round.competitors[i]?.status === "copied" ? "Copied a player’s answer" : "AI pick"}</small>
       </div>)}
       {round.results.map(({ key, answer, reason, saved, aiMatch, humanMatches }) => <div className="result-row" key={key}>
@@ -133,6 +134,8 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
   const [returning, setReturning] = useState(false);
   const { match } = room;
   const { round, state, roster, result } = match;
+  const epic = match.variant === "epic";
+  const epicIntro = state === "EPIC_INTRO";
   const me = roster.find(({ key }) => key === room.me);
   const name = (key) => roster.find((person) => person.key === key)?.name ?? "Player";
   const survivors = roster.filter(({ alive }) => alive).length;
@@ -153,12 +156,23 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
   return <div className="game-layout">
     <section className="panel room-main arena-main">
       <div className="arena-top">
-        <div className="section-label"><Activity size={16} /> {round ? "Round " + round.number : "Match"} {round && <span className={"phase " + round.phase}>{round.phase}</span>}</div>
+        <div className="section-label"><Activity size={16} /> {epic ? `Epic · Round ${round?.number ?? 1} of ${match.roundLimit}` : round ? "Round " + round.number : "Match"}
+          {!epic && round && <span className={"phase " + round.phase}>{round.phase}</span>}</div>
         {!me?.alive && !result && <span className="spectator"><Eye size={16} /> Spectating</span>}
       </div>
+      {epic && <div className={"epic-host" + (epicIntro ? " epic-intro" : "")}>
+        <Robot theme="epic" className="epic-mascot" reduced={reduced}
+          mode={audio.speaking ? "SPEAKING" : scoring ? "HAPPY" : state === "EPIC_TIE" ? "CURIOUS" : "idle"} />
+        {epicIntro && <div role="status"><h1>Epic Mode</h1>
+          <p>Pick what you think most players will choose. The majority survives. A tie goes to a coin flip. You have 15 seconds. Chat is off.</p>
+        </div>}
+        {audio.canResume && <button type="button" className="button secondary" onClick={audio.resume}>Play announcement</button>}
+      </div>}
       {presenting && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, audio, chat }} />}
       {["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"].includes(state) && <Special key={round.id + state} {...{ room, match, name, online, issue }} />}
-      {playable.includes(state) && round.category && <>
+      {epic && state === "INPUT" && <EpicChoices key={round.id + ":" + connection} {...{ round, room, online, issue }} alive={me?.alive} />}
+      {epic && round?.epic?.totals && <EpicReveal key={round.id} {...{ round, room, reduced }} />}
+      {!epic && playable.includes(state) && round.category && <>
         {round.event?.notice && dismissedNotice !== round.id && <div className="notice" role="status">
           <span>{round.event.notice}</span>
           <button className="icon-button" onClick={() => setDismissedNotice(round.id)} aria-label="Dismiss category vote result"><X size={16} /></button>
@@ -182,19 +196,19 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
         {result ? <div className="terminal">
           <Trophy size={32} className="accent" />
           <h1>{result.kind === "WIN" ? result.keys.includes(room.me) ? "You survived." : name(result.keys[0]) + " wins." :
-            result.kind === "DRAW" ? "Shared draw." : "Match ended early."}</h1>
-          <p className="muted">{result.kind === "DRAW" ? result.keys.map(name).join(", ") :
-            result.kind === "VOID" ? reasons[result.reason] ?? "This match was voided." : "Last human standing"}</p>
+            result.kind === "DRAW" ? result.reason === "EPIC_NO_SURVIVORS" ? "No winner." : "Shared draw." : "Match ended early."}</h1>
+          {result.reason !== "EPIC_NO_SURVIVORS" && <p className="muted">{result.kind === "DRAW" ? result.keys.map(name).join(", ") :
+            result.kind === "VOID" ? reasons[result.reason] ?? "This match was voided." : "Last human standing"}</p>}
           <div className="room-actions">
             <button className="button primary" onClick={returnToPlay} disabled={!online || returning}>
               {room.mode === "private" ? "Return to lobby" : "Queue again"}
             </button>
           </div>
         </div> : <>
-          <h1>Answers revealed</h1><p className="muted">{round.category.title} · {survivors} surviving {survivors === 1 ? "player" : "players"}</p>
-          <Timer room={room} deadline={match.deadline} caption={survivors <= 1 ? "Results in" : "Next round in"} />
+          {!epic && <><h1>Answers revealed</h1><p className="muted">{round.category.title} · {survivors} surviving {survivors === 1 ? "player" : "players"}</p></>}
+          <Timer room={room} deadline={match.deadline} caption={survivors <= 1 || (epic && round.number === match.roundLimit) ? "Results in" : "Next round in"} />
         </>}
-        {round?.eliminationAudio && <div className="reveal-voice">
+        {!epic && round?.eliminationAudio && <div className="reveal-voice">
           <Robot className="roster-robot" mode={audio.speaking ? "SPEAKING" : "HAPPY"} reduced={reduced} />
           {audio.canResume && <button type="button" className="button secondary" onClick={audio.resume}>Play announcement</button>}
         </div>}
@@ -203,14 +217,14 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
       {!presenting && <EventCard event={round?.event} name={name} />}
     </section>
     <div className="game-rail">
-    {!presenting && <RoomChat chat={chat} />}
+    {!epic && !presenting && <RoomChat chat={chat} />}
     <aside className="panel roster">
       <div className="section-label"><Users size={16} /> Survivors <b>{survivors}/{roster.length}</b></div>
       <ul>{roster.map(({ key, name: label, connected, alive, quit }) => <li key={key} className={alive ? "" : "eliminated"}>
         {alive ? <Shield size={15} className="accent" /> : <LockKeyhole size={15} />} <span>{label}</span>
         {room.me === key && <em>You</em>}{!connected && alive && <em>Offline</em>}{quit && <em>Left</em>}
       </li>)}</ul>
-      {round && <AIOpponents key={round.id} entries={round.competitors} reduced={reduced} showRobot={!presenting && !round.eliminationAudio}
+      {!epic && round && <AIOpponents key={round.id} entries={round.competitors} reduced={reduced} showRobot={!presenting && !round.eliminationAudio}
         phase={state} multipleCollisions={(round.results?.filter((row) => row.humanMatches > 0).length ?? 0) > 1} />}
       <button className="button secondary" onClick={leave} disabled={!online || returning}>
         <DoorOpen size={17} /> {result ? (room.mode === "private" ? "Leave room" : "Back to home") : "Leave match"}

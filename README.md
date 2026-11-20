@@ -22,7 +22,7 @@ Open [the game](http://localhost:3000). The standalone Socket.IO service uses [p
 | `npm.cmd run lint` | Source lint |
 | `npm.cmd run test:smoke` | Live authentication, Socket.IO and gameplay checks |
 
-For the smoke test, start both services with `ORDINARY_EVENTS=0` and then run the test in a second terminal. Set `SMOKE_URL` if the frontend uses a different origin. Use a disposable PostgreSQL database if verifying accounts because the test creates an account and match records.
+For the smoke test, start both services with `ORDINARY_EVENTS=0` and `EPIC_EVENTS=0`, then run the test in a second terminal. Set `SMOKE_URL` if the frontend uses a different origin. Use a disposable PostgreSQL database if verifying accounts because the test creates an account and match records.
 
 ## Project layout
 
@@ -83,4 +83,8 @@ By default the backend combines all JSON files in `backend/data/categories/` at 
 
 Keep `backend/data/voices/` in the backend deploy and forward `/voices/*` through the public backend origin configured as `SOCKET_ORIGIN`. Browsers that block announcement autoplay show a **Play announcement** button during the clip's playback window.
 
-Epic effects await their definitions. [Decisions](DECISIONS.md)
+### Epic Mode
+
+Each public or private match has a 10% chance of becoming Epic when its roster locks. Set `EPIC_EVENTS=0` on the backend to disable it. Epic starts with a rules briefing from the charcoal-and-crimson mascot. Each round gives all players the same two valid options and 15 seconds to choose in secret. The larger side survives. A nonzero tie triggers one server-selected coin flip for the whole room. An unanswered round with no valid votes ends with no winner.
+
+Epic schedules one round per starting player. It ends early when one or zero players survive. If several players survive the last scheduled round, they share the result. Chat, ordinary events, Answer Assist, and the AI opponent are disabled during Epic. [Decisions](DECISIONS.md)

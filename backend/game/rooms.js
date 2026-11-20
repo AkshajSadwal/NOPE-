@@ -29,6 +29,7 @@ export class Lobby {
   get yes() { return [...this.roster.values()].filter((seat) => seat.yes).length; }
   get accepting() { return !this.match && this.size < this.capacity; }
   get countDown() { return countdownStates.includes(this.status); }
+  get chatEnabled() { return !this.match?.epicActive; }
 
   transition(status, duration, reason) {
     this.clock.clear(this.timer);
@@ -98,8 +99,8 @@ export class Lobby {
     if (!seat) return;
     this.clock.clear(seat.disconnectTimer);
     this.roster.delete(id);
-    if (this.roster.size) this.chat.append(seat.name + (this.match ? " left the match." : " left the lobby."));
-    else this.chat.clear();
+    if (!this.roster.size) this.chat.clear();
+    else if (this.chatEnabled) this.chat.append(seat.name + (this.match ? " left the match." : " left the lobby."));
     if (this.match) this.match.forfeit(seat.key);
     else {
       if (seat.key === this.host) this.host = [...this.roster.values()].find(({ connected }) => connected)?.key ??
@@ -167,7 +168,7 @@ export class Lobby {
       host: this.host, now: this.clock.now(), state: this.status, deadline: this.deadline, generation: this.generation,
       youVoted: seat.yes, yes: this.yes, needed: threshold(this.size),
       roster: [...this.roster.values()].map(({ key, name, connected }) => ({ key, name, connected })),
-      match: this.match?.view(seat.key) ?? null };
+      match: this.match?.view(seat.key) ?? null, chatEnabled: this.chatEnabled };
   }
 }
 
@@ -318,7 +319,7 @@ export class Rooms {
       notify: () => this.changed(room),
     });
     for (const seat of room.roster.values()) this.clock.clear(seat.disconnectTimer);
-    room.chat.append("The match has begun.");
+    if (room.chatEnabled) room.chat.append("The match has begun.");
     this.rebalance();
     try { room.match.start(); }
     catch (error) {

@@ -8,32 +8,12 @@ import { announcementTimeline, spinTimeline } from "../backend/game/presentation
 import { defaults } from "../backend/game/settings.js";
 import { loadVoices } from "../backend/server/voices.js";
 import { visibleDescription, WHEEL_SEGMENTS, wheelAngle, wheelPopup } from "../frontend/lib/round-presentation.js";
+import { makeClock } from "./helpers/clock.js";
 
 const identities = Array.from({ length: 24 }, (_, i) => ({ id: String(i), key: "p" + i, name: "Player " + i, type: "guest", connected: true }));
-const settings = { ...defaults, ordinaryEvents: false, revealMs: 1000, specialMs: 800,
+const settings = { ...defaults, epicEvents: false, ordinaryEvents: false, revealMs: 1000, specialMs: 800,
   wheelOpenMs: 10, wheelAnticipationMs: 15, spinMs: 100, wheelResultMs: 20, wheelCloseMs: 10 };
 const catalog = makeCatalog(source);
-
-function makeClock() {
-  let now = 10_000;
-  const timers = new Set();
-  return {
-    now: () => now,
-    set(callback, delay) { const timer = { callback, due: now + delay }; timers.add(timer); return timer; },
-    clear(timer) { timers.delete(timer); },
-    tick(ms) {
-      const until = now + ms;
-      for (;;) {
-        const next = [...timers].sort((a, b) => a.due - b.due)[0];
-        if (!next || next.due > until) break;
-        timers.delete(next);
-        now = next.due;
-        next.callback();
-      }
-      now = until;
-    },
-  };
-}
 
 function game(event, players = 2, configure = () => {}, customCatalog = catalog, autoAdvance = true) {
   const clock = makeClock();
