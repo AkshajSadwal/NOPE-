@@ -19,7 +19,8 @@ function game(event, players = 2, configure = () => {}, customCatalog = catalog,
   const clock = makeClock();
   const notes = [];
   const match = new Match({ id: "match", mode: "private", capacity: players, players: identities.slice(0, players),
-    catalog: customCatalog, settings, clock, audit: (action, data) => notes.push({ action, data }), notify: () => {},
+    catalog: customCatalog, settings: event ? { ...settings, ordinaryEvents: true } : settings,
+    clock, audit: (action, data) => notes.push({ action, data }), notify: () => {},
     seed: "deterministic", forcedEvent: event });
   configure(match);
   match.start();
@@ -58,7 +59,7 @@ describe("categories and progression", () => {
 it("sequences the event voice, normal input and one shared elimination voice on the server clock", () => {
   const voices = loadVoices(events);
   const { match, clock, expire } = game(13, 2, (match) => {
-    match.settings = { ...settings, voices };
+    match.settings = { ...match.settings, voices };
   }, catalog, false);
   expire();
   const intro = match.view("p0").round.announcement.audio;

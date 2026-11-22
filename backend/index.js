@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import { loadEnvironment, requireSecret } from "../shared/environment.js";
 import { loadVoices } from "./server/voices.js";
+import { database } from "../shared/db.js";
+import { loadGameConfig } from "../shared/game-config.js";
 
 loadEnvironment();
 requireSecret("SOCKET_SECRET");
@@ -30,7 +32,9 @@ const clock = {
   set: (fn, ms) => setTimeout(fn, ms),
   clear: (timer) => clearTimeout(timer),
 };
-const { rooms, io } = realtime(http, { clock, settings: { ...defaults, voices }, catalog, audit: log.audit });
+const db = database();
+const { rooms, io } = realtime(http, { clock, settings: { ...defaults, voices }, catalog, audit: log.audit,
+  readConfig: db ? () => loadGameConfig(db) : undefined });
 http.on("error", (error) => {
   console.error("Backend listener failed", error.code ?? error.name);
   process.exit(1);

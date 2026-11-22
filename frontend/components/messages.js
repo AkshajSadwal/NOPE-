@@ -3,6 +3,8 @@ export const errors = {
   ROOM_CLOSED: "That room is full or its match already started.",
   ALREADY_IN_ROOM: "Leave your current room before joining another invite.",
   MATCH_NOT_FINISHED: "Wait for the match results before returning to a lobby.",
+  MATCH_STARTING: "The match is already starting.",
+  CONFIG_UNAVAILABLE: "Game settings are temporarily unavailable. Try again shortly.",
   PRIVATE_ROOM_ONLY: "Only private matches return to their original lobby.",
   PUBLIC_ROOM_ONLY: "Only finished public matches can queue again.",
   SERVER_BUSY: "All rooms are busy. Try again in a moment.",

@@ -84,7 +84,7 @@ const { handlers, auth } = NextAuth(() => {
   };
 });
 
-export { handlers };
+export { auth, handlers };
 
 export function withSession(handler) {
   // Auth.js returns a promise for the wrapper when using lazy configuration.

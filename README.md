@@ -22,7 +22,7 @@ Open [the game](http://localhost:3000). The standalone Socket.IO service uses [p
 | `npm.cmd run lint` | Source lint |
 | `npm.cmd run test:smoke` | Live authentication, Socket.IO and gameplay checks |
 
-For the smoke test, start both services with `ORDINARY_EVENTS=0` and `EPIC_EVENTS=0`, then run the test in a second terminal. Set `SMOKE_URL` if the frontend uses a different origin. Use a disposable PostgreSQL database if verifying accounts because the test creates an account and match records.
+For the smoke test, start both services with `ORDINARY_EVENTS=0` and `EPIC_EVENTS=0`, then run the test in a second terminal. Set `SMOKE_URL` if the frontend uses a different origin. Use a fresh disposable PostgreSQL database if verifying accounts because the test creates an account and match records. A fresh database initializes match configuration from those environment defaults.
 
 ## Project layout
 
@@ -85,6 +85,14 @@ Keep `backend/data/voices/` in the backend deploy and forward `/voices/*` throug
 
 ### Epic Mode
 
-Each public or private match has a 10% chance of becoming Epic when its roster locks. Set `EPIC_EVENTS=0` on the backend to disable it. Epic starts with a rules briefing from the charcoal-and-crimson mascot. Each round gives all players the same two valid options and 15 seconds to choose in secret. The larger side survives. A nonzero tie triggers one server-selected coin flip for the whole room. An unanswered round with no valid votes ends with no winner.
+Each public or private match has a 10% chance of becoming Epic when its roster locks and Epic Mode is enabled. Epic starts with a rules briefing from the charcoal-and-crimson mascot. Each round gives all players the same two valid options and 15 seconds to choose in secret. The larger side survives. A nonzero tie triggers one server-selected coin flip for the whole room. An unanswered round with no valid votes ends with no winner.
 
 Epic schedules one round per starting player. It ends early when one or zero players survive. If several players survive the last scheduled round, they share the result. Chat, ordinary events, Answer Assist, and the AI opponent are disabled during Epic. [Decisions](DECISIONS.md)
+
+### Live game configuration
+
+After applying the Prisma migrations, sign in with the authorized verified Google account and open `/admin`. Save changes to choose TYPE or SELECT for standard matches, turn ordinary or Epic events on or off, enable individual events, or force one enabled ordinary event for testing. The forced event runs at the first feasible round of each new standard match. When it activates, normal scheduling resumes for that match.
+
+SELECT offers the category's canonical answers and keeps the last choice accepted before the deadline. Trust Issues temporarily requires typing, with no answer list, validation feedback, or Answer Assist during input. Epic uses its separate two-choice vote.
+
+PostgreSQL stores the singleton configuration and the audit history. At first use and on **Restore defaults**, `ORDINARY_EVENTS` and `EPIC_EVENTS` supply the two global default switches. The other defaults are TYPE, all ordinary events enabled individually, and no forced event. Both processes should use the same bootstrap environment. Once initialized, the saved row takes precedence. At roster lock the backend reads the latest committed version and freezes it for that match. If a configured database cannot be read, new matches wait for a successful retry. Guest-only operation without `DATABASE_URL` uses the environment defaults and TYPE. [VM update procedure](deploy/README.md#update-an-existing-vm-for-live-configuration)

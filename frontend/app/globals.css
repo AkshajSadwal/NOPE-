@@ -14,6 +14,12 @@
   --display: "Archivo Black", "Arial Black", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+.answer-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .55rem;
+  max-height: min(48vh, 26rem); overflow: auto; padding: .35rem; scrollbar-gutter: stable; }
+.answer-options .button { min-width: 0; overflow-wrap: anywhere; text-align: center; }
+.answer-options .button[aria-pressed="true"] { background: #324925; border-color: var(--lime); color: var(--lime); }
+.answer-options .button:focus-visible { outline-offset: 1px; }
+.answer-selection-status { min-height: 1.55em; color: var(--muted); }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--fg); font: 400 15px/1.55 "Inter", "Segoe UI", system-ui, sans-serif; }
 button, input, select { font: inherit; }
 button:not(:disabled) { cursor: pointer; }

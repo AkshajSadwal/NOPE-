@@ -107,3 +107,27 @@ Allow the restore database through the loopback authentication rules if restrict
 3. Put the client ID and secret in `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` in `/etc/nope/nope.env`. Run `sudo systemctl restart nope-frontend`, then test Google sign-in with a permitted account. The Google account is keyed by its stable subject and gets its own game account.
 
 [Google OAuth web server documentation](https://developers.google.com/identity/protocols/oauth2/web-server) · [Auth.js Google provider](https://authjs.dev/getting-started/providers/google)
+
+## Update an existing VM for live configuration
+
+1. Check the installed release and service paths before any change. Run `git -C /opt/nope rev-parse HEAD`, `git -C /opt/nope status --short`, and `systemctl show nope-backend nope-frontend -p WorkingDirectory -p FragmentPath`. Compare the installed commit and service layout with the reviewed release. Resolve any local modifications before proceeding.
+2. Back up PostgreSQL using the procedure above and verify the dump with `pg_restore --list`. Schedule a maintenance window and let active matches finish. The backend holds active matches in memory.
+3. Stop the two app units with `sudo systemctl stop nope-frontend nope-backend`. Install the reviewed release in `/opt/nope` and keep the existing `/etc/nope/nope.env`. Run the following as the service user.
+
+```sh
+sudo -u nope -H sh -ec '
+  cd /opt/nope
+  set -a
+  . /etc/nope/nope.env
+  set +a
+  npm ci --include=dev
+  npm run db:migrate
+  npm exec -- prisma migrate status --schema backend/prisma/schema.prisma
+  npm run build
+'
+```
+
+4. Confirm `20261122000000_game_config` is applied. It adds `AnswerMode`, the singleton `GameConfig` table, and the versioned `GameConfigChange` audit table. Existing game and account records are preserved. Start both units with `sudo systemctl start nope-backend nope-frontend`. Check `curl -fsS https://your-domain.example/health` and the two service logs. The existing Caddy routing sends `/admin` and `/api/admin/*` to Next.js.
+5. Sign in using the authorized verified Google account. Open `/admin`, save a change, and start a new private match to verify the saved behavior. Verify access with an ordinary account and check that the admin link is absent. Clear any testing override when done. Repeat with the previous setting if needed and observe the configuration version advancing on each save.
+
+Both services must share the same PostgreSQL database. The environment supplies initial and reset defaults, and PostgreSQL supplies the live values. A successful save commits the version and audit row together. Match creation reads from the database on each roster lock. Later configuration changes take effect through `/admin` without a service restart.

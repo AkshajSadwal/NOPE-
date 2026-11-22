@@ -1,0 +1,106 @@
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { adminIdentity } from "../frontend/server/admin-identity.js";
+import { configDefaults, loadGameConfig, saveGameConfig } from "../shared/game-config.js";
+
+const context = vi.hoisted(() => ({ db: null, session: null }));
+vi.mock("../shared/db.js", () => ({ database: () => context.db }));
+vi.mock("../frontend/server/auth.js", () => ({ withSession: (handler) => (request) => handler(Object.assign(request, { auth: context.session })) }));
+import { adminRoute } from "../frontend/server/admin.js";
+
+const googleSession = { user: { id: "admin-user", kind: "google" } };
+const google = { userId: "admin-user", verified: true, email: " admin@example.invalid " };
+
+// Each client can be recreated while sharing the same test database state.
+function clients() {
+  let record;
+  const changes = [];
+  return () => {
+    const db = {
+      user: { findUnique: vi.fn(async () => ({ id: "admin-user", google })) },
+      gameConfig: {
+        findUnique: async () => structuredClone(record),
+        findUniqueOrThrow: async () => structuredClone(record),
+        createMany: async ({ data }) => { record ??= { ...structuredClone(data), version: 1, updatedBy: null }; },
+        updateMany: async ({ where, data }) => {
+          if (record.version !== where.version) return { count: 0 };
+          record = { ...record, ...structuredClone(data), version: record.version + data.version.increment };
+          return { count: 1 };
+        },
+      },
+      gameConfigChange: {
+        create: async ({ data }) => { changes.push(structuredClone(data)); },
+        findMany: async () => [...changes].reverse(),
+      },
+      $transaction: async (operation) => operation(db),
+    };
+    return db;
+  };
+}
+
+beforeEach(() => { context.db = clients()(); context.session = googleSession; });
+afterEach(() => vi.unstubAllEnvs());
+
+it.each([
+  { session: googleSession, account: google, expected: "admin-user" },
+  { session: googleSession, account: { ...google, email: "someone@example.org" }, expected: null },
+  { session: null, account: google, expected: null },
+  { session: { user: { ...googleSession.user, kind: "credentials", email: google.email, isAdmin: true } }, account: google, expected: null },
+  { session: googleSession, account: { ...google, verified: false }, expected: null },
+  { session: googleSession, account: { ...google, userId: "other-user" }, expected: null },
+  { session: googleSession, account: null, expected: null },
+])("authorizes only the verified Google database identity ($#)", async ({ session, account, expected }) => {
+  context.db.user.findUnique.mockResolvedValue({ id: "admin-user", google: account });
+  expect(await adminIdentity(session, context.db)).toBe(expected);
+  context.db.user.findUnique.mockResolvedValue(null);
+  expect(await adminIdentity(session, context.db)).toBeNull();
+});
+
+function put(payload, origin = "https://nope.example") {
+  return adminRoute("save")(new Request("https://nope.example/api/admin/config", {
+    method: "PUT", headers: { Host: "nope.example", Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }));
+}
+
+it("rejects unauthorized, cross-origin, oversized, and invalid admin writes", async () => {
+  const values = { ...configDefaults(), version: 1, answerMode: "SELECT" };
+  context.session = { user: { id: "admin-user", kind: "credentials" } };
+  expect((await put(values)).status).toBe(403);
+  context.session = null;
+  expect((await put({ ...values, role: "admin", email: google.email })).status).toBe(401);
+  context.session = googleSession;
+  expect((await put(values, "https://other.example")).status).toBe(403);
+  for (const invalid of [{ answerMode: "EPIC" }, { isAdmin: true }, { enabledEventIds: [1, 1] }, { enabledEventIds: [23] },
+    { enabledEventIds: [], forcedEventId: 16 }, { ordinaryEvents: false, forcedEventId: 16 }, { extra: "a".repeat(4096) }]) {
+    expect((await put({ ...values, ...invalid })).status).toBe(400);
+  }
+  expect(await context.db.gameConfig.findUnique()).toBeUndefined();
+});
+
+it("saves atomically, rejects conflicting versions, and audits reset", async () => {
+  const freshClient = clients();
+  context.db = freshClient();
+  vi.stubEnv("ORDINARY_EVENTS", "0");
+  vi.stubEnv("EPIC_EVENTS", "0");
+  const first = await loadGameConfig(context.db);
+  expect(first).toMatchObject({ version: 1, answerMode: "TYPE", ordinaryEvents: false, epicEvents: false });
+  expect(first.enabledEventIds).toHaveLength(22);
+  const values = { ...configDefaults(), answerMode: "SELECT" };
+  const writes = await Promise.all([put({ ...values, version: 1 }), put({ ...values, version: 1 })]);
+  expect(writes.map(({ status }) => status).sort()).toEqual([200, 409]);
+  expect(writes[0].headers.get("cache-control")).toBe("no-store");
+  vi.stubEnv("EPIC_EVENTS", "1");
+  const reader = freshClient();
+  expect(await loadGameConfig(reader)).toMatchObject({ version: 2, answerMode: "SELECT", epicEvents: false, updatedBy: "admin-user" });
+  const response = await adminRoute("reset")(new Request("https://nope.example/api/admin/reset", {
+    method: "POST", headers: { Host: "nope.example", Origin: "https://nope.example", "Content-Type": "application/json" },
+    body: '{"version":2}',
+  }));
+  expect(response.status).toBe(200);
+  expect(await loadGameConfig(reader)).toMatchObject({ version: 3, answerMode: "TYPE", epicEvents: true });
+  expect(await reader.gameConfigChange.findMany()).toMatchObject([
+    { version: 3, previousVersion: 2, adminId: "admin-user", changes: { answerMode: { before: "SELECT", after: "TYPE" } } },
+    { version: 2, previousVersion: 1, adminId: "admin-user", changes: { answerMode: { before: "TYPE", after: "SELECT" } } },
+  ]);
+  expect(await saveGameConfig(reader, 1, values, "admin-user")).toBeNull();
+});

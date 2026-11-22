@@ -21,7 +21,7 @@ export async function createAudit() {
   async function write(kind, data) {
     if (!db) {
       const day = new Date().toISOString().slice(0, 10);
-      const payload = kind === "match:end" ? { id: data.id, ended: data.ended, result: data.result } : data;
+      const payload = kind === "match:end" ? { id: data.id, ended: data.ended, result: data.result, forcedEvent: data.forcedEvent } : data;
       return appendFile(path + "/" + day + ".jsonl", JSON.stringify({ kind, data: payload }) + "\n", { mode: 0o600 });
     }
     if (kind === "lobby") {
@@ -42,7 +42,8 @@ export async function createAudit() {
         const match = await tx.match.findUnique({ where: { id: data.id } });
         if (match?.status !== "RUNNING") return;
         await tx.match.update({ where: { id: data.id }, data: {
-          status: data.result.kind, endedAt: new Date(data.ended), meta: { ...match.meta, result: data.result },
+          status: data.result.kind, endedAt: new Date(data.ended),
+          meta: { ...match.meta, result: data.result, forcedEvent: data.forcedEvent },
         } });
         if (data.stats.length) await tx.playerResult.createMany({
           data: data.stats.map(({ account, result }) => ({ matchId: data.id, userId: account, result })),

@@ -30,7 +30,7 @@ const commands = {
   ballot: round.extend({ stage: z.enum(["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"]), value: z.union([z.int(), id]) }),
 };
 
-export function realtime(http, { clock, settings, catalog, audit }) {
+export function realtime(http, { clock, settings, catalog, audit, readConfig }) {
   const boot = randomUUID();
   const addresses = limiter();
   const rates = limiter();
@@ -48,7 +48,7 @@ export function realtime(http, { clock, settings, catalog, audit }) {
     },
   });
   const rooms = new Rooms({
-    clock, settings, catalog, audit,
+    clock, settings, catalog, audit, readConfig,
     publish(id, value) {
       const socket = sockets.get(id);
       if (!socket) return;
@@ -137,7 +137,7 @@ export function realtime(http, { clock, settings, catalog, audit }) {
       return ack({ ok: true });
     });
     for (const [name, schema] of Object.entries(commands)) {
-      socket.on(name, (body, ack) => {
+      socket.on(name, async (body, ack) => {
         if (typeof ack !== "function") return;
         if (sockets.get(identity.id) !== socket) return ack({ error: "SESSION_REPLACED" });
         if (!rates(identity.id + ":" + name, name === "draft" ? 30 : 8, name === "draft" ? 1000 : 5000)) {
@@ -145,7 +145,7 @@ export function realtime(http, { clock, settings, catalog, audit }) {
         }
         const parsed = schema.safeParse(body);
         if (!parsed.success) return ack({ error: "INVALID_REQUEST" });
-        try { ack(dispatch(identity, name, parsed.data)); }
+        try { ack(await dispatch(identity, name, parsed.data)); }
         catch (error) {
           console.error("Realtime command failed", name, error.name);
           ack({ error: "INTERNAL_ERROR" });

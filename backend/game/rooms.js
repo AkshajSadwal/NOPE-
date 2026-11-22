@@ -27,7 +27,7 @@ export class Lobby {
 
   get size() { return this.roster.size; }
   get yes() { return [...this.roster.values()].filter((seat) => seat.yes).length; }
-  get accepting() { return !this.match && this.size < this.capacity; }
+  get accepting() { return this.status !== "RUNNING" && !this.match && this.size < this.capacity; }
   get countDown() { return countdownStates.includes(this.status); }
   get chatEnabled() { return !this.match?.epicActive; }
 
@@ -71,7 +71,7 @@ export class Lobby {
   }
 
   evaluate() {
-    if (this.match || this.mode !== "public" || this.status === "COUNTDOWN_GRACE") return;
+    if (this.status === "RUNNING" || this.match || this.mode !== "public" || this.status === "COUNTDOWN_GRACE") return;
     const status = this.size === this.capacity ? "COUNTDOWN_FULL"
       : this.size < 5 ? "WAITING" : this.yes >= threshold(this.size) ? "COUNTDOWN_VOTE" : "VOTING";
     if (status !== this.status) this.transition(status, countdownStates.includes(status) ? this.settings.votedMs : null, "ELIGIBILITY");
@@ -123,13 +123,14 @@ export class Lobby {
   }
 
   startPrivate(id) {
+    if (this.status === "RUNNING" && !this.match) return { error: "MATCH_STARTING" };
     if (this.match || this.mode !== "private" || this.roster.get(id)?.key !== this.host) return { error: "HOST_ONLY" };
     if (this.size < 2) return { error: "NEED_TWO_PLAYERS" };
-    this.lock();
-    return { ok: true };
+    return this.lock() ?? { ok: true };
   }
 
   changeCapacity(id, capacity) {
+    if (this.status === "RUNNING" && !this.match) return { error: "MATCH_STARTING" };
     if (this.match || this.mode !== "private" || this.roster.get(id)?.key !== this.host) return { error: "HOST_ONLY" };
     if (capacity < this.size) return { error: "CAPACITY_TOO_SMALL" };
     this.capacity = capacity;
@@ -138,8 +139,10 @@ export class Lobby {
   }
 
   lock() {
+    if (this.status === "RUNNING" || this.match) return;
+    this.startError = null;
     this.transition("RUNNING", null, "ROSTER_LOCKED");
-    this.onStart(this);
+    return this.onStart(this);
   }
 
   setConnection(id, connected) {
@@ -168,13 +171,13 @@ export class Lobby {
       host: this.host, now: this.clock.now(), state: this.status, deadline: this.deadline, generation: this.generation,
       youVoted: seat.yes, yes: this.yes, needed: threshold(this.size),
       roster: [...this.roster.values()].map(({ key, name, connected }) => ({ key, name, connected })),
-      match: this.match?.view(seat.key) ?? null, chatEnabled: this.chatEnabled };
+      match: this.match?.view(seat.key) ?? null, chatEnabled: this.chatEnabled, startError: this.startError ?? null };
   }
 }
 
 export class Rooms {
-  constructor({ clock, settings, catalog, audit, publish, publishChat }) {
-    Object.assign(this, { clock, settings, catalog, audit, publish, publishChat });
+  constructor({ clock, settings, catalog, audit, publish, publishChat, readConfig }) {
+    Object.assign(this, { clock, settings, catalog, audit, publish, publishChat, readConfig });
     this.rooms = new Map();
     this.members = new Map();
     this.codes = new Map();
@@ -313,9 +316,36 @@ export class Rooms {
   }
 
   start(room) {
+    if (!this.readConfig) return this.createMatch(room, this.settings);
+    this.changed(room);
+    return this.startWithConfig(room);
+  }
+
+  async startWithConfig(room) {
+    let config;
+    try {
+      config = await this.readConfig();
+    } catch (error) {
+      console.error("Match configuration unavailable", error.code ?? error.name);
+    }
+    if (!this.rooms.has(room.id)) return { error: "STALE_ROOM" };
+    const error = !config ? "CONFIG_UNAVAILABLE" : room.size < 2 ? "NEED_TWO_PLAYERS" : null;
+    if (error) {
+      room.startError = error;
+      room.transition(room.mode === "public" ? "COUNTDOWN_GRACE" : "WAITING",
+        room.mode === "public" ? this.settings.graceMs : null, error);
+      this.changed(room);
+      return { error };
+    }
+    const { answerMode, ordinaryEvents, epicEvents, enabledEventIds, forcedEventId, version } = config;
+    return this.createMatch(room, { ...this.settings, answerMode, ordinaryEvents, epicEvents, enabledEventIds,
+      forcedEventId, configVersion: version });
+  }
+
+  createMatch(room, settings) {
     room.match = new Match({
       id: randomUUID(), mode: room.mode, capacity: room.capacity, players: [...room.roster.values()],
-      catalog: this.catalog, clock: this.clock, settings: this.settings, audit: this.audit,
+      catalog: this.catalog, clock: this.clock, settings, audit: this.audit,
       notify: () => this.changed(room),
     });
     for (const seat of room.roster.values()) this.clock.clear(seat.disconnectTimer);
@@ -326,6 +356,7 @@ export class Rooms {
       console.error("Match start failed", room.id, error.name);
       room.match.void("INTERNAL_ERROR");
     }
+    return { ok: true };
   }
 
   connection(id, connected) {

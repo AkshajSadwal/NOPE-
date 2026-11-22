@@ -72,3 +72,28 @@ model LobbyRecord {
 
   @@index([roomId, timestamp])
 }
+
+enum AnswerMode {
+  TYPE
+  SELECT
+}
+
+model GameConfig {
+  id              Int        @id @default(1)
+  answerMode      AnswerMode
+  ordinaryEvents  Boolean
+  epicEvents      Boolean
+  enabledEventIds Int[]
+  forcedEventId   Int?
+  version         Int        @default(1)
+  updatedAt       DateTime   @updatedAt
+  updatedBy       String?
+}
+
+model GameConfigChange {
+  version         Int      @id
+  previousVersion Int
+  adminId         String
+  changedAt       DateTime
+  changes         Json
+}

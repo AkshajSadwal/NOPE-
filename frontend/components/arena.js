@@ -10,6 +10,7 @@ import { Robot, RobotAvatar } from "./robot";
 import { RoundPresentation } from "./round-presentation";
 import { RoomChat } from "./room-chat";
 import { EpicChoices, EpicReveal } from "./epic-round";
+import { AnswerSelection } from "./answer-selection";
 import { useAnnouncementAudio } from "../hooks/use-announcement-audio";
 import { MAX_ANSWER_LENGTH } from "../../shared/answers";
 
@@ -185,7 +186,9 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
           <Timer room={room} deadline={state === "CURSED" || state === "LOCKED" ? round.revealAt : round.event?.id === 17 ? round.revealAt : match.deadline}
             start={round.started} caption={state === "LOCKED" ? "Revealing in" : state === "CURSED" ? "Cursed time" : "Time remaining"} />
         </div>
-        {me?.alive ? <Draft key={round.id + ":" + connection} {...{ round, room, online, issue }} /> :
+        {me?.alive ? (round.inputMode === "SELECT"
+          ? <AnswerSelection key={round.id + ":" + connection} {...{ round, room, online, issue }} />
+          : <Draft key={round.id + ":" + connection} {...{ round, room, online, issue }} />) :
           <p className="room-note"><Eye size={17} /> Watch the reveal when all answers lock.</p>}
         {!!round.drafts.length && <div className="drafts">
           <div className="section-label"><Eye size={15} /> Visible live drafts</div>

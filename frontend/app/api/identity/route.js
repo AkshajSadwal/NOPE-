@@ -4,6 +4,7 @@ import { database } from "../../../../shared/db.js";
 import { socketOrigin } from "../../../../shared/origins.js";
 import { json, originAllowed, rate, requestAddress } from "../../../server/http";
 import { issue, verify } from "../../../../shared/security.js";
+import { adminIdentity } from "../../../server/admin-identity.js";
 
 // The Auth.js wrapper forwards Set-Cookie, including deletion of unreadable session chunks.
 export const GET = withSession(async (request) => {
@@ -12,7 +13,8 @@ export const GET = withSession(async (request) => {
   const record = sessionUser?.id && db ? await db.user.findUnique({ where: { id: sessionUser.id },
     select: { displayName: true } }) : null;
   const user = record ? { ...sessionUser, name: record.displayName } : null;
-  return json({ user, accounts: Boolean(db), google: googleEnabled() });
+  const canAdmin = user ? Boolean(await adminIdentity(request.auth, db).catch(() => null)) : false;
+  return json({ user, accounts: Boolean(db), google: googleEnabled(), canAdmin });
 });
 
 const createIdentity = withSession(async (request) => {

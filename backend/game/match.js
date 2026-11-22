@@ -61,7 +61,8 @@ export class Match {
       account, key, name, type, connected, alive: true, quit: false,
     }));
     this.catalog = catalog;
-    this.settings = settings;
+    this.settings = Object.freeze({ ...settings, answerMs: Object.freeze({ ...settings.answerMs }),
+      enabledEventIds: settings.enabledEventIds && Object.freeze([...settings.enabledEventIds]) });
     this.clock = clock;
     this.audit = audit;
     this.notify = notify;
@@ -71,7 +72,8 @@ export class Match {
     this.epicRoll = settings.epicEvents ? seeded(seed + ":epic")() : null;
     this.epicActive = this.epicRoll !== null && this.epicRoll < EPIC_CHANCE;
     this.roundLimit = this.epicActive ? this.players.length : null;
-    this.forcedEvent = forcedEvent;
+    this.forcedEvent = forcedEvent ?? settings.forcedEventId ?? null;
+    this.forcedEventRound = null;
     this.started = clock.now();
     this.used = new Set();
     this.previous = null;
@@ -88,6 +90,9 @@ export class Match {
       id: this.id, mode: this.mode, capacity: this.capacity, started: this.started, players: this.players.length,
       epicRoll: this.epicRoll, epicActive: this.epicActive, roundLimit: this.roundLimit,
       seed: this.seed, catalog: this.catalog.version, gameVersion: "0.7.0",
+      configuration: { version: this.settings.configVersion ?? null, answerMode: this.settings.answerMode ?? "TYPE",
+        ordinaryEvents: this.settings.ordinaryEvents, epicEvents: this.settings.epicEvents,
+        enabledEventIds: this.settings.enabledEventIds ?? null, forcedEventId: this.forcedEvent },
     });
     if (this.epicActive) this.transition("EPIC_INTRO", this.settings.epicIntroMs, () => this.nextRound());
     else this.nextRound();
@@ -136,9 +141,12 @@ export class Match {
     const slot = (this.number - 1) % 3;
     if (!epic && slot === 0) this.schedule = eventSchedule(this.scheduleRng);
     const schedule = this.schedule?.[slot] ?? null;
-    const plan = !this.epicActive && (this.forcedEvent || (this.settings.ordinaryEvents && schedule.active))
-      ? selectEvent(this, base, roster, this.settings, this.rng, this.forcedEvent)
+    const forced = !epic && this.settings.ordinaryEvents && this.forcedEventRound === null &&
+      (this.settings.enabledEventIds?.includes(this.forcedEvent) ?? true) ? this.forcedEvent : null;
+    const plan = !epic && this.settings.ordinaryEvents && (forced || schedule.active)
+      ? selectEvent(this, base, roster, this.settings, this.rng, forced)
       : { base, category: base.category };
+    if (forced && plan.event) this.forcedEventRound = this.number;
     if (plan.role && plan.event.id === 1) {
       const revived = byKey(this.players, plan.role);
       revived.alive = true;
@@ -155,12 +163,14 @@ export class Match {
       params: { role: plan.role ?? null, baseCount: plan.baseCount ?? null, options: plan.pairs ?? [] },
       auditTimes: {}, ai: [], rows: null,
     };
+    round.inputMode = epic ? null : plan.event?.id === 16 ? "TYPE" : this.settings.answerMode ?? "TYPE";
+    round.forced = forced ? { id: forced, activated: Boolean(plan.event), reason: plan.reasons[forced] ?? null } : null;
     if (epic) {
       round.epicChoices = epic.choices;
       this.openInput();
       return;
     }
-    if (plan.candidates && !plan.event) round.params.error = "EVENT_POOL_UNAVAILABLE";
+    if (plan.candidates && !plan.event && !forced) round.params.error = "EVENT_POOL_UNAVAILABLE";
     const visualRandom = seeded(this.seed + ":wheel:" + round.number);
     round.spin = spinTimeline(this.clock.now(), plan.event, Math.floor(visualRandom() * 4), this.settings);
     this.transitionAt("EVENT_SPIN", round.spin.endsAt, () => {
@@ -243,6 +253,7 @@ export class Match {
     if (current && seq <= current.seq) return { error: "STALE_DRAFT" };
     if (this.epicActive && !Object.hasOwn(round.epicChoices, text)) return { error: "INVALID_EPIC_CHOICE" };
     const validation = this.epicActive ? { answer: round.epicChoices[text] } : checkedAnswer(round, key, text);
+    if (round.inputMode === "SELECT" && validation.answer?.text !== text) return { error: "INVALID_SELECTION" };
     round.drafts.set(key, {
       text, seq, ts: this.clock.now(), edits: (current?.edits ?? 0) + 1,
       firstValid: current?.firstValid ?? (validation.answer ? this.clock.now() - round.started : null),
@@ -254,7 +265,7 @@ export class Match {
   assist(key, roundId) {
     if (roundId !== this.round?.id || !this.canInput(key)) return { error: "INPUT_CLOSED" };
     const round = this.round;
-    if (this.epicActive || round.event?.id === 16) return { error: "ASSIST_DISABLED" };
+    if (this.epicActive || round.inputMode === "SELECT" || round.event?.id === 16) return { error: "ASSIST_DISABLED" };
     if (!round.assists.has(key)) {
       const answers = sample(round.category.answers, Math.ceil(round.category.count / 2), this.rng);
       const previous = round.drafts.get(key);
@@ -362,6 +373,7 @@ export class Match {
       matchId: this.id, number: round.number, phase: round.phase, earlyBrutal: this.earlyBrutal,
       category: round.category.id, version: round.category.version, count: round.category.count,
       bounds: round.interval, started: round.started, lockAt: round.lockAt, revealAt: round.revealAt,
+      inputMode: round.inputMode, forcedEvent: round.forced,
       ...(this.epicActive && { epic: { ...round.epicVote, coin: round.coin ?? null,
         choices: Object.fromEntries(Object.entries(round.epicChoices).map(([side, { id }]) => [side, id])) } }),
       ai: { mode: round.event?.id === 15 ? "copied" : round.ai.length ? "random" : "absent",
@@ -412,6 +424,7 @@ export class Match {
     if (this.result) return;
     this.result = { kind, keys, reason };
     this.audit("match:end", { id: this.id, ended: this.clock.now(), result: this.result,
+      forcedEvent: this.forcedEvent ? { id: this.forcedEvent, activatedRound: this.forcedEventRound } : null,
       stats: kind === "VOID" ? [] : this.players.filter(({ type }) => type !== "guest").map(({ account, key, quit }) =>
         ({ account, result: keys.includes(key) ? kind : quit ? "FORFEIT" : "LOSS" })) });
     this.transition("FINISHED");
@@ -449,6 +462,8 @@ export class Match {
     } : null;
     return {
       ...view, round: { id: round.id, number: round.number, phase: round.phase, event,
+        inputMode: preparing ? null : round.inputMode,
+        ...(round.inputMode === "SELECT" && draftVisibleStates.includes(state) && { choices: round.category.answers.map(({ text }) => text) }),
         spin: preparing ? round.spin : null,
         announcement: state === "EVENT_ANNOUNCEMENT" ? round.announcement : null,
         eliminationAudio: state === "REVEAL" ? round.eliminationAudio : null,
@@ -461,7 +476,7 @@ export class Match {
         competitors: this.epicActive ? [] : competitorStatus(round, { preparing, accepting: visible, revealed: Boolean(showResults) }),
         category: visible && round.started != null ? categoryView(round.category) : null,
         canInput: this.canInput(key), lockAt: visible && round.started != null ? this.inputDeadline(key) : null,
-        revealAt: round.revealAt, started: round.started, assistEnabled: !this.epicActive && (preparing || eventId !== 16),
+        revealAt: round.revealAt, started: round.started, assistEnabled: !this.epicActive && round.inputMode === "TYPE" && eventId !== 16,
         assist: assist?.answers.map(({ text }) => text) ?? null,
         own: { seq: own?.seq ?? 0, text: cleared ? "" : own?.text ?? "", validation },
         drafts: targets.map((other) => ({ key: other, text: round.drafts.get(other)?.text ?? "" })),

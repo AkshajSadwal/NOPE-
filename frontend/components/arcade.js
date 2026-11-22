@@ -128,6 +128,7 @@ export default function Arcade() {
         <span><Crosshair size={22} /></span><strong>WORD<span>SURVIVAL</span></strong>
       </button>
       <nav aria-label="Player controls">
+        {info.canAdmin && <a href="/admin" target="_blank" rel="noopener" className="button secondary header-button">Admin</a>}
         {identity && <span className="identity"><span className="dot" /> {identity.name}</span>}
         {!room && <button className="button secondary header-button" disabled={info.loading || busy || status === "connecting"} onClick={() => setPage(page === "account" ? "home" : "account")}><UserRound size={17} /> {info.user ? "Profile" : "Sign in"}</button>}
         <button className="icon-button" aria-label="Settings" aria-pressed={page === "settings"} onClick={() => setPage(page === "settings" ? "home" : "settings")}><Settings2 size={18} /></button>

@@ -52,7 +52,7 @@ export function selectEvent(match, base, roster, settings, rng, forcedId) {
     20: pairs ? null : "NEEDS_TWO_CATEGORIES",
     22: count < 3 ? "NEEDS_THREE_ANSWERS" : null,
   };
-  const candidates = events.filter((event) => !reasons[event.id]);
+  const candidates = events.filter(({ id }) => !reasons[id] && (settings.enabledEventIds?.includes(id) ?? true));
   const event = forcedId ? candidates.find((candidate) => candidate.id === forcedId) : pick(candidates, rng);
   const plan = { event, candidates: candidates.map(({ id }) => id), reasons, category: base.category, base };
   switch (event?.id) {

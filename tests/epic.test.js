@@ -23,7 +23,7 @@ function game({ count = 4, mode = "private", matchSeed = epicSeed, enabled = tru
   const clock = makeClock();
   const audit = [];
   const players = Array.from({ length: count }, (_, i) => ({ id: `u${i}`, key: `p${i}`, type: "credentials", connected: true }));
-  const settings = { ...defaults, epicEvents: enabled, epicIntroMs: 25, epicTieHoldMs: 40, epicFlipMs: 60, revealMs: 30 };
+  const settings = { ...defaults, answerMode: "SELECT", epicEvents: enabled, epicIntroMs: 25, epicTieHoldMs: 40, epicFlipMs: 60, revealMs: 30 };
   const match = new Match({ id: "epic", mode, capacity: 10, players, catalog, settings, clock,
     seed: matchSeed, forcedEvent: 15, audit: (kind, data) => audit.push({ kind, data }), notify() {} });
   const advance = () => clock.tick(match.deadline - clock.now());
@@ -71,6 +71,8 @@ it("accepts only current private picks during the exact 15-second input window",
   const { round, deadline } = match.view("p0");
   expect(deadline - round.started).toBe(15_000);
   expect(round.epic.choices).toEqual(match.view("p1").round.epic.choices);
+  expect(round.epic.choices).toHaveLength(2);
+  expect(round).not.toHaveProperty("choices");
   expect(new Set(round.epic.choices.map(({ text }) => text)).size).toBe(2);
   expect(round).toMatchObject({ competitors: [], assistEnabled: false, event: null, spin: null });
   expect(match.assist("p0", round.id)).toEqual({ error: "ASSIST_DISABLED" });

@@ -5,10 +5,12 @@ import { useState } from "react";
 import { Timer } from "./timer";
 import { AIOpponents } from "./ai-roster";
 import { RoomChat } from "./room-chat";
+import { message } from "./messages";
 
 export function Lobby({ room, issue, online, reduced, chat }) {
   const [copied, setCopied] = useState("");
   const isPrivate = room.mode === "private";
+  const starting = room.state === "RUNNING";
   const host = room.host === room.me;
   const voting = ["VOTING", "COUNTDOWN_GRACE"].includes(room.state) && room.roster.length >= 5;
   const countdown = room.state.startsWith("COUNTDOWN_") && room.state !== "COUNTDOWN_GRACE";
@@ -33,7 +35,8 @@ export function Lobby({ room, issue, online, reduced, chat }) {
       </div></div>
       <label className="sr-only" htmlFor="invite-link">Invite link</label><input id="invite-link" className="invite-link" readOnly value={invite} onFocus={(event) => event.target.select()} />
       {copied === "failed" && <p className="muted" role="status">Clipboard unavailable. Select the invite link above to copy it manually.</p>}
-      {isPrivate ? <>
+      {room.startError && <p className="notice" role="status">{message(room.startError)}</p>}
+      {starting ? <p className="room-note" role="status">Starting match…</p> : isPrivate ? <>
         {host && <div className="room-actions">
           <label>Seat limit<select value={room.capacity} disabled={!online} onChange={(event) => issue("capacity", { ...inputs, capacity: Number(event.target.value) })}>
             {Array.from({ length: 19 }, (_, i) => i + 2).map((capacity) => <option key={capacity} disabled={capacity < room.roster.length}>{capacity}</option>)}
