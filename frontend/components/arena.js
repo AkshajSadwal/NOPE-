@@ -160,7 +160,7 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
   const scoring = state === "REVEAL" || state === "FINISHED";
   const presenting = state === "EVENT_SELECTION" || state === "EVENT_ANNOUNCEMENT";
   const voice = round?.announcement?.audio ?? round?.eliminationAudio;
-  const audio = useAnnouncementAudio(voice ? round.id + ":" + state : null, voice, room);
+  const audio = useAnnouncementAudio(round?.id, voice, room, round?.selection?.audioUrl);
   const leave = () => issue("leave", { roomId: room.id });
   const returnToPlay = async () => {
     if (returning) return;

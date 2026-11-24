@@ -2,18 +2,141 @@ import { readdirSync, readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { loadCatalog, normalize } from "../backend/game/categories.js";
 import { events } from "../backend/game/events.js";
-import { announcementTimeline, eliminationTimeline } from "../backend/game/presentation.js";
+import { announcementTimeline, eliminationTimeline, selectionTimeline } from "../backend/game/presentation.js";
 import { defaults } from "../backend/game/settings.js";
 import { loadVoices } from "../backend/server/voices.js";
 import { startAnnouncementPlayer } from "../frontend/lib/announcement-player.js";
 
 const voices = loadVoices(events);
 
+function fakeAudio(readyState = 1) {
+  const audio = new EventTarget();
+  audio.readyState = readyState;
+  audio.currentTime = 0;
+  audio.play = vi.fn().mockResolvedValue(undefined);
+  audio.pause = vi.fn(() => audio.dispatchEvent(new Event("pause")));
+  return audio;
+}
+
+it("lets a delayed announcement start from the first word and finish naturally in the buffer", () => {
+  vi.useFakeTimers();
+  const audio = fakeAudio(0);
+  const startedAt = Date.now();
+  const onState = vi.fn();
+  const player = startAnnouncementPlayer(audio, { durationMs: 3800, endOffsetMs: 5800,
+    offset: () => Date.now() - startedAt, onState });
+  try {
+    vi.advanceTimersByTime(850);
+    audio.readyState = 1;
+    audio.dispatchEvent(new Event("loadedmetadata"));
+    expect(audio.currentTime).toBe(0);
+    audio.dispatchEvent(new Event("playing"));
+    vi.advanceTimersByTime(2100);
+    audio.dispatchEvent(new Event("waiting"));
+    vi.advanceTimersByTime(600);
+    audio.dispatchEvent(new Event("playing"));
+    vi.advanceTimersByTime(1100);
+    expect(audio.pause).not.toHaveBeenCalled();
+    expect(onState).not.toHaveBeenCalledWith("ended");
+    audio.dispatchEvent(new Event("ended"));
+    expect(onState).toHaveBeenLastCalledWith("ended");
+    vi.advanceTimersByTime(1150);
+    expect(audio.pause).not.toHaveBeenCalled();
+  } finally {
+    player.dispose();
+    vi.useRealTimers();
+  }
+});
+
+it("cuts off a stalled stream only at the authoritative presentation deadline", () => {
+  vi.useFakeTimers();
+  const audio = fakeAudio();
+  const startedAt = Date.now();
+  const onState = vi.fn();
+  const player = startAnnouncementPlayer(audio, { durationMs: 3800, endOffsetMs: 5800,
+    offset: () => Date.now() - startedAt, onState });
+  try {
+    audio.dispatchEvent(new Event("playing"));
+    audio.dispatchEvent(new Event("waiting"));
+    vi.advanceTimersByTime(5799);
+    expect(audio.pause).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(audio.pause).toHaveBeenCalledOnce();
+    expect(onState).toHaveBeenLastCalledWith("ended");
+    player.play();
+    expect(audio.play).toHaveBeenCalledOnce();
+  } finally {
+    player.dispose();
+    vi.useRealTimers();
+  }
+});
+
+it("seeks a reconnect once, preserves the media position after buffering or pausing, and updates the cutoff", () => {
+  vi.useFakeTimers();
+  const audio = fakeAudio(0);
+  let serverOffset = 750;
+  const startedAt = Date.now();
+  const onState = vi.fn();
+  const player = startAnnouncementPlayer(audio, { durationMs: 3800, endOffsetMs: 5800, catchUp: true,
+    offset: () => serverOffset + Date.now() - startedAt, onState });
+  try {
+    vi.advanceTimersByTime(450);
+    audio.readyState = 1;
+    audio.dispatchEvent(new Event("loadedmetadata"));
+    expect(audio.currentTime).toBe(1.2);
+    audio.dispatchEvent(new Event("playing"));
+    audio.dispatchEvent(new Event("waiting"));
+    audio.currentTime = 1.5;
+    audio.dispatchEvent(new Event("pause"));
+    serverOffset = 4900;
+    player.refreshDeadline();
+    player.play();
+    expect(audio.currentTime).toBe(1.5);
+    vi.advanceTimersByTime(449);
+    expect(audio.pause).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(audio.pause).toHaveBeenCalledOnce();
+    expect(onState).toHaveBeenLastCalledWith("ended");
+  } finally {
+    player.dispose();
+    vi.useRealTimers();
+  }
+});
+
+it("does not start a reconnect after the scheduled voice has elapsed", () => {
+  const audio = fakeAudio();
+  const onState = vi.fn();
+  const player = startAnnouncementPlayer(audio, { durationMs: 3800, endOffsetMs: 5800, catchUp: true, offset: () => 4200, onState });
+  expect(audio.play).not.toHaveBeenCalled();
+  expect(onState).toHaveBeenCalledExactlyOnceWith("ended");
+  player.dispose();
+});
+
+it("drops a pending autoplay rejection and cutoff when leaving the announcement", async () => {
+  vi.useFakeTimers();
+  try {
+    const audio = fakeAudio();
+    const { promise, reject } = Promise.withResolvers();
+    audio.play.mockReturnValue(promise);
+    const onState = vi.fn();
+    const player = startAnnouncementPlayer(audio, { durationMs: 3800, endOffsetMs: 5800, offset: () => 0, onState });
+    player.dispose();
+    reject(new DOMException("Autoplay blocked", "NotAllowedError"));
+    await promise.catch(() => {});
+    vi.advanceTimersByTime(5800);
+    expect(audio.pause).toHaveBeenCalledOnce();
+    expect(onState).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+  } finally { vi.useRealTimers(); }
+});
+
 it("maps every provided MP3, validates its duration and fits event text into the timeline", () => {
   expect(voices.unmatched).toEqual([]);
   expect(voices.missing).toEqual(["event-23", "event-24"]);
   for (const event of events) {
     const timeline = announcementTimeline(500, event, { ...defaults, voices });
+    const selection = selectionTimeline(0, [event.id], event.id, 0, { ...defaults, voices });
+    expect(selection.audioUrl).toBe(timeline.audio?.url ?? null);
     if ([23, 24].includes(event.id)) {
       expect(timeline.audio).toBeNull();
       expect(timeline.fullTextAt).toBeLessThan(timeline.endsAt);
@@ -60,16 +183,11 @@ it("loads every category file, with strings and aliases indexing the same canoni
 });
 
 it("turns speaking on only during playback, handles autoplay rejection, and cleans up on interruption", async () => {
-  const audio = new EventTarget();
-  audio.readyState = 1;
-  audio.play = vi.fn().mockRejectedValueOnce(new DOMException("Autoplay blocked", "NotAllowedError"))
-    .mockResolvedValue(undefined);
-  audio.pause = vi.fn(() => audio.dispatchEvent(new Event("pause")));
-  audio.removeAttribute = vi.fn();
-  audio.load = vi.fn();
+  const audio = fakeAudio();
+  audio.play.mockRejectedValueOnce(new DOMException("Autoplay blocked", "NotAllowedError"));
   const states = [];
   const player = startAnnouncementPlayer(audio, {
-    url: "/voices/event-9.mp3", durationMs: 3816, offset: () => 700,
+    durationMs: 3816, endOffsetMs: 5816, offset: () => 700,
     onState: (state) => states.push(state),
   });
   try {

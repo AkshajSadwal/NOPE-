@@ -43,7 +43,7 @@ function Selection({ room, selection, still }) {
 function Announcement({ room, timeline, reduced, audio }) {
   const now = useServerTime(room, reduced ? 150 : 45, timeline.endsAt);
   const printing = timeline.audio ? audio?.speaking : now >= timeline.descriptionAt && now < timeline.fullTextAt;
-  const exiting = now >= timeline.endsAt - 550;
+  const exiting = !printing && now >= timeline.endsAt - 550;
   const mode = exiting ? "EXIT" : printing ? "SPEAKING" : "HAPPY";
   const phaseAt = exiting ? timeline.endsAt - 550 : printing ? timeline.descriptionAt : timeline.startedAt;
   const enteredAt = room.clientTime + phaseAt - room.now;

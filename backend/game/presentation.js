@@ -5,7 +5,7 @@ export function selectionTimeline(startedAt, candidates, selectedId, seed, setti
   const revealAt = lockAt + settings.eventLockMs;
   return {
     startedAt, accelerateAt, searchAt, lockAt, revealAt, endsAt: revealAt + settings.eventRevealMs,
-    candidates, selectedId, seed,
+    candidates, selectedId, seed, audioUrl: settings.voices?.get("event-" + selectedId)?.url ?? null,
   };
 }
 
