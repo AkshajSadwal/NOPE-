@@ -10,10 +10,25 @@ const layers = [
   { radius: 4.18, height: -0.24, speed: -2.1, offset: 1.43 },
 ];
 
-const selectedBrake = (timeline) => 2.05 + timeline.seed / 2 ** 32 * 0.55;
+// Speed follows the opening swell, the rising whine, then the drop before the impact.
+const orbitSpeeds = [0.10, 0.23, 0.50, 1, 0];
+
+export function orbitMotion(timeline, now) {
+  const { startedAt, accelerateAt, searchAt, lockAt, revealAt } = timeline;
+  const times = [startedAt, accelerateAt, searchAt, lockAt, revealAt];
+  let travel = 0;
+  for (let i = 1; i < times.length; i++) {
+    const from = orbitSpeeds[i - 1], rise = orbitSpeeds[i] - from;
+    const p = progress(now, times[i - 1], times[i]);
+    // Integrate smoothstep over the segment so velocity stays continuous at every cue.
+    travel += (times[i] - times[i - 1]) / 1000 * (from * p + rise * p ** 3 * (1 - p / 2));
+    if (p < 1) return { travel, speed: from + rise * p * p * (3 - 2 * p) };
+  }
+  return { travel, speed: 0 };
+}
 
 export function orbitalCards(timeline) {
-  const { candidates, seed, selectedId, accelerateAt, searchAt, lockAt, revealAt } = timeline;
+  const { candidates, seed, selectedId, revealAt } = timeline;
   const counts = layers.map((_, ring) => candidates.filter((_, index) => index % layers.length === ring).length);
   const cards = candidates.map((id, index) => {
     const ring = index % layers.length;
@@ -22,24 +37,11 @@ export function orbitalCards(timeline) {
   });
   const chosen = cards.find(({ id }) => id === selectedId);
   if (chosen) {
-    const seconds = ((searchAt - accelerateAt) / 2 + lockAt - searchAt + (revealAt - lockAt) / selectedBrake(timeline)) / 1000;
-    const alignment = -(chosen.angle + seconds * chosen.speed) % turn;
+    const { travel } = orbitMotion(timeline, revealAt);
+    const alignment = -(chosen.angle + travel * chosen.speed) % turn;
     for (const card of cards) if (card.ring === chosen.ring) card.angle += alignment;
   }
   return cards;
-}
-
-export function orbitalAngle(card, selected, timeline, now) {
-  const { accelerateAt, searchAt, lockAt, revealAt } = timeline;
-  const burst = (searchAt - accelerateAt) / 1000;
-  const accelerating = progress(now, accelerateAt, searchAt);
-  const orbit = burst * accelerating ** 3 * (1 - accelerating / 2) + Math.max(0, Math.min(now, lockAt) - searchAt) / 1000;
-  const angle = card.angle + orbit * card.speed;
-  if (now < lockAt) return angle;
-  const p = progress(now, lockAt, revealAt);
-  const momentum = card.speed * (revealAt - lockAt) / 1000;
-  const braking = card.ring === selected.ring ? selectedBrake(timeline) : 2.7 + card.ring * 0.35;
-  return angle + momentum * (1 - (1 - p) ** braking) / braking;
 }
 
 export function visibleDescription(announcement, now) {

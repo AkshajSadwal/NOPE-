@@ -1,5 +1,6 @@
 export const LIMIT = 80;
 export const SECOND_THOUGHTS_MS = 10_000;
+export const EVENT_SPIN_VOICE = "event-spin-electric-warp-6s";
 
 export const defaults = Object.freeze({
   ordinaryEvents: process.env.ORDINARY_EVENTS !== "0",
@@ -12,11 +13,11 @@ export const defaults = Object.freeze({
   votedMs: 5000,
   graceMs: 2000,
   reconnectMs: 8000,
-  eventMaterializeMs: 600,
-  eventAccelerateMs: 800,
-  eventSearchMs: 1600,
-  eventLockMs: 1000,
-  eventRevealMs: 800,
+  eventMaterializeMs: 500,
+  eventAccelerateMs: 1725,
+  eventSearchMs: 2050,
+  eventLockMs: 550,
+  eventRevealMs: 1175,
   robotEntryMs: 220,
   titleMs: 420,
   wordMs: 145,

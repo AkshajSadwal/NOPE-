@@ -39,14 +39,11 @@
   font: 750 clamp(.95rem, 2.5vw, 1.4rem)/1.18 var(--mono); color: var(--muted); overflow-wrap: anywhere;
 }
 .event-selection[data-revealed="true"] .orbit-caption { color: var(--accent); }
-.event-selection[data-revealed="true"] .orbit-stage::after {
+.event-orbit-canvas::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 53%, #59dfff1c, transparent 54%);
-  animation: orbit-reveal-pulse 700ms ease-out both;
+  opacity: var(--orbit-impact, 0);
+  background: radial-gradient(ellipse at 50% 54%, #cbf9ff62, #59dfff35 26%, #8467e228 49%, transparent 75%);
 }
-@keyframes orbit-reveal-pulse { from { opacity: .78; } to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .event-selection .orbit-stage::after { display: none; } }
-[data-reduced="true"] .event-selection .orbit-stage::after { display: none; }
 .presentation-actions { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; margin-top: .45rem; }
 .presentation-leave { min-height: 34px; color: var(--muted); font-size: .76rem; padding: .25rem .7rem; border-radius: 6px; }
 .presentation-leave:hover:not(:disabled) { color: white; background: #5687ff26; }

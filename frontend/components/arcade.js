@@ -7,6 +7,7 @@ import { Arena } from "./arena";
 import { Lobby } from "./lobby";
 import { message } from "./messages";
 import { useLive } from "../hooks/use-live";
+import { useAnnouncementAudio } from "../hooks/use-announcement-audio";
 import { useRoomChat } from "./room-chat";
 import { Fu } from "./robot";
 
@@ -64,11 +65,15 @@ export default function Arcade() {
   const autoJoinAttempted = useRef(false);
   const [busy, setBusy] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const spin = useAnnouncementAudio(room?.id, room?.match?.round?.selection?.audio, room, room?.spinAudioUrl,
+    { muted, scheduled: true });
   useEffect(() => {
     const stop = new AbortController();
     queueMicrotask(() => {
       if (stop.signal.aborted) return;
       setReduced(localStorage.getItem("ws-reduced-motion") === "true");
+      setMuted(localStorage.getItem("ws-sounds-muted") === "true");
       const query = new URLSearchParams(location.search);
       const code = query.get("room")?.trim().toUpperCase() ?? "";
       if (/^[A-F0-9]{8}$/u.test(code)) {
@@ -120,6 +125,11 @@ export default function Arcade() {
     setReduced(enabled);
     localStorage.setItem("ws-reduced-motion", String(enabled));
   }
+  function toggleSound(event) {
+    const enabled = event.target.checked;
+    setMuted(enabled);
+    localStorage.setItem("ws-sounds-muted", String(enabled));
+  }
 
   return <div className="shell" data-reduced={reduced}>
     <header className="site-header">
@@ -142,13 +152,14 @@ export default function Arcade() {
         <button className="icon-button corner" onClick={() => setPage("home")} aria-label="Close settings"><X size={18} /></button>
         <Settings2 size={24} className="accent" /><h1>Settings</h1>
         <label className="setting"><span><strong>Reduce motion</strong><small>Disable transitions and animated effects.</small></span><input type="checkbox" checked={reduced} onChange={toggleMotion} /></label>
+        <label className="setting"><span><strong>Mute game audio</strong><small>Silence event sounds and announcements.</small></span><input type="checkbox" checked={muted} onChange={toggleSound} /></label>
         <button className="button secondary" onClick={() => setPage("home")}>Done</button>
       </section>}
       {page === "account" && !room && <Account key={info.user?.id ?? "guest"} info={info} close={() => setPage("home")}
         disconnectIdle={live.disconnectIdle} onNameChange={(name) => setInfo((current) =>
           current.user ? { ...current, user: { ...current.user, name } } : current)} />}
       {room && <div className={page === "settings" ? "behind-settings" : ""} hidden={page === "settings"}>
-        {room.match ? <Arena key={room.match.id} {...{ room, connection, issue, reduced, chat }} online={status === "online"} />
+        {room.match ? <Arena key={room.match.id} {...{ room, connection, issue, reduced, muted, spin, chat }} online={status === "online"} />
           : <Lobby key={room.id} {...{ room, issue, reduced, chat }} online={status === "online"} />}
       </div>}
       {!room && page === "home" && <Home busy={busy || status === "connecting"} {...{ join, invite, reduced }} />}

@@ -199,7 +199,7 @@ export class Match {
         const revived = byKey(this.players, round.params.role);
         if (!revived.quit) revived.alive = true;
       }
-      round.announcement = announcementTimeline(this.clock.now(), round.event, this.settings);
+      round.announcement = announcementTimeline(round.selection.endsAt, round.event, this.settings);
       this.transitionAt("EVENT_ANNOUNCEMENT", round.announcement.endsAt, () => this.afterIntro());
     });
   }

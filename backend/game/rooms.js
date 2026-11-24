@@ -1,6 +1,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { Match } from "./match.js";
 import { RoomChat } from "./chat.js";
+import { EVENT_SPIN_VOICE } from "./settings.js";
 
 const countdownStates = ["COUNTDOWN_VOTE", "COUNTDOWN_FULL"];
 const threshold = (occupancy) => Math.ceil(occupancy * 0.75);
@@ -170,6 +171,7 @@ export class Lobby {
     return { id: this.id, code: this.code, mode: this.mode, capacity: this.capacity, me: seat.key,
       host: this.host, now: this.clock.now(), state: this.status, deadline: this.deadline, generation: this.generation,
       youVoted: seat.yes, yes: this.yes, needed: threshold(this.size),
+      spinAudioUrl: this.settings.voices?.get(EVENT_SPIN_VOICE)?.url ?? null,
       roster: [...this.roster.values()].map(({ key, name, connected }) => ({ key, name, connected })),
       match: this.match?.view(seat.key) ?? null, chatEnabled: this.chatEnabled, startError: this.startError ?? null };
   }

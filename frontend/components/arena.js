@@ -147,7 +147,7 @@ function Reveal({ round, name, ownKey }) {
   </>;
 }
 
-export function Arena({ room, online, connection, issue, reduced, chat }) {
+export function Arena({ room, online, connection, issue, reduced, muted, spin, chat }) {
   const [dismissedNotice, setDismissedNotice] = useState(null);
   const [returning, setReturning] = useState(false);
   const { match } = room;
@@ -160,7 +160,7 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
   const scoring = state === "REVEAL" || state === "FINISHED";
   const presenting = state === "EVENT_SELECTION" || state === "EVENT_ANNOUNCEMENT";
   const voice = round?.announcement?.audio ?? round?.eliminationAudio;
-  const audio = useAnnouncementAudio(round?.id, voice, room, round?.selection?.audioUrl);
+  const audio = useAnnouncementAudio(round?.id, voice, room, round?.selection?.audioUrl, { muted });
   const leave = () => issue("leave", { roomId: room.id });
   const returnToPlay = async () => {
     if (returning) return;
@@ -186,7 +186,7 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
         </div>}
         {audio.canResume && <button type="button" className="button secondary" onClick={audio.resume}>Play announcement</button>}
       </div>}
-      {presenting && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, audio, chat }} />}
+      {presenting && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, audio, spin, chat }} />}
       {["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"].includes(state) && <Special key={round.id + state} {...{ room, match, name, online, issue }} />}
       {epic && state === "INPUT" && <EpicChoices key={round.id + ":" + connection} {...{ round, room, online, issue }} alive={me?.alive} />}
       {epic && round?.epic?.totals && <EpicReveal key={round.id} {...{ round, room, reduced }} />}

@@ -1,6 +1,7 @@
 import { createReadStream, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import { EVENT_SPIN_VOICE } from "../game/settings.js";
 
 const eliminationFiles = [
   "Noone died", "when someone eliminated", "When a single player get eliminated",
@@ -41,6 +42,7 @@ export function mp3DurationMs(bytes) {
 export function loadVoices(events, directory = fileURLToPath(new URL("../data/voices/", import.meta.url))) {
   const expected = new Map(events.map(({ id, title }) => [nameKey(title), "event-" + id]));
   eliminationFiles.forEach((title, index) => expected.set(nameKey(title), "elimination-" + index));
+  expected.set(nameKey(EVENT_SPIN_VOICE), EVENT_SPIN_VOICE);
   let files;
   try { files = readdirSync(directory, { withFileTypes: true }); }
   catch (error) { if (error.code !== "ENOENT") throw error; files = []; }
@@ -67,7 +69,7 @@ export function loadVoices(events, directory = fileURLToPath(new URL("../data/vo
       return asset ? { url: asset.url, durationMs: asset.durationMs } : null;
     },
     serve(request, response) {
-      const match = /^\/voices\/([a-z]+-\d+)\.mp3$/u.exec(request.url?.split("?")[0]);
+      const match = /^\/voices\/([a-z0-9-]+)\.mp3$/u.exec(request.url?.split("?")[0]);
       const asset = match && assets.get(match[1]);
       if (!asset || !["GET", "HEAD"].includes(request.method)) return false;
       const headers = {

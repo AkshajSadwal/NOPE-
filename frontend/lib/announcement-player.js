@@ -1,6 +1,6 @@
 export const ANNOUNCEMENT_SEEK_THRESHOLD_MS = 400;
 
-export function startAnnouncementPlayer(audio, { durationMs, endOffsetMs, offset, catchUp = false, onState }) {
+export function startAnnouncementPlayer(audio, { durationMs, endOffsetMs, offset, catchUp = false, scheduled = false, onState }) {
   let disposed = false;
   let ended = false;
   let started = false;
@@ -26,11 +26,11 @@ export function startAnnouncementPlayer(audio, { durationMs, endOffsetMs, offset
     else deadline = setTimeout(refreshDeadline, Math.ceil(remaining));
   };
   const sync = () => {
-    if (disposed || ended || !seek || audio.readyState < 1) return;
+    if (disposed || ended || !seek || audio.readyState < (scheduled ? 3 : 1)) return;
     seek = false;
     const elapsed = offset();
     if (elapsed >= durationMs) stop();
-    else if (elapsed > ANNOUNCEMENT_SEEK_THRESHOLD_MS) audio.currentTime = elapsed / 1000;
+    else if (elapsed > (scheduled ? 32 : ANNOUNCEMENT_SEEK_THRESHOLD_MS)) audio.currentTime = elapsed / 1000;
   };
   const start = () => {
     if (disposed || ended) return;
@@ -47,7 +47,7 @@ export function startAnnouncementPlayer(audio, { durationMs, endOffsetMs, offset
     });
   };
   const handlers = {
-    loadedmetadata: sync,
+    [scheduled ? "canplay" : "loadedmetadata"]: sync,
     playing: () => { started = true; update("playing"); },
     waiting: () => update("waiting"),
     pause: () => update("paused"),

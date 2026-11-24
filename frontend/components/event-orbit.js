@@ -8,10 +8,12 @@ import {
 } from "three";
 import { drawHolographicCard } from "../lib/holographic-card";
 import { seededRandom } from "../lib/mascot-controller";
-import { orbitalAngle, orbitalCards, progress } from "../lib/round-presentation";
+import { orbitalCards, orbitMotion, progress } from "../lib/round-presentation";
 
 const smooth = (p) => p * p * (3 - 2 * p);
 const tau = Math.PI * 2;
+// Measured high-frequency onsets in the rising part of the decoded clip.
+const warpAccents = [2230, 2570, 2950, 3935, 4135, 4275];
 
 function makeAtmosphere(random) {
   const colors = ["#61c9ff", "#5687ff", "#bacfff", "#fda272", "#7557aa"];
@@ -90,7 +92,7 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
       return line;
     });
 
-    let frame, fit = 1, lastNow = timeline.startedAt;
+    let frame, fit = 1, lastNow = timeline.startedAt, lastImpact = -1;
     function render(localNow) {
       frame = undefined;
       if (document.hidden) return;
@@ -100,35 +102,42 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
       const shot = progress(now, timeline.startedAt, timeline.endsAt);
       camera.position.set(0.36 * Math.sin(Math.PI * shot), 4.25 * fit, (9.95 - 0.23 * shot) * fit);
       camera.lookAt(0, -0.37, 0);
-      const lock = smooth(progress(now, timeline.lockAt, timeline.revealAt));
-      const materialize = progress(now, timeline.startedAt, timeline.accelerateAt);
+      const { travel, speed } = orbitMotion(timeline, now);
+      const brake = smooth(progress(now, timeline.lockAt, timeline.revealAt));
+      const materialize = smooth(progress(now, timeline.startedAt, timeline.accelerateAt));
       const reveal = smooth(progress(now, timeline.revealAt, timeline.endsAt));
-      const age = Math.max(0, now - timeline.startedAt) / 1000;
-      stars.rotation.y = -age * 0.10;
-      stars.material.opacity = materialize * (0.94 - 0.40 * reveal);
-      rings.forEach((ring) => { ring.material.opacity = materialize * (1 - lock * .73) * 0.15; });
+      const elapsed = now - timeline.startedAt;
+      const accent = warpAccents.reduce((peak, at) => elapsed < at ? peak : Math.max(peak, 1 - (elapsed - at) / 130), 0);
+      const impact = now >= timeline.revealAt ? (1 - progress(now, timeline.revealAt, timeline.revealAt + 330)) ** 2 : 0;
+      if (impact !== lastImpact) {
+        host.style.setProperty("--orbit-impact", impact.toFixed(3));
+        lastImpact = impact;
+      }
+      stars.rotation.y = -travel * 0.26;
+      stars.material.opacity = materialize * (0.6 + 0.28 * speed + 0.12 * accent - 0.26 * reveal);
+      rings.forEach((ring) => { ring.material.opacity = materialize * (0.08 + 0.14 * speed + 0.08 * accent) * (1 - reveal); });
       cards.forEach((card, index) => {
         const mesh = meshes[index];
-        const angle = orbitalAngle(card, selected, timeline, now);
+        const angle = card.angle + travel * card.speed;
         const front = 0.5 + 0.5 * Math.cos(angle);
         const isSelected = card === selected;
         const appears = smooth(progress(materialize, card.ring * 0.15, 0.72 + card.ring * 0.14));
-        const sway = 0.07 * Math.sin(age * 2.4 + card.id * 2.1) * (1 - lock);
+        const sway = 0.07 * Math.sin(travel * 3.2 + card.id * 2.1) * (1 - brake);
         const depth = Math.cos(angle) * card.radius;
         mesh.position.set(Math.sin(angle) * card.radius, card.height + sway, depth);
         mesh.rotation.set(-0.10 + 0.12 * Math.sin(angle), angle, 0.08 * Math.cos(angle));
         mesh.scale.setScalar(orbitCardScale * (0.86 + appears * 0.14));
-        mesh.material.opacity = appears * (0.62 + 0.32 * front + 0.055 * Math.sin(age * 3 + card.id));
+        mesh.material.opacity = appears * (0.54 + 0.32 * front + 0.08 * speed + 0.06 * accent);
         if (isSelected) {
-          mesh.material.opacity += lock * (1 - mesh.material.opacity);
-          if (reveal > 0) {
+          mesh.material.opacity += brake * (1 - mesh.material.opacity);
+          if (now >= timeline.revealAt) {
             const revealScale = fit > 1.2 ? 1.60 : 1.79;
             mesh.position.set(0, card.height * (1 - reveal) + 1.08 * reveal, depth * (1 - reveal) + 4.35 * reveal);
             mesh.rotation.set(-0.10 - 0.33 * reveal, 0, -orbit.rotation.z * reveal);
-            mesh.scale.setScalar(orbitCardScale + reveal * (revealScale - orbitCardScale));
+            mesh.scale.setScalar(orbitCardScale + reveal * (revealScale - orbitCardScale) + 0.08 * impact);
           }
         } else {
-          mesh.material.opacity *= 1 - lock * 0.78 - reveal * 0.19;
+          mesh.material.opacity *= (1 - reveal) ** 2;
         }
       });
       renderer.render(scene, camera);

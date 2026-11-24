@@ -91,7 +91,7 @@ Epic schedules one round per starting player. It ends early when one or zero pla
 
 ### Live game configuration
 
-After applying the Prisma migrations, sign in with the authorized verified Google account and open `/admin`. Save changes to choose TYPE or SELECT for standard matches, turn ordinary or Epic events on or off, enable individual events, or force one enabled ordinary event for testing. Every eligible standard round shows a server-selected event with a 4.8-second holographic reveal. The forced event runs on the first feasible round of each new standard match. Other feasible events can run while that override is still pending. Configuration history shows each saved version and its changes.
+After applying the Prisma migrations, sign in with the authorized verified Google account and open `/admin`. Save changes to choose TYPE or SELECT for standard matches, turn ordinary or Epic events on or off, enable individual events, or force one enabled ordinary event for testing. Every eligible standard round shows a server-selected event with a six-second holographic reveal. The forced event runs on the first feasible round of each new standard match. Other feasible events can run while that override is still pending. Configuration history shows each saved version and its changes.
 
 The ordinary event catalog contains 24 events. **SECOND THOUGHTS** gives players one 10-second window to revise their answers if valid answers collide at the first cutoff. **DANGEROUS ALLIANCE** privately challenges one player to match another human and earn AI immunity for the immediately following round. See [event rules, deployment, and verification](docs/collision-events.md).
 

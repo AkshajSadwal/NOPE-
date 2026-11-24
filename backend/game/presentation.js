@@ -1,10 +1,15 @@
+import { EVENT_SPIN_VOICE } from "./settings.js";
+
 export function selectionTimeline(startedAt, candidates, selectedId, seed, settings) {
   const accelerateAt = startedAt + settings.eventMaterializeMs;
   const searchAt = accelerateAt + settings.eventAccelerateMs;
   const lockAt = searchAt + settings.eventSearchMs;
   const revealAt = lockAt + settings.eventLockMs;
+  const endsAt = revealAt + settings.eventRevealMs;
+  const spin = settings.voices?.get(EVENT_SPIN_VOICE);
   return {
-    startedAt, accelerateAt, searchAt, lockAt, revealAt, endsAt: revealAt + settings.eventRevealMs,
+    startedAt, accelerateAt, searchAt, lockAt, revealAt, endsAt,
+    audio: spin ? { url: spin.url, durationMs: endsAt - startedAt, startedAt, endsAt } : null,
     candidates, selectedId, seed, audioUrl: settings.voices?.get("event-" + selectedId)?.url ?? null,
   };
 }

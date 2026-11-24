@@ -60,10 +60,11 @@ function Announcement({ room, timeline, reduced, audio }) {
   </div>;
 }
 
-export function RoundPresentation({ room, round, reduced, leave, online, audio, chat }) {
+export function RoundPresentation({ room, round, reduced, leave, online, audio, spin, chat }) {
   const element = useRef(null);
   const still = useReducedMotion(reduced);
   const { selection, announcement } = round;
+  const activeAudio = selection ? spin : audio;
   useEffect(() => {
     const dialog = element.current;
     dialog.showModal();
@@ -84,7 +85,9 @@ export function RoundPresentation({ room, round, reduced, leave, online, audio, 
       </div>
       {room.match.roster.some(({ key, aiImmunity }) => key === room.me && aiImmunity) && <ImmunityShield />}
       <div className="presentation-actions">
-        {!selection && audio?.canResume && <button className="button secondary" type="button" onClick={audio.resume}>Play announcement</button>}
+        {activeAudio?.canResume && <button className="button secondary" type="button" onClick={activeAudio.resume}>
+          {selection ? "Play event sound" : "Play announcement"}
+        </button>}
         <button className="presentation-leave" type="button" onClick={leave} disabled={!online}>Leave match</button>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { Lobby, Rooms } from "../backend/game/rooms.js";
 import { announcementTimeline, selectionTimeline } from "../backend/game/presentation.js";
 import { defaults } from "../backend/game/settings.js";
 import { loadVoices } from "../backend/server/voices.js";
-import { orbitalAngle, orbitalCards, visibleDescription } from "../frontend/lib/round-presentation.js";
+import { orbitalCards, orbitMotion, visibleDescription } from "../frontend/lib/round-presentation.js";
 import { makeClock } from "./helpers/clock.js";
 
 const identities = Array.from({ length: 24 }, (_, i) => ({ id: String(i), key: "p" + i, name: "Player " + i, type: "guest", connected: true }));
@@ -206,19 +206,25 @@ describe("authoritative rounds", () => {
 
 describe("ordinary events", () => {
   it("shares a deterministic selection timeline and hides round details until the announcement", () => {
-    const { match, clock, expire } = game(7, 2, () => {}, catalog, false);
+    const { match, clock, expire } = game(7, 2, (match) => {
+      match.settings = { ...defaults, ordinaryEvents: true, epicEvents: false, voices: loadVoices(events) };
+    }, catalog, false);
     const first = match.view("p0").round;
     const selection = first.selection;
     expect(selection.candidates).toContain(selection.selectedId);
     expect(selection.selectedId).toBe(7);
+    expect(selection.audio).toEqual({ url: "/voices/event-spin-electric-warp-6s.mp3", durationMs: 6000,
+      startedAt: selection.startedAt, endsAt: selection.endsAt });
+    expect(selection.revealAt - selection.startedAt).toBe(4825);
     expect(match.view("p1").round.selection).toEqual(selection);
     expect(first).toMatchObject({ event: null, category: null, canInput: false });
-    clock.tick(selection.lockAt - clock.now());
+    clock.tick(selection.endsAt - clock.now() - 1);
     expect(match.view("p0").round.selection).toEqual(selection);
     expect(match.round.started).toBeUndefined();
     expire();
     expect(match.state).toBe("EVENT_ANNOUNCEMENT");
     expect(match.view("p0").round.selection).toBeNull();
+    expect(match.view("p0").round.announcement.audio.startedAt).toBe(selection.endsAt);
     expect(match.view("p0").round.announcement.title).toBe(events[6].title);
     expire();
     expect(match.state).toBe("INPUT");
@@ -228,7 +234,7 @@ describe("ordinary events", () => {
   it("orbits three ways, locks the chosen card, and gives a reconnect the same positions", () => {
     const selection = selectionTimeline(100, events.map(({ id }) => id), 24, 41_876, defaults);
     expect([selection.accelerateAt, selection.searchAt, selection.lockAt, selection.revealAt, selection.endsAt])
-      .toEqual([700, 1500, 3100, 4100, 4900]);
+      .toEqual([600, 2325, 4375, 4925, 6100]);
     const cards = orbitalCards(selection);
     expect(cards).toHaveLength(24);
     for (const ring of [0, 1, 2]) {
@@ -237,17 +243,25 @@ describe("ordinary events", () => {
       expect(members[1].angle - members[0].angle).toBeCloseTo(Math.PI / 4);
     }
     const chosen = cards.find(({ id }) => id === selection.selectedId);
-    const [inner, middle, outer] = cards.map((card) =>
-      orbitalAngle(card, chosen, selection, 2000) - orbitalAngle(card, chosen, selection, 1800));
+    const angleAt = (card, time) => card.angle + orbitMotion(selection, time).travel * card.speed;
+    const [inner, middle, outer] = cards.map((card) => angleAt(card, 2000) - angleAt(card, 1800));
     expect(inner).toBeLessThan(outer);
     expect(outer).toBeLessThan(0);
     expect(middle).toBeGreaterThan(0);
-    expect(Math.cos(orbitalAngle(chosen, chosen, selection, selection.revealAt))).toBeCloseTo(1);
-    expect(orbitalAngle(chosen, chosen, selection, selection.revealAt)).toBe(orbitalAngle(chosen, chosen, selection, selection.endsAt));
+    expect(Math.abs(inner)).toBeGreaterThan(middle);
+    expect(middle).toBeGreaterThan(Math.abs(outer));
+    expect(orbitMotion(selection, selection.startedAt).speed).toBeCloseTo(0.1);
+    expect(orbitMotion(selection, selection.lockAt).speed).toBe(1);
+    expect(orbitMotion(selection, selection.revealAt).speed).toBe(0);
+    for (const time of [selection.accelerateAt, selection.searchAt, selection.lockAt, selection.revealAt]) {
+      expect(orbitMotion(selection, time - 1).speed).toBeCloseTo(orbitMotion(selection, time + 1).speed, 4);
+    }
+    expect(Math.cos(angleAt(chosen, selection.revealAt))).toBeCloseTo(1);
+    expect(angleAt(chosen, selection.revealAt)).toBe(angleAt(chosen, selection.endsAt));
     expect(orbitalCards(JSON.parse(JSON.stringify(selection)))).toEqual(cards);
     const single = orbitalCards({ ...selection, candidates: [5] });
     expect(single).toHaveLength(1);
-    expect(orbitalAngle(single[0], single[0], selection, selection.endsAt)).toBeTypeOf("number");
+    expect(angleAt(single[0], selection.endsAt)).toBeTypeOf("number");
   });
 
   it("resumes the same announcement on reconnect and starts special phases after the full reading period", () => {

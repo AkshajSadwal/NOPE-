@@ -112,6 +112,31 @@ it("does not start a reconnect after the scheduled voice has elapsed", () => {
   player.dispose();
 });
 
+it("catches a cold spin up on canplay and stops at the shared handoff", () => {
+  vi.useFakeTimers();
+  const audio = fakeAudio(0);
+  const startedAt = Date.now();
+  const player = startAnnouncementPlayer(audio, { durationMs: 6000, endOffsetMs: 6000,
+    offset: () => Date.now() - startedAt, catchUp: true, scheduled: true, onState() {} });
+  try {
+    vi.advanceTimersByTime(525);
+    audio.readyState = 1;
+    audio.dispatchEvent(new Event("loadedmetadata"));
+    expect(audio.currentTime).toBe(0);
+    audio.readyState = 3;
+    audio.dispatchEvent(new Event("canplay"));
+    expect(audio.currentTime).toBe(0.525);
+    vi.advanceTimersByTime(422);
+    audio.dispatchEvent(new Event("canplay"));
+    expect(audio.currentTime).toBe(0.525);
+    vi.advanceTimersByTime(5053);
+    expect(audio.pause).toHaveBeenCalledOnce();
+  } finally {
+    player.dispose();
+    vi.useRealTimers();
+  }
+});
+
 it("drops a pending autoplay rejection and cutoff when leaving the announcement", async () => {
   vi.useFakeTimers();
   try {
