@@ -80,7 +80,7 @@ export function makeCatalog(source, { numericFallback = true } = {}) {
 export function loadCatalog(settings) {
   const custom = process.env.CATEGORY_CATALOG;
   if (!custom) {
-    const folder = new URL("../data/categories/", import.meta.url);
+    const folder = resolve(projectRoot, "backend/data/categories");
     let files;
     try { files = readdirSync(folder, { withFileTypes: true }); }
     catch (error) { if (error.code !== "ENOENT") throw error; files = []; }
@@ -89,7 +89,7 @@ export function loadCatalog(settings) {
       const categories = [];
       const hash = createHash("sha256");
       for (const name of names) {
-        const content = readFileSync(new URL(encodeURIComponent(name), folder), "utf8");
+        const content = readFileSync(resolve(folder, name), "utf8");
         const source = JSON.parse(content.replace(/^\uFEFF/u, ""));
         if (!identifier(source?.version) || !Array.isArray(source.categories)) throw new Error("Invalid category catalog: " + name);
         hash.update(content).update("\0");
@@ -98,51 +98,15 @@ export function loadCatalog(settings) {
       return makeCatalog({ version: "library-" + hash.digest("hex").slice(0, 16), categories }, settings);
     }
   }
-  const file = custom ? resolve(projectRoot, custom) : new URL("../data/categories.json", import.meta.url);
+  const file = resolve(projectRoot, custom || "backend/data/categories.json");
   let json;
   try {
     json = readFileSync(file, "utf8");
   } catch (error) {
     if (custom || error.code !== "ENOENT") throw error;
-    json = readFileSync(new URL("../data/sample.json", import.meta.url), "utf8");
+    json = readFileSync(resolve(projectRoot, "backend/data/sample.json"), "utf8");
   }
   return makeCatalog(JSON.parse(json.replace(/^\uFEFF/u, "")), settings);
-}
-
-export function bounds(phase, players, previous) {
-  const lower = { normal: players * 2, hard: players + 1, brutal: 1 };
-  const upper = { normal: Math.ceil(3.5 * players) - 1, hard: Math.floor(2.5 * players), brutal: Math.floor(1.5 * players) };
-  return { min: lower[phase], max: Math.min(upper[phase], previous == null ? LIMIT : previous - 1) };
-}
-
-export function planCategory(match, players, settings, rng) {
-  if (!Number.isInteger(players) || players < 2 || players > 20) return { error: "INVALID_PLAYER_COUNT" };
-  let phase = match.earlyBrutal || match.number >= 7 ? "brutal" : match.number >= 4 ? "hard" : "normal";
-  let interval = bounds(phase, players, match.previous);
-  let earlyBrutal = match.earlyBrutal;
-  if (interval.min > interval.max && phase !== "brutal") {
-    phase = "brutal";
-    earlyBrutal = true;
-    interval = bounds(phase, players, match.previous);
-  }
-  if (interval.min > interval.max) return { error: "RULE_CONFLICT" };
-  const eligible = match.catalog.eligible(interval, match.used);
-  if (!eligible.length) return { error: "CONTENT_UNAVAILABLE" };
-
-  let nearest = eligible;
-  if (phase === "brutal") {
-    const target = settings.brutalCount === "max" ? interval.max : Math.min(players, interval.max);
-    const distance = Math.min(...eligible.map((category) => Math.abs(category.count - target)));
-    nearest = eligible.filter((category) => Math.abs(category.count - target) === distance);
-  }
-  const preferred = nearest.filter((category) => !category.fixture);
-  return { phase, earlyBrutal, interval, eligible, category: pick(preferred.length ? preferred : nearest, rng) };
-}
-
-export function exactCategory(match, count, rng) {
-  const eligible = match.catalog.eligible({ min: count, max: count }, match.used);
-  const actual = eligible.filter((category) => !category.fixture);
-  return pick(actual.length ? actual : eligible, rng);
 }
 
 export function categoryPair(eligible, rng) {

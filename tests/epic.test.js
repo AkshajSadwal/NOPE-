@@ -14,7 +14,7 @@ const seed = (condition) => {
   }
   throw new Error("Missing Epic test seed");
 };
-const epicSeed = seed((roll) => roll > 0.098 && roll < 0.10);
+const epicSeed = seed((roll) => roll > 0.048 && roll < 0.05);
 const catalog = makeCatalog({ version: "test", categories: [
   { id: "traffic", title: "Traffic light colors", answers: ["Red", "Yellow", "Green"] },
 ] }, { numericFallback: false });
@@ -23,7 +23,7 @@ function game({ count = 4, mode = "private", matchSeed = epicSeed, enabled = tru
   const clock = makeClock();
   const audit = [];
   const players = Array.from({ length: count }, (_, i) => ({ id: `u${i}`, key: `p${i}`, type: "credentials", connected: true }));
-  const settings = { ...defaults, answerMode: "SELECT", epicEvents: enabled, epicIntroMs: 25, epicTieHoldMs: 40, epicFlipMs: 60, revealMs: 30 };
+  const settings = { ...defaults, epicEvents: enabled, epicIntroMs: 25, epicTieHoldMs: 40, epicFlipMs: 60, revealMs: 30 };
   const match = new Match({ id: "epic", mode, capacity: 10, players, catalog, settings, clock,
     seed: matchSeed, forcedEvent: 15, audit: (kind, data) => audit.push({ kind, data }), notify() {} });
   const advance = () => clock.tick(match.deadline - clock.now());
@@ -32,7 +32,7 @@ function game({ count = 4, mode = "private", matchSeed = epicSeed, enabled = tru
   return { match, advance, clock, choose, audit };
 }
 
-it.each(["public", "private"])("activates once at the 10%% threshold in %s matches", (mode) => {
+it.each(["public", "private"])("activates once at the five-percent threshold in %s matches", (mode) => {
   const { match, advance, audit } = game({ mode });
   const view = match.view("p0");
   expect(view).toMatchObject({ variant: "epic", roundLimit: 4, state: "EPIC_INTRO" });
@@ -42,7 +42,7 @@ it.each(["public", "private"])("activates once at the 10%% threshold in %s match
   expect(match.view("p0")).toMatchObject({ variant: "epic", roundLimit: 4, state: "INPUT" });
   expect(match.epicRoll).toBe(originalRoll);
   expect(audit.filter(({ kind }) => kind === "match:start")).toHaveLength(1);
-  const outside = seed((roll) => roll >= 0.10 && roll < 0.102);
+  const outside = seed((roll) => roll >= 0.05 && roll < 0.052);
   expect(game({ mode, matchSeed: outside }).match.view("p0").variant).toBe("standard");
   expect(game({ mode, enabled: false }).match.epicRoll).toBeNull();
 });
@@ -74,14 +74,13 @@ it("accepts only current private picks during the exact 15-second input window",
   expect(round.epic.choices).toHaveLength(2);
   expect(round).not.toHaveProperty("choices");
   expect(new Set(round.epic.choices.map(({ text }) => text)).size).toBe(2);
-  expect(round).toMatchObject({ competitors: [], assistEnabled: false, event: null, selection: null });
-  expect(match.assist("p0", round.id)).toEqual({ error: "ASSIST_DISABLED" });
+  for (const field of ["competitors", "abilities", "event", "selection", "quest", "ai"]) expect(round).not.toHaveProperty(field);
   expect(choose("p0", "A")).toMatchObject({ validation: "VALID" });
   expect(choose("p0", "B", 2)).toMatchObject({ validation: "VALID" });
-  expect(choose("p0", "Yellow", 3)).toEqual({ error: "INVALID_EPIC_CHOICE" });
+  expect(choose("p0", "Yellow", 3)).toEqual({ error: "INVALID_ANSWER" });
   expect(choose("p0", "A", 1)).toEqual({ error: "STALE_DRAFT" });
   expect(match.view("p0").round.own).toMatchObject({ seq: 2, text: "B" });
-  expect(match.view("p1").round).toMatchObject({ own: { text: "" }, drafts: [], epic: { totals: null, winner: null } });
+  expect(match.view("p1").round).toMatchObject({ own: { text: "" }, epic: { totals: null, winner: null } });
   expect(choose("spectator", "B")).toEqual({ error: "INPUT_CLOSED" });
   choose("p1", "A");
   match.forfeit("p1");
@@ -103,13 +102,13 @@ it("ends with no credited winner when there are no valid votes", () => {
   advance();
   expect(match.view("p0").round.epic).toMatchObject({ totals: { A: 0, B: 0 }, winner: null, coin: null });
   advance();
-  expect(match.result).toEqual({ kind: "DRAW", keys: [], reason: "EPIC_NO_SURVIVORS" });
+  expect(match.result).toEqual({ kind: "NO_WINNER", keys: [], reason: null });
   expect(audit.at(-1).data.stats.map(({ result }) => result)).toEqual(Array(4).fill("LOSS"));
 });
 
-it("awards a win when a departure leaves one player during input", () => {
-  const { match, advance, clock } = game({ count: 2 });
-  advance();
+it("starts a duel for two Epic finalists and awards a win when one departs", () => {
+  const { match, clock } = game({ count: 2 });
+  expect(match.state).toBe("FINAL_COUNTDOWN");
   match.forfeit("p1");
   clock.tick(15_000);
   expect(match.result).toMatchObject({ kind: "WIN", keys: ["p0"] });
@@ -122,13 +121,25 @@ it("finishes at the original player count with a draw for the surviving humans",
     expect(match.view("p0")).toMatchObject({ roundLimit: 4, round: { number: round }, state: "INPUT" });
     choose("p0", "A");
     choose("p1", "A");
-    if (round < 4) choose("p2", "A");
-    else choose("p2", "B");
+    choose("p2", "A");
     if (round === 1) choose("p3", "B");
     advance();
     advance();
   }
-  expect(match.result).toMatchObject({ kind: "DRAW", keys: ["p0", "p1"] });
+  expect(match.result).toMatchObject({ kind: "DRAW", keys: ["p0", "p1", "p2"] });
+});
+
+it("starts the shared duel after a majority leaves exactly two players", () => {
+  const { match, choose, advance } = game({ count: 3 });
+  advance();
+  choose("p0", "A");
+  choose("p1", "A");
+  choose("p2", "B");
+  advance();
+  expect(match.state).toBe("REVEAL");
+  advance();
+  expect(match.state).toBe("FINAL_COUNTDOWN");
+  expect(match.view("p0").finale.scores).toEqual({ p0: 0, p1: 0 });
 });
 
 it("uses the server timeline for a late mount and shows a still result in reduced motion", () => {

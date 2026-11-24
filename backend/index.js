@@ -3,6 +3,7 @@ import { loadEnvironment, requireSecret } from "../shared/environment.js";
 import { loadVoices } from "./server/voices.js";
 import { database } from "../shared/db.js";
 import { loadGameConfig } from "../shared/game-config.js";
+import { events } from "../shared/v2-rules.js";
 
 loadEnvironment();
 requireSecret("SOCKET_SECRET");
@@ -12,7 +13,6 @@ const [{ defaults }, { loadCatalog }, { createAudit }, { realtime }] = await Pro
 const hostname = process.env.BACKEND_HOST || "localhost";
 const port = Number(process.env.BACKEND_PORT || 3001);
 const catalog = loadCatalog(defaults);
-const { events } = await import("./game/events.js");
 const voices = loadVoices(events);
 if (voices.unmatched.length || voices.missing.length) {
   console.warn("Announcement voices", { unmatched: voices.unmatched, missing: voices.missing });

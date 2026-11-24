@@ -12,6 +12,11 @@
 .admin-row { display: flex; align-items: center; justify-content: space-between; gap: .55rem 1rem; }
 .admin-row select { max-width: min(100%, 17rem); }
 .admin-panel > label.admin-row { flex-wrap: wrap; }
+.admin-panel .admin-row { flex-wrap: wrap; }
+.admin-row input[type="number"] { width: 7rem; max-width: 100%; }
+.admin-json { display: grid; gap: .4rem; }
+.admin-json textarea { width: 100%; resize: vertical; font: .8rem var(--mono); }
+.admin-panel details { padding: .35rem .45rem; border: 1px solid var(--line); border-radius: .4rem; }
 .admin-events { list-style: none; padding: 0; margin: 0; }
 .admin-events li { padding-block: .75rem; border-top: 1px solid var(--line); }
 .admin-events p { font-size: .85rem; }

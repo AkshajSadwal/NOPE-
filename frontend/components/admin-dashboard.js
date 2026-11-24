@@ -4,6 +4,7 @@ import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import { ArrowLeft, RefreshCw, Settings2 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { gameConfigSchema } from "../../shared/game-config";
 
 const endpoint = "/api/admin/config";
 const errors = {
@@ -14,17 +15,23 @@ const errors = {
   ADMIN_REQUIRED: "This account does not have admin access.",
   CONFIG_UNAVAILABLE: "Configuration is temporarily unavailable. Try again shortly.",
 };
-const changeLabels = { answerMode: "Answer mode", ordinaryEvents: "Ordinary events", epicEvents: "Epic Mode",
-  enabledEventIds: "Enabled events", forcedEventId: "Forced event" };
+const changeLabels = { ordinaryEvents: "Ordinary events", epicEvents: "Epic Mode",
+  enabledEventIds: "Enabled events", forcedEventId: "Forced event", rules: "Balancing rules" };
 
 function historyValue(field, value) {
   if (Array.isArray(value)) return value.length ? value.map((id) => "#" + id).join(", ") : "None";
   if (typeof value === "boolean") return value ? "On" : "Off";
+  if (value && typeof value === "object") return JSON.stringify(value);
   return field === "forcedEventId" && value != null ? "#" + value : value ?? "None";
 }
 
-function editable({ answerMode, ordinaryEvents, epicEvents, enabledEventIds, forcedEventId }) {
-  return { answerMode, ordinaryEvents, epicEvents, enabledEventIds, forcedEventId };
+function editable({ ordinaryEvents, epicEvents, enabledEventIds, forcedEventId, rules }) {
+  return { ordinaryEvents, epicEvents, enabledEventIds, forcedEventId, rules };
+}
+
+function NumberField({ label, value, onChange }) {
+  return <label className="admin-row">{label}<input type="number" min={0} step={1} value={value}
+    onChange={(event) => onChange(event.target.value === "" ? "" : Number(event.target.value))} /></label>;
 }
 
 function Toggle({ checked, onChange, label }) {
@@ -38,6 +45,8 @@ export function AdminDashboard() {
   const [record, setRecord] = useState(null);
   const [draft, setDraft] = useState(null);
   const [events, setEvents] = useState([]);
+  const [catalog, setCatalog] = useState(null);
+  const [exchange, setExchange] = useState("");
   const [filter, setFilter] = useState("");
   const [pending, setPending] = useState("load");
   const [feedback, setFeedback] = useState(null);
@@ -62,6 +71,7 @@ export function AdminDashboard() {
       setRecord(data.config);
       setDraft(editable(data.config));
       setEvents(data.events);
+      setCatalog({ abilities: data.abilities, quests: data.quests, questGroups: data.questGroups });
       if (operation !== "load") setFeedback({ text: operation === "reset" ? "Defaults restored." : "Changes saved." });
       try {
         const historyResponse = await fetch("/api/admin/history", { cache: "no-store", signal });
@@ -88,6 +98,30 @@ export function AdminDashboard() {
   function enabled(ids) {
     update({ enabledEventIds: [...ids].sort((a, b) => a - b),
       forcedEventId: ids.includes(draft.forcedEventId) ? draft.forcedEventId : null });
+  }
+  function changeRule(path, value) {
+    setDraft((current) => {
+      const rules = structuredClone(current.rules);
+      const parent = path.slice(0, -1).reduce((item, field) => item[field], rules);
+      parent[path.at(-1)] = value;
+      const forcedEventId = rules.eventWeights[current.forcedEventId] === 0 ? null : current.forcedEventId;
+      return { ...current, rules, forcedEventId };
+    });
+  }
+  function number(path, label) {
+    return <NumberField key={path.join(".")} label={label} value={path.reduce((data, key) => data[key], draft.rules)}
+      onChange={(value) => changeRule(path, value)} />;
+  }
+  function fields(group, keys, suffix = "") {
+    return keys.map((key) => number([group, key], key.replace(/([A-Z])/gu, " $1").toLowerCase() + suffix));
+  }
+  function importSettings() {
+    let result;
+    try { result = gameConfigSchema.safeParse(JSON.parse(exchange)); }
+    catch { setFeedback({ error: true, text: "Invalid JSON." }); return; }
+    if (!result.success) { setFeedback({ error: true, text: errors.INVALID_CONFIG }); return; }
+    setDraft(editable(result.data));
+    setFeedback({ text: "Configuration imported. Save changes to publish it." });
   }
 
   const query = filter.trim().toLowerCase().replace(/^#/u, "");
@@ -123,11 +157,9 @@ export function AdminDashboard() {
           <section className="panel admin-panel" aria-labelledby="match-settings">
             <h2 id="match-settings">Game settings</h2>
             <p className="muted">Saved changes apply when a new match starts.</p>
-            <label className="admin-row">Standard answer mode
-              <select value={draft.answerMode} onChange={(event) => update({ answerMode: event.target.value })}>
-                <option value="TYPE">TYPE</option><option value="SELECT">SELECT</option>
-              </select>
-            </label>
+            {fields("general", ["startingPoints", "maxRounds", "epicPercent", "eventPercent"])}
+            <div className="admin-row"><span>Ready-based early finish</span><Toggle label="Ready-based early finish"
+              checked={draft.rules.general.earlyFinish} onChange={(value) => changeRule(["general", "earlyFinish"], value)} /></div>
             <div className="admin-row"><span>Ordinary events</span><Toggle label="Ordinary events" checked={draft.ordinaryEvents}
               onChange={(ordinaryEvents) => update(ordinaryEvents ? { ordinaryEvents } : { ordinaryEvents, forcedEventId: null })} /></div>
             <div className="admin-row"><span>Epic Mode</span><Toggle label="Epic Mode" checked={draft.epicEvents}
@@ -136,7 +168,8 @@ export function AdminDashboard() {
               <select value={draft.forcedEventId ?? ""} disabled={!draft.ordinaryEvents} aria-describedby="force-explanation"
                 onChange={(event) => update({ forcedEventId: event.target.value ? Number(event.target.value) : null })}>
                 <option value="">None</option>
-                {events.map(({ id, title }) => <option key={id} value={id} disabled={!draft.enabledEventIds.includes(id)}>#{id} {title}</option>)}
+                {events.map(({ id, title }) => <option key={id} value={id}
+                  disabled={!draft.enabledEventIds.includes(id) || draft.rules.eventWeights[id] <= 0}>#{id} {title}</option>)}
               </select>
             </label>
             <p className="muted" id="force-explanation">Requires ordinary events and the selected event to be on. Runs once per new standard match at the first feasible round.</p>
@@ -159,6 +192,42 @@ export function AdminDashboard() {
               </AlertDialog.Root>
             </div>
           </section>
+          <section className="panel admin-panel">
+            <h2>AI and difficulty</h2>
+            {fields("ai", Object.keys(draft.rules.ai))}
+            {draft.rules.difficulty.map((_, i) => <div key={i} className="admin-row">
+              {number(["difficulty", i, 0], "Round " + (i + 1) + " minimum")}
+              {number(["difficulty", i, 1], "Round " + (i + 1) + " maximum")}
+            </div>)}
+          </section>
+          <section className="panel admin-panel">
+            <h2>Timing</h2>
+            {fields("timing", Object.keys(draft.rules.timing).filter((key) => key !== "spin"), " (ms)")}
+          </section>
+          <section className="panel admin-panel">
+            <h2>Abilities</h2>
+            {number(["modifiers", "blackoutIncrease"], "Blackout price increase")}
+            {catalog.abilities.map(({ id, title }) => <div className="admin-row" key={id}>
+              <Toggle label={title} checked={draft.rules.abilities[id].enabled} onChange={(value) => changeRule(["abilities", id, "enabled"], value)} />
+              {number(["abilities", id, "cost"], title + " price")}
+            </div>)}
+          </section>
+          <section className="panel admin-panel">
+            <h2>Quests</h2>
+            <p className="muted">Category weights total {draft.rules.questWeights.reduce((sum, weight) => sum + Number(weight), 0)}%.</p>
+            {catalog.questGroups.map((title, i) => number(["questWeights", i], title + " %"))}
+            {number(["departurePoints"], "Target departure compensation")}
+            {number(["modifiers", "earlyBird"], "Early Bird window (ms)")}
+            {number(["modifiers", "taxTargets"], "Tax Collector target limit")}
+            {catalog.quests.map(({ id, title, objective, category }) => <details key={id}>
+              <summary>Q{id} {title}</summary><p>{objective}</p>
+              <Toggle label={title} checked={draft.rules.quests[id].enabled} onChange={(value) => changeRule(["quests", id, "enabled"], value)} />
+              {number(["quests", id, "weight"], "Relative weight")}
+              {category < 4 && category !== 2 && number(["quests", id, "reward"], "Reward")}
+              {category < 4 && category !== 2 && number(["quests", id, "penalty"], "Failure penalty")}
+              {category === 2 && number(["quests", id, "amount"], id === 17 || id === 24 ? "Transfer percentage" : "Effect amount")}
+            </details>)}
+          </section>
           <section className="panel admin-panel" aria-labelledby="event-settings">
             <h2 id="event-settings">Ordinary events</h2>
             <div className="admin-event-tools">
@@ -173,10 +242,29 @@ export function AdminDashboard() {
                   <div><strong>#{id} {title}</strong><p className="muted">{description}</p></div>
                   <Toggle label={title} checked={checked} onChange={() => enabled(checked
                     ? draft.enabledEventIds.filter((value) => value !== id) : [...draft.enabledEventIds, id])} />
+                  {number(["eventWeights", id], title + " weight")}
                 </li>;
               })}
             </ul>
             {!shown.length && <p className="muted">No events match your search.</p>}
+            <details><summary>Event modifiers</summary>{fields("modifiers", Object.keys(draft.rules.modifiers)
+              .filter((key) => !["blackoutIncrease", "earlyBird", "taxTargets"].includes(key)))}</details>
+          </section>
+          <section className="panel admin-panel">
+            <h2>Finale and Epic</h2>
+            {fields("finale", ["winningScore"])}
+            {fields("finale", ["question", "cooldown", "countdown", "epicAnswer"], " (ms)")}
+            {["add", "multiply", "divisor", "quotient"].map((key) => <div className="admin-row" key={key}>
+              {number(["finale", key, 0], key + " minimum")}{number(["finale", key, 1], key + " maximum")}
+            </div>)}
+          </section>
+          <section className="panel admin-panel">
+            <h2>Import and export</h2>
+            <label className="admin-json">Configuration JSON<textarea value={exchange} onChange={(event) => setExchange(event.target.value)} rows={8} /></label>
+            <div className="admin-actions">
+              <button type="button" className="button secondary" onClick={() => setExchange(JSON.stringify(draft, null, 2))}>Export draft</button>
+              <button type="button" className="button secondary" onClick={importSettings}>Import draft</button>
+            </div>
           </section>
         </fieldset>
         <section className="panel admin-panel" aria-labelledby="config-history">

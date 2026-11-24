@@ -30,7 +30,14 @@ export class Lobby {
   get yes() { return [...this.roster.values()].filter((seat) => seat.yes).length; }
   get accepting() { return this.status !== "RUNNING" && !this.match && this.size < this.capacity; }
   get countDown() { return countdownStates.includes(this.status); }
-  get chatEnabled() { return !this.match?.epicActive; }
+  get chatEnabled() { return this.match ? this.match.chatEnabled : this.status !== "RUNNING"; }
+
+  chatScope(key) {
+    if (!this.chatEnabled) return null;
+    if (!this.match) return "lobby";
+    const person = this.match.player(key);
+    return person && !person.quit ? this.match.id + ":" + (person.alive ? "living" : "eliminated") : null;
+  }
 
   transition(status, duration, reason) {
     this.clock.clear(this.timer);
@@ -101,8 +108,8 @@ export class Lobby {
     this.clock.clear(seat.disconnectTimer);
     this.roster.delete(id);
     if (!this.roster.size) this.chat.clear();
-    else if (this.chatEnabled) this.chat.append(seat.name + (this.match ? " left the match." : " left the lobby."));
-    if (this.match) this.match.forfeit(seat.key);
+    else if (!this.match) this.chat.append(seat.name + " left the lobby.");
+    if (this.match) this.match.forfeit(seat.key, false);
     else {
       if (seat.key === this.host) this.host = [...this.roster.values()].find(({ connected }) => connected)?.key ??
         this.roster.values().next().value?.key ?? null;
@@ -173,7 +180,8 @@ export class Lobby {
       youVoted: seat.yes, yes: this.yes, needed: threshold(this.size),
       spinAudioUrl: this.settings.voices?.get(EVENT_SPIN_VOICE)?.url ?? null,
       roster: [...this.roster.values()].map(({ key, name, connected }) => ({ key, name, connected })),
-      match: this.match?.view(seat.key) ?? null, chatEnabled: this.chatEnabled, startError: this.startError ?? null };
+      match: this.match?.view(seat.key) ?? null, chatEnabled: this.chatEnabled, chatScope: this.chatScope(seat.key),
+      startError: this.startError ?? null };
   }
 }
 
@@ -339,8 +347,8 @@ export class Rooms {
       this.changed(room);
       return { error };
     }
-    const { answerMode, ordinaryEvents, epicEvents, enabledEventIds, forcedEventId, version } = config;
-    return this.createMatch(room, { ...this.settings, answerMode, ordinaryEvents, epicEvents, enabledEventIds,
+    const { rules, ordinaryEvents, epicEvents, enabledEventIds, forcedEventId, version } = config;
+    return this.createMatch(room, { ...this.settings, rules, ordinaryEvents, epicEvents, enabledEventIds,
       forcedEventId, configVersion: version });
   }
 
@@ -351,7 +359,6 @@ export class Rooms {
       notify: () => this.changed(room),
     });
     for (const seat of room.roster.values()) this.clock.clear(seat.disconnectTimer);
-    if (room.chatEnabled) room.chat.append("The match has begun.");
     this.rebalance();
     try { room.match.start(); }
     catch (error) {

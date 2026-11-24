@@ -6,15 +6,16 @@ import { CHAT_HISTORY_LIMIT } from "../../shared/chat";
 
 export function useLive() {
   const socket = useRef(null);
+  const authorized = useRef(null);
   const waiting = useRef(null);
   const boot = useRef(null);
   const lifecycle = useRef(null);
-  const [room, setRoom] = useState(null);
+  const [snapshot, setSnapshot] = useState({ room: null, chat: null });
   const [status, setStatus] = useState("idle");
   const [identity, setIdentity] = useState(null);
   const [error, setError] = useState(null);
   const [connection, setConnection] = useState(0);
-  const [chat, setChat] = useState(null);
+  const { room, chat } = snapshot;
 
   const connect = useCallback(async () => {
     if (socket.current?.connected) return socket.current;
@@ -22,6 +23,11 @@ export function useLive() {
     const signal = lifecycle.current?.signal;
     if (!signal || signal.aborted) throw Error("CONNECTION");
     const connectNow = (async () => {
+      const stale = socket.current;
+      socket.current = null;
+      authorized.current = null;
+      stale?.removeAllListeners();
+      stale?.disconnect();
       setStatus("connecting");
       const getToken = () => fetch("/api/identity", { method: "POST", signal }).then(async (response) => {
         const body = await response.json();
@@ -34,24 +40,19 @@ export function useLive() {
       if (previous && previous !== ticketIdentity.id) {
         sessionStorage.removeItem("ws-room");
         sessionStorage.removeItem("ws-room-identity");
-        socket.current?.removeAllListeners();
-        socket.current?.disconnect();
-        socket.current = null;
-        setRoom(null);
-        setChat(null);
+        setSnapshot({ room: null, chat: null });
         setIdentity(null);
         throw Error("IDENTITY_CHANGED");
       }
       setIdentity(ticketIdentity);
       return new Promise((resolve, reject) => {
-        socket.current?.removeAllListeners();
-        socket.current?.disconnect();
         const client = io(socketUrl, { autoConnect: false, auth: { token }, timeout: 7000 });
         socket.current = client;
         let first = true;
         let refreshing = false;
         let awaitingSnapshot = true;
         let lastSequence = 0;
+        let presentationOffset = Infinity;
         const current = () => !signal.aborted && socket.current === client;
         const timeout = setTimeout(() => {
           if (!first) return;
@@ -67,6 +68,7 @@ export function useLive() {
         signal.addEventListener("abort", abort, { once: true });
         client.on("connect", () => {
           if (!current()) return;
+          authorized.current = null;
           awaitingSnapshot = true;
           lastSequence = 0;
           if (first) {
@@ -79,6 +81,10 @@ export function useLive() {
         client.on("state", ({ room, boot: serverBoot, sequence }) => {
           if (!current() || (sequence != null && sequence <= lastSequence)) return;
           if (sequence != null) lastSequence = sequence;
+          const clientTime = performance.now();
+          if (!room || boot.current !== serverBoot) presentationOffset = Infinity;
+          // Reuse the best room clock sample so a delayed snapshot cannot slide the spin past the server handoff.
+          if (room) presentationOffset = Math.min(presentationOffset, clientTime - room.now);
           if (boot.current && boot.current !== serverBoot && sessionStorage.getItem("ws-room")) setError("SERVER_INTERRUPTED");
           boot.current = serverBoot;
           if (room) {
@@ -88,38 +94,49 @@ export function useLive() {
             sessionStorage.removeItem("ws-room");
             sessionStorage.removeItem("ws-room-identity");
           }
-          setRoom(room ? { ...room, socketUrl, clientTime: performance.now() } : null);
-          setChat((current) => !room?.chatEnabled ? null : current?.roomId === room.id ? current : { roomId: room.id, messages: [] });
+          const reconnect = awaitingSnapshot;
+          const nextRoom = room ? { ...room, socketUrl, clientTime, presentationTime: room.now + presentationOffset } : null;
+          setSnapshot((state) => ({ room: nextRoom, chat: !room?.chatScope ? null :
+            !reconnect && state.chat?.roomId === room.id && state.chat.scope === room.chatScope ? state.chat :
+              { roomId: room.id, scope: room.chatScope, messages: [] } }));
           if (awaitingSnapshot) {
             awaitingSnapshot = false;
+            authorized.current = client;
             setConnection((value) => value + 1);
             setStatus("online");
           }
         });
-        client.on("chat:history", ({ roomId, messages }) => {
+        client.on("chat:history", ({ roomId, scope, messages }) => {
           if (!current()) return;
-          setChat((current) => current?.roomId === roomId ? { roomId, messages } : current);
+          setSnapshot((state) => state.chat?.roomId === roomId && state.chat.scope === scope
+            ? { ...state, chat: { roomId, scope, messages } } : state);
         });
         client.on("chat:message", (message) => {
           if (!current()) return;
-          setChat((current) => {
-            if (current?.roomId !== message.roomId || (current.messages.at(-1)?.sequence ?? 0) >= message.sequence) return current;
-            return { ...current, messages: [...current.messages, message].slice(-CHAT_HISTORY_LIMIT) };
+          setSnapshot((state) => {
+            const current = state.chat;
+            if (!current || current.roomId !== message.roomId || current.scope !== message.scope ||
+                (current.messages.at(-1)?.sequence ?? 0) >= message.sequence) return state;
+            return { ...state, chat: { ...current, messages: [...current.messages, message].slice(-CHAT_HISTORY_LIMIT) } };
           });
         });
         client.on("replaced", () => {
           if (!current()) return;
           socket.current = null;
+          authorized.current = null;
           client.removeAllListeners();
           client.disconnect();
           sessionStorage.removeItem("ws-room");
           sessionStorage.removeItem("ws-room-identity");
-          setRoom(null);
-          setChat(null);
+          setSnapshot({ room: null, chat: null });
           setStatus("offline");
           setError("SESSION_REPLACED");
         });
-        client.on("disconnect", () => { if (current()) setStatus("offline"); });
+        client.on("disconnect", () => {
+          if (!current()) return;
+          authorized.current = null;
+          setStatus("offline");
+        });
         client.on("connect_error", async (event) => {
           if (!current()) return;
           setStatus("offline");
@@ -134,8 +151,8 @@ export function useLive() {
                 client.disconnect();
                 sessionStorage.removeItem("ws-room");
                 sessionStorage.removeItem("ws-room-identity");
-                setRoom(null);
-                setChat(null);
+                authorized.current = null;
+                setSnapshot({ room: null, chat: null });
                 setIdentity(null);
                 setError("IDENTITY_CHANGED");
                 return;
@@ -166,6 +183,7 @@ export function useLive() {
       waiting.current = null;
       const client = socket.current;
       socket.current = null;
+      authorized.current = null;
       client?.removeAllListeners();
       client?.disconnect();
     };
@@ -174,8 +192,10 @@ export function useLive() {
   const command = useCallback(async (name, body, options = {}) => {
     try {
       const client = options.connect ? await connect() : socket.current;
-      if (!client?.connected) return { error: "CONNECTION" };
-      return await client.timeout(2500).emitWithAck(name, body);
+      if (!client?.connected || (name !== "join" && authorized.current !== client)) return { error: "CONNECTION" };
+      const transport = client.id;
+      const reply = await client.timeout(2500).emitWithAck(name, body);
+      return socket.current === client && client.id === transport ? reply : { error: "CONNECTION" };
     } catch (event) {
       return { error: event.message?.match(/^[A-Z_]+$/u) ? event.message : "CONNECTION" };
     }
@@ -184,6 +204,7 @@ export function useLive() {
     if (room || waiting.current || sessionStorage.getItem("ws-room")) return false;
     const client = socket.current;
     socket.current = null;
+    authorized.current = null;
     client?.removeAllListeners();
     client?.disconnect();
     setIdentity(null);

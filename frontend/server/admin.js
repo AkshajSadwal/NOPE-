@@ -1,18 +1,17 @@
 import { z } from "zod";
-import { configDefaults, eventDefinitions, eventIds, loadGameConfig, saveGameConfig } from "../../shared/game-config.js";
+import { configDefaults, eventDefinitions, gameConfigSchema, loadGameConfig, saveGameConfig } from "../../shared/game-config.js";
 import { database } from "../../shared/db.js";
 import { withSession } from "./auth.js";
 import { json, originAllowed, rate, readSmallJson, requestAddress } from "./http.js";
 import { adminIdentity } from "./admin-identity.js";
+import { abilities, quests, questGroups } from "../../shared/v2-rules.js";
+import { loadCatalog } from "../../backend/game/categories.js";
+import { LIMIT } from "../../backend/game/settings.js";
 
-const eventId = z.int().refine((id) => eventIds.includes(id));
 const version = z.int().min(1).max(2_147_483_646);
-const mutation = z.strictObject({ version, answerMode: z.enum(["TYPE", "SELECT"]), ordinaryEvents: z.boolean(),
-  epicEvents: z.boolean(), enabledEventIds: z.array(eventId).max(eventIds.length), forcedEventId: eventId.nullable(),
-}).refine(({ enabledEventIds }) => new Set(enabledEventIds).size === enabledEventIds.length)
-  .refine(({ forcedEventId, ordinaryEvents, enabledEventIds }) =>
-    forcedEventId === null || (ordinaryEvents && enabledEventIds.includes(forcedEventId)));
+const mutation = gameConfigSchema.safeExtend({ version });
 const reset = z.strictObject({ version });
+const metadata = { events: eventDefinitions, abilities, quests, questGroups };
 
 export function adminRoute(operation) {
   const write = operation === "save" || operation === "reset";
@@ -29,13 +28,16 @@ export function adminRoute(operation) {
         const changes = await db.gameConfigChange.findMany({ orderBy: { version: "desc" }, take: 50 });
         return json({ changes });
       }
-      if (!write) return json({ config: await loadGameConfig(db), events: eventDefinitions });
-      const result = (operation === "reset" ? reset : mutation).safeParse(await readSmallJson(request));
+      if (!write) return json({ config: await loadGameConfig(db), ...metadata });
+      const result = (operation === "reset" ? reset : mutation).safeParse(await readSmallJson(request, 24_576));
       if (!result.success) return json({ error: "INVALID_CONFIG" }, 400);
       const { version, ...updates } = result.data;
       if (updates.enabledEventIds) updates.enabledEventIds.sort((a, b) => a - b);
-      const config = await saveGameConfig(db, version, operation === "reset" ? configDefaults() : updates, adminId);
-      return config ? json({ config, events: eventDefinitions }) : json({ error: "CONFIG_CONFLICT" }, 409);
+      const values = operation === "reset" ? configDefaults() : updates;
+      if (process.env.NUMERIC_FALLBACK === "0" && !loadCatalog({ numericFallback: false })
+        .eligible({ min: values.rules.ai.minOptions, max: LIMIT }, new Set()).length) return json({ error: "INVALID_CONFIG" }, 400);
+      const config = await saveGameConfig(db, version, values, adminId);
+      return config ? json({ config, ...metadata }) : json({ error: "CONFIG_CONFLICT" }, 409);
     } catch (error) {
       console.error("Admin configuration operation failed", operation, error.code ?? error.name);
       return json({ error: "CONFIG_UNAVAILABLE" }, 503);

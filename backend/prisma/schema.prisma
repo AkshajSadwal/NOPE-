@@ -73,18 +73,13 @@ model LobbyRecord {
   @@index([roomId, timestamp])
 }
 
-enum AnswerMode {
-  TYPE
-  SELECT
-}
-
 model GameConfig {
   id              Int        @id @default(1)
-  answerMode      AnswerMode
   ordinaryEvents  Boolean
   epicEvents      Boolean
   enabledEventIds Int[]
-  eventCatalogVersion Int    @default(2)
+  eventCatalogVersion Int    @default(3)
+  rules           Json       @default("{}")
   forcedEventId   Int?
   version         Int        @default(1)
   updatedAt       DateTime   @updatedAt

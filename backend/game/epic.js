@@ -1,8 +1,6 @@
 import { pick, sample } from "./random.js";
 import { LIMIT } from "./settings.js";
 
-export const EPIC_CHANCE = 0.10;
-export const EPIC_ANSWER_MS = 15_000;
 export const EPIC_SIDES = Object.freeze(["A", "B"]);
 
 export function planEpicRound(catalog, used, previous, rng) {

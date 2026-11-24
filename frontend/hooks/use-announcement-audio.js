@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ANNOUNCEMENT_SEEK_THRESHOLD_MS, startAnnouncementPlayer } from "../lib/announcement-player";
 
-export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { muted = false, scheduled = false } = {}) {
+export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { muted = false, scheduled = false, beforeStart } = {}) {
   const element = useRef(null);
   const media = useRef(null);
   const [status, setStatus] = useState(null);
   const timing = useRef(null);
-  const { now, clientTime, socketUrl } = room ?? {};
+  const { now, clientTime, presentationTime, socketUrl } = room ?? {};
+  const receivedAt = scheduled || beforeStart ? presentationTime ?? clientTime : clientTime;
   const source = timeline?.url ?? preloadUrl;
   const url = source && socketUrl ? new URL(source, socketUrl).href : null;
   const startedAt = timeline?.startedAt;
@@ -17,9 +18,9 @@ export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { mute
   const key = url && startedAt != null ? scopeId + ":" + startedAt + ":" + url : null;
 
   useEffect(() => {
-    timing.current = { now, receivedAt: clientTime };
+    timing.current = { now, receivedAt };
     media.current?.player.refreshDeadline();
-  }, [now, clientTime]);
+  }, [now, receivedAt]);
 
   useEffect(() => {
     if (!url) return;
@@ -43,25 +44,27 @@ export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { mute
     if (!key) return;
     const offset = () => {
       const { now, receivedAt } = timing.current;
-      return Math.max(0, now + performance.now() - receivedAt - startedAt);
+      return now + performance.now() - receivedAt - startedAt;
     };
-    // A late server snapshot can be a reconnect. Local buffering alone never triggers a seek.
+    // Voice lines reserve a buffer. Only the spin must keep its media position aligned throughout.
     const audio = element.current;
     if (scheduled && audio.currentTime > 0) audio.currentTime = 0;
-    const catchUp = scheduled || timing.current.now - startedAt > ANNOUNCEMENT_SEEK_THRESHOLD_MS;
-    const player = startAnnouncementPlayer(audio, { durationMs, endOffsetMs: endsAt - startedAt, offset, catchUp, scheduled,
+    const catchUp = timing.current.now - startedAt > ANNOUNCEMENT_SEEK_THRESHOLD_MS;
+    const player = startAnnouncementPlayer(audio, { durationMs, endOffsetMs: endsAt - startedAt, offset, catchUp, scheduled, beforeStart,
       onState: (state) => setStatus({ key, state }) });
     media.current = { key, player };
     return () => {
       media.current = null;
       player.dispose();
     };
-  }, [key, startedAt, endsAt, durationMs, scheduled]);
+  }, [key, startedAt, endsAt, durationMs, scheduled, beforeStart]);
 
+  const stop = useCallback(() => media.current?.player.stop(), []);
   const state = status?.key === key ? status.state : null;
   return {
     speaking: state === "playing",
     canResume: !muted && (state === "blocked" || state === "paused"),
     resume: () => { if (media.current?.key === key) media.current.player.play(); },
+    stop,
   };
 }

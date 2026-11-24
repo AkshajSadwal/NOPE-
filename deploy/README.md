@@ -127,7 +127,7 @@ sudo -u nope -H sh -ec '
 '
 ```
 
-4. Confirm `20261122000000_game_config` is applied. It adds `AnswerMode`, the singleton `GameConfig` table, and the versioned `GameConfigChange` audit table. Existing game and account records are preserved. Start both units with `sudo systemctl start nope-backend nope-frontend`. Check `curl -fsS https://your-domain.example/health` and the two service logs. The existing Caddy routing sends `/admin` and `/api/admin/*` to Next.js.
+4. Confirm `20261125000000_v2_rules` is applied. It updates the singleton configuration and retires the V1 answer-mode column while preserving account and game history. The [V2 handoff](../docs/v2-handoff.md) documents the optional NOPE-only reset and rollback. Start both units with `sudo systemctl start nope-backend nope-frontend`. Check `curl -fsS https://your-domain.example/health` and the two service logs. The existing Caddy routing sends `/admin` and `/api/admin/*` to Next.js.
 5. Sign in using the authorized verified Google account. Open `/admin`, save a change, and start a new private match to verify the saved behavior. Verify access with an ordinary account and check that the admin link is absent. Clear any testing override when done. Repeat with the previous setting if needed and observe the configuration version advancing on each save.
 
 Both services must share the same PostgreSQL database. The environment supplies initial and reset defaults, and PostgreSQL supplies the live values. A successful save commits the version and audit row together. Match creation reads from the database on each roster lock. Later configuration changes take effect through `/admin` without a service restart.

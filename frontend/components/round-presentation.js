@@ -5,20 +5,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ScanLine } from "lucide-react";
 import { useReducedMotion, useServerTime } from "../hooks/use-presentation-clock";
 import { visibleDescription } from "../lib/round-presentation";
-import events from "../../backend/game/event-copy.json";
+import catalog from "../../shared/v2-catalog.json";
 import { Robot } from "./robot";
 import { RoomChat } from "./room-chat";
-import { AllianceChallenge, ImmunityShield } from "./collision-events";
 
 const EventOrbit = dynamic(() => import("./event-orbit"), { ssr: false });
-const titles = new Map(events.events.map(({ id, title }) => [id, title]));
+const titles = new Map(catalog.events.map(({ id, title }) => [id, title]));
+
+export function preloadEventOrbit() {
+  return import("./event-orbit");
+}
 
 function Selection({ room, selection, still }) {
   const [timeline] = useState(selection);
   const [failed, setFailed] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const onFailure = useCallback(() => setFailed(true), []);
-  const { now, clientTime } = room;
+  const { now, presentationTime: clientTime = room.clientTime } = room;
   useEffect(() => {
     const reveal = () => setRevealed(true);
     const timer = setTimeout(reveal, Math.max(0, clientTime + timeline.revealAt - now - performance.now()));
@@ -78,12 +81,8 @@ export function RoundPresentation({ room, round, reduced, leave, online, audio, 
       <div className="event-presentation-stage">
         {selection
           ? <Selection room={room} selection={selection} still={still} />
-          : <>
-            <Announcement room={room} timeline={announcement} reduced={still} audio={audio} />
-            {round.allianceChallenge && <AllianceChallenge />}
-          </>}
+          : <Announcement room={room} timeline={announcement} reduced={still} audio={audio} />}
       </div>
-      {room.match.roster.some(({ key, aiImmunity }) => key === room.me && aiImmunity) && <ImmunityShield />}
       <div className="presentation-actions">
         {activeAudio?.canResume && <button className="button secondary" type="button" onClick={activeAudio.resume}>
           {selection ? "Play event sound" : "Play announcement"}

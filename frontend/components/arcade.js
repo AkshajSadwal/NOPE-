@@ -8,7 +8,9 @@ import { Lobby } from "./lobby";
 import { message } from "./messages";
 import { useLive } from "../hooks/use-live";
 import { useAnnouncementAudio } from "../hooks/use-announcement-audio";
+import { useReducedMotion } from "../hooks/use-presentation-clock";
 import { useRoomChat } from "./room-chat";
+import { preloadEventOrbit } from "./round-presentation";
 import { Fu } from "./robot";
 
 const seats = Array.from({ length: 19 }, (_, i) => i + 2);
@@ -22,9 +24,9 @@ function Home({ busy, join, invite, reduced }) {
       <h1>WORD<br /><span>SURVIVAL</span></h1>
       <p>Think fast. Think different.</p>
       <div className="hero-rules">
-        <div><Hash size={18} /><div><strong>Pick a valid answer</strong><span>Every round has a category and a deadline.</span></div></div>
-        <div><Swords size={18} /><div><strong>Avoid matching answers</strong><span>Share a word with a player or the AI and you’re out.</span></div></div>
-        <div><Shield size={18} /><div><strong>Be the last human standing</strong><span>The answer pool shrinks as you advance.</span></div></div>
+        <div><Hash size={18} /><div><strong>Pick and lock an answer</strong><span>Watch the AI risk and finish your private quest.</span></div></div>
+        <div><Swords size={18} /><div><strong>Talk, bargain, and bluff</strong><span>Use points to buy abilities during the match.</span></div></div>
+        <div><Shield size={18} /><div><strong>Survive the round</strong><span>Finalists race to solve arithmetic questions.</span></div></div>
       </div>
     </section>
     <section className="play-rail" aria-label="Play Word Survival">
@@ -66,8 +68,13 @@ export default function Arcade() {
   const [busy, setBusy] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [muted, setMuted] = useState(false);
+  const still = useReducedMotion(reduced);
+  const hasSpin = Boolean(room?.spinAudioUrl);
   const spin = useAnnouncementAudio(room?.id, room?.match?.round?.selection?.audio, room, room?.spinAudioUrl,
     { muted, scheduled: true });
+  useEffect(() => {
+    if (hasSpin && !still) preloadEventOrbit().catch(() => {});
+  }, [hasSpin, still]);
   useEffect(() => {
     const stop = new AbortController();
     queueMicrotask(() => {

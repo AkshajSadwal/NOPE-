@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { loadCatalog, normalize } from "../backend/game/categories.js";
-import { events } from "../backend/game/events.js";
+import { events } from "../shared/v2-rules.js";
 import { announcementTimeline, eliminationTimeline, selectionTimeline } from "../backend/game/presentation.js";
 import { defaults } from "../backend/game/settings.js";
 import { loadVoices } from "../backend/server/voices.js";
@@ -137,6 +137,66 @@ it("catches a cold spin up on canplay and stops at the shared handoff", () => {
   }
 });
 
+it("keeps a preloaded spin at zero and realigns it once after a stall", () => {
+  vi.useFakeTimers();
+  const audio = fakeAudio(4);
+  const startedAt = Date.now();
+  const player = startAnnouncementPlayer(audio, { durationMs: 6000, endOffsetMs: 6000,
+    offset: () => Date.now() - startedAt, scheduled: true, onState() {} });
+  try {
+    expect(audio.currentTime).toBe(0);
+    audio.dispatchEvent(new Event("playing"));
+    vi.advanceTimersByTime(260);
+    audio.currentTime = 0.18;
+    audio.dispatchEvent(new Event("timeupdate"));
+    expect(audio.currentTime).toBe(0.26);
+    vi.advanceTimersByTime(1140);
+    audio.currentTime = 1.4;
+    audio.dispatchEvent(new Event("waiting"));
+    vi.advanceTimersByTime(330);
+    audio.dispatchEvent(new Event("canplay"));
+    expect(audio.currentTime).toBe(1.73);
+    audio.seeking = true;
+    audio.dispatchEvent(new Event("waiting"));
+    vi.advanceTimersByTime(85);
+    audio.dispatchEvent(new Event("canplay"));
+    expect(audio.currentTime).toBe(1.73);
+    expect(audio.play).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(4185);
+    expect(audio.pause).toHaveBeenCalledOnce();
+  } finally {
+    player.dispose();
+    vi.useRealTimers();
+  }
+});
+
+it("starts the preloaded voice at the shared deadline, cutting off the spin first", () => {
+  vi.useFakeTimers();
+  const startedAt = Date.now();
+  const spin = fakeAudio(4);
+  const voice = fakeAudio(4);
+  const calls = [];
+  spin.pause.mockImplementation(() => calls.push("spin stopped"));
+  voice.play.mockImplementation(async () => { calls.push("voice started"); });
+  const elapsed = () => Date.now() - startedAt;
+  const announcement = startAnnouncementPlayer(voice, { durationMs: 3800, endOffsetMs: 5800,
+    offset: () => elapsed() - 6000, beforeStart: () => selection.stop(), onState() {} });
+  const selection = startAnnouncementPlayer(spin, { durationMs: 6000, endOffsetMs: 6000,
+    offset: elapsed, scheduled: true, onState() {} });
+  try {
+    vi.advanceTimersByTime(5999);
+    expect(calls).toEqual([]);
+    vi.advanceTimersByTime(1);
+    expect(calls).toEqual(["spin stopped", "voice started"]);
+    announcement.refreshDeadline();
+    expect(voice.play).toHaveBeenCalledOnce();
+  } finally {
+    selection.dispose();
+    announcement.dispose();
+    vi.useRealTimers();
+  }
+});
+
 it("drops a pending autoplay rejection and cutoff when leaving the announcement", async () => {
   vi.useFakeTimers();
   try {
@@ -157,12 +217,12 @@ it("drops a pending autoplay rejection and cutoff when leaving the announcement"
 
 it("maps every provided MP3, validates its duration and fits event text into the timeline", () => {
   expect(voices.unmatched).toEqual([]);
-  expect(voices.missing).toEqual(["event-23", "event-24"]);
+  expect(voices.missing).toEqual([23, 24, 25, 26, 28, 30, 33, 34, 37].map((id) => "event-" + id));
   for (const event of events) {
     const timeline = announcementTimeline(500, event, { ...defaults, voices });
     const selection = selectionTimeline(0, [event.id], event.id, 0, { ...defaults, voices });
-    expect(selection.audioUrl).toBe(timeline.audio?.url ?? null);
-    if ([23, 24].includes(event.id)) {
+    expect(selection.announcementAudio).toEqual(announcementTimeline(selection.endsAt, event, { ...defaults, voices }).audio);
+    if (voices.missing.includes("event-" + event.id)) {
       expect(timeline.audio).toBeNull();
       expect(timeline.fullTextAt).toBeLessThan(timeline.endsAt);
       continue;

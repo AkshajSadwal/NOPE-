@@ -1,16 +1,18 @@
 import { EVENT_SPIN_VOICE } from "./settings.js";
+import { eventSpin } from "../../shared/event-spin.js";
 
 export function selectionTimeline(startedAt, candidates, selectedId, seed, settings) {
-  const accelerateAt = startedAt + settings.eventMaterializeMs;
-  const searchAt = accelerateAt + settings.eventAccelerateMs;
-  const lockAt = searchAt + settings.eventSearchMs;
-  const revealAt = lockAt + settings.eventLockMs;
-  const endsAt = revealAt + settings.eventRevealMs;
+  const accelerateAt = startedAt + eventSpin.materializedAt;
+  const searchAt = startedAt + eventSpin.riseAt;
+  const lockAt = startedAt + eventSpin.peakAt;
+  const revealAt = startedAt + eventSpin.impactAt;
+  const endsAt = startedAt + eventSpin.durationMs;
   const spin = settings.voices?.get(EVENT_SPIN_VOICE);
   return {
     startedAt, accelerateAt, searchAt, lockAt, revealAt, endsAt,
-    audio: spin ? { url: spin.url, durationMs: endsAt - startedAt, startedAt, endsAt } : null,
-    candidates, selectedId, seed, audioUrl: settings.voices?.get("event-" + selectedId)?.url ?? null,
+    audio: spin ? { url: spin.url, durationMs: eventSpin.durationMs, startedAt, endsAt } : null,
+    candidates, selectedId, seed,
+    announcementAudio: voiceTimeline(endsAt, settings.voices?.get("event-" + selectedId)),
   };
 }
 

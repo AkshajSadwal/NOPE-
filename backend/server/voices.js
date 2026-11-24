@@ -2,6 +2,7 @@ import { createReadStream, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { EVENT_SPIN_VOICE } from "../game/settings.js";
+import legacy from "../game/event-copy.json" with { type: "json" };
 
 const eliminationFiles = [
   "Noone died", "when someone eliminated", "When a single player get eliminated",
@@ -40,7 +41,7 @@ export function mp3DurationMs(bytes) {
 }
 
 export function loadVoices(events, directory = fileURLToPath(new URL("../data/voices/", import.meta.url))) {
-  const expected = new Map(events.map(({ id, title }) => [nameKey(title), "event-" + id]));
+  const expected = new Map([...legacy.events, ...events].map(({ id, title }) => [nameKey(title), "event-" + id]));
   eliminationFiles.forEach((title, index) => expected.set(nameKey(title), "elimination-" + index));
   expected.set(nameKey(EVENT_SPIN_VOICE), EVENT_SPIN_VOICE);
   let files;
@@ -61,7 +62,7 @@ export function loadVoices(events, directory = fileURLToPath(new URL("../data/vo
       throw new Error(file.name + ": " + error.message, { cause: error });
     }
   }
-  const missing = [...expected.values()].filter((id) => !assets.has(id));
+  const missing = [...new Set(expected.values())].filter((id) => !assets.has(id));
   return {
     unmatched, missing,
     get(id) {

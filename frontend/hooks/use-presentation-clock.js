@@ -4,10 +4,11 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 
 export function useServerTime(room, intervalMs, until) {
   const [pulse, setPulse] = useState(() => performance.now());
+  const offset = Math.round((room.presentationTime ?? room.clientTime) - room.now);
+  const localEnd = until + offset;
   useEffect(() => {
     let frame;
     let last = -Infinity;
-    const localEnd = room.clientTime + (until - room.now);
     const tick = (now) => {
       if (now - last >= intervalMs || now >= localEnd) {
         setPulse(now);
@@ -17,8 +18,8 @@ export function useServerTime(room, intervalMs, until) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [room.clientTime, room.now, intervalMs, until]);
-  return room.now + Math.max(0, pulse - room.clientTime);
+  }, [localEnd, intervalMs]);
+  return Math.max(pulse, room.clientTime) - offset;
 }
 
 const query = "(prefers-reduced-motion: reduce)";

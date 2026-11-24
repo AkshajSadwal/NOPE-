@@ -6,14 +6,13 @@ import {
   LineLoop, LineBasicMaterial, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Points,
   PointsMaterial, Scene, SRGBColorSpace, WebGLRenderer,
 } from "three";
+import { eventSpin } from "../../shared/event-spin";
 import { drawHolographicCard } from "../lib/holographic-card";
 import { seededRandom } from "../lib/mascot-controller";
 import { orbitalCards, orbitMotion, progress } from "../lib/round-presentation";
 
 const smooth = (p) => p * p * (3 - 2 * p);
 const tau = Math.PI * 2;
-// Measured high-frequency onsets in the rising part of the decoded clip.
-const warpAccents = [2230, 2570, 2950, 3935, 4135, 4275];
 
 function makeAtmosphere(random) {
   const colors = ["#61c9ff", "#5687ff", "#bacfff", "#fda272", "#7557aa"];
@@ -92,7 +91,7 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
       return line;
     });
 
-    let frame, fit = 1, lastNow = timeline.startedAt, lastImpact = -1;
+    let frame, fit = 1, lastNow = timeline.startedAt, lastImpact;
     function render(localNow) {
       frame = undefined;
       if (document.hidden) return;
@@ -107,11 +106,15 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
       const materialize = smooth(progress(now, timeline.startedAt, timeline.accelerateAt));
       const reveal = smooth(progress(now, timeline.revealAt, timeline.endsAt));
       const elapsed = now - timeline.startedAt;
-      const accent = warpAccents.reduce((peak, at) => elapsed < at ? peak : Math.max(peak, 1 - (elapsed - at) / 130), 0);
-      const impact = now >= timeline.revealAt ? (1 - progress(now, timeline.revealAt, timeline.revealAt + 330)) ** 2 : 0;
-      if (impact !== lastImpact) {
-        host.style.setProperty("--orbit-impact", impact.toFixed(3));
-        lastImpact = impact;
+      const accent = eventSpin.accents.reduce((peak, at) => elapsed < at ? peak : Math.max(peak, 1 - (elapsed - at) / 105), 0);
+      const hasImpact = now >= timeline.revealAt;
+      const pulse = progress(now, timeline.revealAt, timeline.revealAt + 400);
+      const impact = hasImpact ? (1 - pulse) ** 2 : 0;
+      const flash = impact.toFixed(3);
+      if (flash !== lastImpact) {
+        host.style.setProperty("--orbit-impact", flash);
+        host.style.setProperty("--orbit-pulse-size", String(0.55 + 1.35 * pulse));
+        lastImpact = flash;
       }
       stars.rotation.y = -travel * 0.26;
       stars.material.opacity = materialize * (0.6 + 0.28 * speed + 0.12 * accent - 0.26 * reveal);
@@ -130,11 +133,13 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
         mesh.material.opacity = appears * (0.54 + 0.32 * front + 0.08 * speed + 0.06 * accent);
         if (isSelected) {
           mesh.material.opacity += brake * (1 - mesh.material.opacity);
-          if (now >= timeline.revealAt) {
+          if (hasImpact) {
             const revealScale = fit > 1.2 ? 1.60 : 1.79;
+            mesh.renderOrder = 1;
             mesh.position.set(0, card.height * (1 - reveal) + 1.08 * reveal, depth * (1 - reveal) + 4.35 * reveal);
             mesh.rotation.set(-0.10 - 0.33 * reveal, 0, -orbit.rotation.z * reveal);
             mesh.scale.setScalar(orbitCardScale + reveal * (revealScale - orbitCardScale) + 0.08 * impact);
+            mesh.material.color.setScalar(1 + 0.45 * impact);
           }
         } else {
           mesh.material.opacity *= (1 - reveal) ** 2;

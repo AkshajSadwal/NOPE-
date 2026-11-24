@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 
 export function useTime(room, deadline) {
   const [pulse, setPulse] = useState(() => typeof performance !== "undefined" ? performance.now() : 0);
+  const end = deadline == null ? null : Math.ceil(deadline - room.now + (room.presentationTime ?? room.clientTime));
   useEffect(() => {
-    if (deadline == null) return;
-    const end = room.clientTime + deadline - room.now;
+    if (end == null) return;
     let interval;
     function tick() {
       const now = performance.now();
@@ -20,8 +20,8 @@ export function useTime(room, deadline) {
     refresh();
     document.addEventListener("visibilitychange", refresh);
     return () => { clearTimeout(interval); document.removeEventListener("visibilitychange", refresh); };
-  }, [deadline, room.clientTime, room.now]);
-  return deadline == null ? null : Math.max(0, deadline - room.now - Math.max(0, pulse - room.clientTime));
+  }, [end]);
+  return end == null ? null : Math.max(0, end - Math.max(pulse, room.clientTime));
 }
 
 export function Timer({ room, deadline, start, caption = "Time remaining" }) {

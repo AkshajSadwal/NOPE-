@@ -12,6 +12,13 @@ export function seeded(seed) {
 
 export const pick = (values, rng) => values[Math.floor(rng() * values.length)];
 
+export function weighted(values, weight, rng) {
+  const total = values.reduce((sum, value) => sum + weight(value), 0);
+  if (!total) return undefined;
+  let roll = rng() * total;
+  return values.find((value) => (roll -= weight(value)) < 0);
+}
+
 export function sample(values, count, rng) {
   const shuffled = [...values];
   for (let i = 0; i < count; i++) {

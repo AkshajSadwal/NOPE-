@@ -16,8 +16,9 @@ function watchDesktop(notify) {
 
 export function useRoomChat(room, live) {
   const roomId = room?.id;
-  const seat = room?.me;
-  const messages = live.chat?.roomId === roomId ? live.chat?.messages ?? EMPTY : EMPTY;
+  const scope = room?.chatScope;
+  const seat = room?.me && scope ? room.me + ":" + scope : null;
+  const messages = live.chat?.roomId === roomId && live.chat?.scope === scope ? live.chat?.messages ?? EMPTY : EMPTY;
   const [view, setView] = useState(null);
   const current = view?.seat === seat ? view : null;
   const pending = useRef(null);
@@ -45,7 +46,7 @@ export function useRoomChat(room, live) {
   }
 
   return {
-    messages, ownSeat: seat, status: live.status, draft: current?.draft ?? "",
+    messages, ownSeat: room?.me, status: live.status, draft: current?.draft ?? "", scope,
     sending: current?.sending ?? false, error: current?.error, seen: current?.seen ?? 0,
     expanded: current?.expanded, eventExpanded: current?.eventExpanded,
     setExpanded: (open, compact) => update(compact ? { eventExpanded: open } : { expanded: open }),
@@ -55,10 +56,10 @@ export function useRoomChat(room, live) {
   };
 }
 
-export function RoomChat({ chat, compact = false }) {
+export function RoomChat({ chat, compact = false, panel = false }) {
   const id = useId();
   const desktopSize = useSyncExternalStore(watchDesktop, () => window.matchMedia(desktop).matches, () => false);
-  const expanded = compact ? chat.eventExpanded ?? false : chat.expanded ?? desktopSize;
+  const expanded = panel || (compact ? chat.eventExpanded ?? false : chat.expanded ?? desktopSize);
   const log = useRef(null);
   const pinned = useRef(true);
   const latest = chat.messages.at(-1)?.sequence ?? 0;
@@ -87,18 +88,20 @@ export function RoomChat({ chat, compact = false }) {
   }
 
   return <section className={"panel room-chat" + (compact ? " room-chat-in-event" : "")} aria-label="Room chat">
-    <button type="button" className="room-chat-toggle" aria-expanded={expanded} aria-controls={id} onClick={() => chat.setExpanded(!expanded, compact)}>
+    {!panel && <button type="button" className="room-chat-toggle" aria-expanded={expanded} aria-controls={id} onClick={() => chat.setExpanded(!expanded, compact)}>
       <MessageCircle size={17} aria-hidden="true" />
       <strong>Room chat</strong>
       {!expanded && unread > 0 && <span className="room-chat-badge">{unread} new</span>}
       {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-    </button>
+    </button>}
+    {panel && <h2 className="room-chat-toggle">{chat.scope?.endsWith(":eliminated") ? "Eliminated chat" : "Discussion chat"}</h2>}
     <div id={id} hidden={!expanded} className="room-chat-body">
       <ol ref={log} className="room-chat-log" role="log" aria-label="Chat history" onScroll={onScroll} tabIndex={0}>
         {!chat.messages.length && <li className="room-chat-empty">{online ? "No messages yet." : "Waiting for a connection…"}</li>}
         {chat.messages.map((entry) => <li key={entry.id}
           className={entry.senderType === "system" ? "chat-system" : entry.senderId === chat.ownSeat ? "chat-own" : "chat-peer"}>
           <div className="chat-byline"><strong>{entry.senderName}</strong>
+            {entry.recipientId && <small>Private · {entry.senderId === chat.ownSeat ? "To " + entry.recipientName : "To you"}</small>}
             <time dateTime={new Date(entry.createdAt).toISOString()}>{clock.format(entry.createdAt)}</time></div>
           <p>{entry.text}</p>
         </li>)}
@@ -107,7 +110,7 @@ export function RoomChat({ chat, compact = false }) {
       <form className="room-chat-form" onSubmit={(event) => { event.preventDefault(); void chat.send(); }}>
         <label className="sr-only" htmlFor={id + "-message"}>Chat message</label>
         <input id={id + "-message"} value={chat.draft} onChange={(event) => chat.edit(event.target.value)}
-          placeholder="Write a message…" maxLength={CHAT_LIMIT} disabled={!online} autoComplete="off" enterKeyHint="send" />
+          placeholder={panel ? "Message or @player number" : "Write a message…"} maxLength={CHAT_LIMIT} disabled={!online} autoComplete="off" enterKeyHint="send" />
         <button className="button secondary" type="submit" disabled={!online || !chat.draft.trim() || chat.sending}>
           <Send size={14} aria-hidden="true" /> <span>Send</span>
         </button>

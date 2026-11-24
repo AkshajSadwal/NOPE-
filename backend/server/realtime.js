@@ -12,7 +12,8 @@ const cap = z.int().min(2).max(20);
 const id = z.string().max(80).min(1);
 const room = z.object({ roomId: id });
 const round = z.object({ roundId: id });
-const answerWindow = round.extend({ inputPhase: z.enum(["initial", "reconsideration"]).optional() });
+const action = round.extend({ requestId: id }).strict();
+const inputWindow = z.enum(["discussion", "second-thoughts", "cursed", "rescue"]);
 const chatMessage = room.extend({ text: z.string().max(CHAT_LIMIT) }).strict();
 const commands = {
   join: z.discriminatedUnion("mode", [
@@ -26,9 +27,18 @@ const commands = {
   vote: room.extend({ yes: z.boolean(), generation: z.int().nonnegative() }),
   start: room,
   capacity: room.extend({ capacity: cap }),
-  draft: answerWindow.extend({ seq: z.int().positive().max(2_000_000), text: z.string().max(MAX_ANSWER_LENGTH).regex(/^[^\p{Cc}\p{Cf}]*$/u) }),
-  assist: answerWindow,
-  ballot: round.extend({ stage: z.enum(["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"]), value: z.union([z.int(), id]) }),
+  draft: round.extend({ seq: z.int().positive().max(2_000_000), text: z.string().max(MAX_ANSWER_LENGTH).regex(/^[^\p{Cc}\p{Cf}]*$/u) }),
+  action: z.discriminatedUnion("kind", [
+    action.extend({ kind: z.literal("select"), answerId: id, window: inputWindow }),
+    action.extend({ kind: z.literal("lock"), window: inputWindow }),
+    action.extend({ kind: z.literal("ready"), ready: z.boolean() }),
+    action.extend({ kind: z.literal("purchase"), ability: z.int().min(1).max(11), target: id.optional(), answerId: id.optional() }),
+    action.extend({ kind: z.literal("freeReroll") }),
+    action.extend({ kind: z.literal("transfer"), target: id, amount: z.int().min(1).max(1_000_000) }),
+    action.extend({ kind: z.literal("decline") }),
+    action.extend({ kind: z.literal("categoryVote"), categoryId: id }),
+    z.strictObject({ kind: z.literal("solve"), requestId: id, questionId: id, answer: z.int().min(0).max(10_000) }),
+  ]),
 };
 
 export function realtime(http, { clock, settings, catalog, audit, readConfig }) {
@@ -55,16 +65,20 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
       if (!socket) return;
       socket.data.stateSequence = (socket.data.stateSequence ?? 0) + 1;
       socket.emit("state", { boot, sequence: socket.data.stateSequence, room: value });
-      const roomId = value?.chatEnabled ? value.id : null;
-      if (socket.data.chatRoom === roomId) return;
+      const roomId = value?.chatScope ? value.id : null;
+      const scope = value?.chatScope ?? null;
+      if (socket.data.chatRoom === roomId && socket.data.chatScope === scope) return;
       socket.data.chatRoom = roomId;
-      if (roomId) socket.emit("chat:history", { roomId, messages: rooms.rooms.get(roomId).chat.messages });
+      socket.data.chatScope = scope;
+      if (roomId) socket.emit("chat:history", { roomId, scope, messages: rooms.rooms.get(roomId).chat.history(scope, value.me) });
     },
     publishChat(room, message) {
       if (!room.chatEnabled) return;
-      for (const id of room.roster.keys()) {
+      for (const [id, seat] of room.roster) {
         const socket = sockets.get(id);
-        if (socket?.data.chatRoom === room.id) socket.emit("chat:message", message);
+        const scope = room.chatScope(seat.key);
+        if (socket?.data.chatRoom === room.id && socket.data.chatScope === scope &&
+            room.chat.visible(message, scope, seat.key)) socket.emit("chat:message", message);
       }
     },
   });
@@ -107,16 +121,12 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
     }
     if (!current.match) return { error: "NO_MATCH" };
     const key = current.roster.get(id).key;
-    if (name === "assist") return current.match.assist(key, data.roundId, data.inputPhase);
     if (name === "draft") {
       const draft = current.match.draft(key, data);
-      if (!draft.error && (current.match.epicActive || current.match.round.inputMode === "SELECT" || current.match.inputPhase)) {
-        // Selection reconciliation survives a lost acknowledgment. Only the submitting seat receives its draft.
-        rooms.publish(id, current.view(id));
-      }
+      if (!draft.error) rooms.publish(id, current.view(id));
       return draft;
     }
-    return current.match[name](key, data);
+    return current.match.action(key, data);
   }
 
   io.on("connection", (socket) => {
@@ -140,17 +150,23 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
       if (!seat?.connected || current.id !== parsed.data.roomId || !rooms.rooms.has(current.id)) {
         return ack({ error: "STALE_ROOM" });
       }
-      if (!current.chatEnabled) return ack({ error: "CHAT_DISABLED" });
-      // The nickname comes from the current server-issued ticket. The public
-      // sender identifier is the room seat key, never an account or guest ID.
-      current.chat.append(text, { key: seat.key, name: identity.name });
+      const scope = current.chatScope(seat.key);
+      if (!scope) return ack({ error: "CHAT_DISABLED" });
+      const actor = current.match?.player(seat.key) ?? seat;
+      if (/@player/iu.test(text)) {
+        const target = /^@player([1-9]\d?)\s+(.+)$/iu.exec(text);
+        const recipient = target && current.match?.players.find(({ number, key }) => number === Number(target[1]) && key !== seat.key);
+        if (!recipient || /@player/iu.test(target[2]) || current.chatScope(recipient.key) !== scope) return ack({ error: "INVALID_CHAT_TARGET" });
+        current.chat.append(target[2], actor, scope, recipient);
+      } else current.chat.append(text, actor, scope);
       return ack({ ok: true });
     });
     for (const [name, schema] of Object.entries(commands)) {
       socket.on(name, async (body, ack) => {
         if (typeof ack !== "function") return;
         if (sockets.get(identity.id) !== socket) return ack({ error: "SESSION_REPLACED" });
-        if (!rates(identity.id + ":" + name, name === "draft" ? 30 : 8, name === "draft" ? 1000 : 5000)) {
+        const fast = name === "draft" || name === "action";
+        if (!rates(identity.id + ":" + name, fast ? 30 : 8, fast ? 1000 : 5000)) {
           return ack({ error: "RATE_LIMIT" });
         }
         const parsed = schema.safeParse(body);

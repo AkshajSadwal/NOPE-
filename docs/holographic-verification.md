@@ -1,5 +1,7 @@
 # Holographic event release verification
 
+This record includes pre-V2 gameplay checks. The [V2 handoff](v2-handoff.md) describes current match rules and acceptance checks.
+
 ## Gameplay and animation
 
 `backend/game/events.js` filters the ordinary event registry by feasibility and the saved enabled IDs. `backend/game/match.js` chooses from that pool in every eligible standard round. A feasible forced event takes priority and consumes the override. An infeasible override stays pending while the usual selection proceeds. A disabled or empty ordinary pool moves directly into the normal input phase. Epic keeps its separate seeded roll and round state machine.

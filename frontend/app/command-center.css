@@ -1,0 +1,67 @@
+.v2-match { display: grid; gap: .8rem; min-width: 0; }
+.v2-match-header { position: sticky; top: .35rem; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .65rem .9rem; }
+.v2-match-header > div:first-child { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .65rem; }
+.v2-match-header .section-label { color: var(--accent); flex-basis: 100%; }
+.v2-match-status { display: flex; align-items: center; gap: .55rem; }
+.v2-match-status .clock { margin: 0; min-width: 0; padding: .35rem .55rem; }
+.v2-match-status .clock strong { font-size: clamp(1.1rem, 3vw, 1.6rem); }
+.v2-match-status .clock span { white-space: nowrap; }
+.v2-points { display: inline-flex; align-items: center; gap: .3rem; color: #ffd78b; white-space: nowrap; }
+.v2-grid { display: grid; grid-template-columns: minmax(10.75rem, .84fr) minmax(19rem, 2fr) minmax(11rem, 1.04fr); gap: .8rem; align-items: start; }
+.v2-grid.v2-simple { grid-template-columns: minmax(0, 2.5fr) minmax(11rem, 1fr); }
+.v2-private, .v2-social, .v2-center, .v2-quest, .v2-shop { display: grid; gap: .7rem; min-width: 0; }
+.v2-tab-arena { min-width: 0; }
+.v2-center, .v2-quest, .v2-shop { padding: clamp(.75rem, 2vw, 1.2rem); overflow-wrap: anywhere; }
+.v2-quest { border-color: #6b53a6; }
+.v2-quest h2, .v2-shop h2 { display: flex; align-items: center; gap: .38rem; margin: 0; font: 700 .85rem/1.4 var(--mono); }
+.v2-quest h2 { color: #d6c7ff; }
+.v2-quest p, .v2-center p { margin: 0; }
+.v2-outcome { color: #d6c7ff; }
+.v2-ability .button { width: 100%; justify-content: space-between; text-align: left; min-width: 0; font-size: .78rem; }
+.v2-ability b { color: #ffd78b; white-space: nowrap; }
+.v2-ability small { display: block; margin-top: .22rem; }
+.v2-ledger, .v2-score { list-style: none; margin: .35rem 0; padding: 0; display: grid; gap: .35rem; }
+.v2-ledger li, .v2-score li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .6rem; padding: .35rem .5rem; background: var(--surface-raised); border-radius: .35rem; }
+.v2-ledger li b, .v2-finale li b { color: #ffd78b; }
+.v2-center .event-card, .v2-center .arena-heading, .v2-center .notice { margin: 0; }
+.v2-center-actions:empty { display: none; }
+.v2-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.1rem), 1fr)); gap: .45rem; }
+.v2-answers .button { display: grid; justify-content: stretch; align-content: center; gap: .15rem; min-height: 3.2rem; text-align: left; min-width: 0; overflow-wrap: anywhere; }
+.v2-answers .button[aria-pressed="true"] { background: #1a3a62; }
+.v2-safe { color: #79e8ba; }
+.v2-lock { display: flex; flex-wrap: wrap; gap: .5rem; }
+.v2-lock p { flex-basis: 100%; font-size: .83rem; }
+.v2-purchase label, .v2-broker label, .v2-finale form { display: grid; gap: .35rem; }
+.v2-broker, .v2-finale form { display: grid; gap: .6rem; }
+.v2-finale h2 { font: 800 clamp(1.6rem, 6vw, 3.5rem)/1.15 var(--mono); color: var(--accent); margin: .6rem 0; }
+.v2-social .roster span { overflow-wrap: anywhere; min-width: 0; }
+.v2-social .roster .icon-button { width: 44px; min-height: 44px; margin-left: auto; }
+.v2-speaking { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.v2-tabs, .v2-shortcut { display: none; }
+.v2-match .button { min-height: 44px; }
+@media (max-width: 900px) {
+  .v2-grid { grid-template-columns: minmax(9.5rem, .8fr) minmax(17rem, 2fr) minmax(9.5rem, 1fr); gap: .55rem; }
+}
+@media (max-width: 760px) {
+  .v2-match { padding-bottom: calc(4.3rem + env(safe-area-inset-bottom)); }
+  .v2-grid, .v2-grid.v2-simple { grid-template-columns: minmax(0, 1fr); }
+  .v2-match-header { padding: .45rem .55rem; gap: .35rem; }
+  .v2-match-header .phase { font-size: .63rem; }
+  .v2-center-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .v2-shortcut { display: inline-flex; }
+  .v2-answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-match:not([data-tab="arena"]) .v2-tab-arena,
+  .v2-match:not([data-tab="quest"]) .v2-tab-quest,
+  .v2-match:not([data-tab="abilities"]) .v2-tab-abilities,
+  .v2-match:is([data-tab="arena"], [data-tab="chat"]) .v2-private,
+  .v2-match:not([data-tab="chat"]) .v2-grid:not(.v2-simple) > .v2-social { display: none; }
+  .v2-tabs { position: fixed; z-index: 5; bottom: 0; inset-inline: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: .24rem .45rem calc(.24rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .v2-tabs button { display: grid; justify-items: center; align-content: center; gap: .2rem; min-height: 44px; border: 0; border-radius: .35rem;
+    background: transparent; color: var(--muted); font-size: .7rem; }
+  .v2-tabs button[aria-current] { color: var(--accent); background: var(--surface-raised); }
+  .v2-match[data-tab="chat"] .room-chat-log { max-height: min(38dvh, 19rem); }
+  .v2-purchase { width: calc(100% - 1rem); max-width: none; }
+  .v2-match:has(.room-chat-form input:focus, .v2-finale input:focus) .v2-tabs { display: none; }
+  .v2-match :is(.room-chat-form input, .v2-finale input) { scroll-margin-block: 6rem 3rem; }
+}

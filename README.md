@@ -1,6 +1,6 @@
-# Word Survival
+# NOPE V2.0 / Word Survival
 
-Word Survival is a live multiplayer word game. Pick a valid answer before the deadline. Matching a player or the AI normally eliminates you, and the last human wins.
+NOPE is a live multiplayer word game. Choose and lock an answer, bluff in chat, complete your private quest, and spend points on abilities. Matching Fu can eliminate you. The final duel is a race to solve arithmetic.
 
 ## Run locally on Windows
 
@@ -22,13 +22,13 @@ Open [the game](http://localhost:3000). The standalone Socket.IO service uses [p
 | `npm.cmd run lint` | Source lint |
 | `npm.cmd run test:smoke` | Live authentication, Socket.IO and gameplay checks |
 
-For the smoke test, start both services with `ORDINARY_EVENTS=0` and `EPIC_EVENTS=0`, then run the test in a second terminal. Set `SMOKE_URL` if the frontend uses a different origin. Use a fresh disposable PostgreSQL database if verifying accounts because the test creates an account and match records. A fresh database initializes match configuration from those environment defaults.
+For smoke testing, scoped database setup and reset, and the manual acceptance checklist, see [V2 handoff](docs/v2-handoff.md).
 
 ## Project layout
 
 - `frontend/` owns the Next.js App Router, account and identity routes, Socket.IO client, and game presentation.
 - `backend/` owns the Node entry point, realtime rooms, authoritative game engine, category catalog, Prisma schema, migrations, imports, and audit logging.
-- `shared/` holds the server-only environment, token, origin, and database utilities used by the two services.
+- `shared/` holds the configuration schema and catalogues, plus the server environment, token, origin, and database utilities.
 - `tests/` contains focused game and presentation checks. `references/` contains the provided robot screenshot and recording.
 
 ## Lobby invites
@@ -37,7 +37,7 @@ Both private and public waiting rooms show an eight-character room code plus sep
 
 ## Room chat
 
-Chat follows the room from the lobby through the match and its results, including for eliminated players. Private rematches retain the room’s history. Public **Queue Again** opens the new lobby’s chat. Each active room keeps its latest 100 messages in memory. History disappears when the room closes or the backend restarts.
+The lobby has its own chat. Standard discussion separates living and eliminated players. Start a message with `@player2` and a space to send it privately to Player 2 in your audience. Epic and the Final Duel suspend chat. Reconnect history uses the same server authorization as live messages.
 
 ## Accounts, PostgreSQL and Google sign-in
 
@@ -46,7 +46,7 @@ Guest play works without PostgreSQL or an environment file. For accounts and per
 ```sql
 CREATE ROLE nope_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
 \password nope_app
-CREATE DATABASE nope OWNER nope_app;
+CREATE DATABASE nope_v2_dev OWNER nope_app;
 ```
 
 ```powershell
@@ -54,7 +54,7 @@ Copy-Item .env.example .env
 node -p "require('node:crypto').randomBytes(48).toString('base64url')"
 ```
 
-Uncomment `DATABASE_URL` and enter your password, URL-encoded as needed. Leave the Google settings blank. For a fresh setup, run the Node command twice and store the two different values as `AUTH_SECRET` and `SOCKET_SECRET`. Keep any existing working keys. Local development reuses the Auth.js key stored under `.local-data/` when no key is provided, and the root development command supplies a temporary socket key when needed. Production requires explicit stable signing keys. The frontend reads `AUTH_SECRET` first and supports the existing `NEXTAUTH_SECRET` alias. Then apply the existing Prisma migration.
+Set `DATABASE_URL` to the local `nope_v2_dev` database, with the password URL-encoded as needed. Leave Google settings blank for local credentials testing. For a fresh setup, run the Node command twice and store the different values as `AUTH_SECRET` and `SOCKET_SECRET`. Keep existing working keys. Local development reuses the Auth.js key stored under `.local-data/` when no key is provided, and the root development command supplies a temporary socket key when needed. Production requires explicit stable signing keys. The frontend reads `AUTH_SECRET` first and supports `NEXTAUTH_SECRET`. Apply the Prisma migrations before starting the app.
 
 ```powershell
 npm.cmd run db:migrate
@@ -85,18 +85,12 @@ Keep `backend/data/voices/` in the backend deploy and forward `/voices/*` throug
 
 ### Epic Mode
 
-Each public or private match has a 10% chance of becoming Epic when its roster locks and Epic Mode is enabled. Epic starts with a rules briefing from the charcoal-and-crimson mascot. Each round gives all players the same two valid options and 15 seconds to choose in secret. The larger side survives. A nonzero tie triggers one server-selected coin flip for the whole room. An unanswered round with no valid votes ends with no winner.
+Epic has a configurable 5% default chance when the roster locks. It preserves the 15-second A/B vote, majority survival, and server-selected coin flip for nonzero ties. Two survivors enter the Final Duel, one wins, and zero means no winner. The original starting-roster round cap still permits a shared draw with more than two survivors.
 
-Epic schedules one round per starting player. It ends early when one or zero players survive. If several players survive the last scheduled round, they share the result. Chat, ordinary events, Answer Assist, and the AI opponent are disabled during Epic. [Decisions](DECISIONS.md)
+### Standard matches and administration
 
-### Live game configuration
+Standard rounds use selectable answers. The default flow is a six-second event spin when an event is available, a 15-second briefing, and a 90-second discussion. Locking and readiness are separate. Players start each match with 3 PT and receive one private quest per eligible round. Two survivors, or all survivors at the 11-round limit, enter the Final Duel.
 
-After applying the Prisma migrations, sign in with the authorized verified Google account and open `/admin`. Save changes to choose TYPE or SELECT for standard matches, turn ordinary or Epic events on or off, enable individual events, or force one enabled ordinary event for testing. Every eligible standard round shows a server-selected event with a six-second holographic reveal. The forced event runs on the first feasible round of each new standard match. Other feasible events can run while that override is still pending. Configuration history shows each saved version and its changes.
-
-The ordinary event catalog contains 24 events. **SECOND THOUGHTS** gives players one 10-second window to revise their answers if valid answers collide at the first cutoff. **DANGEROUS ALLIANCE** privately challenges one player to match another human and earn AI immunity for the immediately following round. See [event rules, deployment, and verification](docs/collision-events.md).
-
-SELECT offers the category's canonical answers and keeps the last choice accepted before the deadline. Trust Issues temporarily requires typing, with no answer list, validation feedback, or Answer Assist during input. Epic uses its separate two-choice vote.
-
-PostgreSQL stores the singleton configuration and the audit history. At first use and on **Restore defaults**, `ORDINARY_EVENTS` and `EPIC_EVENTS` supply the two global default switches. The other defaults are TYPE, all ordinary events enabled individually, and no forced event. Both processes should use the same bootstrap environment. Once initialized, the saved row takes precedence. At roster lock the backend reads the latest committed version and freezes it for that match. If a configured database cannot be read, new matches wait for a successful retry. Guest-only operation without `DATABASE_URL` uses the environment defaults and TYPE. [VM update procedure](deploy/README.md#update-an-existing-vm-for-live-configuration)
+After applying migrations, sign in with the authorized verified Google account at `/admin`. PostgreSQL persists validated balancing rules and revision history. Each newly locked roster reads a frozen snapshot. A forced event runs once in its first feasible standard round. Guest-only operation uses the same V2 defaults, including the environment’s ordinary and Epic event switches.
 
 `/health` checks access to live configuration when PostgreSQL is configured. HTTP 503 indicates configuration is unavailable. Guest-only mode has no database readiness check.

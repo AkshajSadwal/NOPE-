@@ -42,7 +42,13 @@
 .event-orbit-canvas::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   opacity: var(--orbit-impact, 0);
-  background: radial-gradient(ellipse at 50% 54%, #cbf9ff62, #59dfff35 26%, #8467e228 49%, transparent 75%);
+  background: radial-gradient(ellipse at 50% 54%, #cbf9ff78, #59dfff42 26%, #8467e23b 49%, transparent 75%);
+}
+.event-orbit-canvas::before {
+  content: ""; position: absolute; left: 50%; top: 54%; width: 36%; aspect-ratio: 1.85; border-radius: 50%;
+  border: 1px solid #83e9ff98; box-shadow: 0 0 1.2rem #5687ff88, inset 0 0 .8rem #8467e25e;
+  pointer-events: none; opacity: var(--orbit-impact, 0);
+  transform: translate(-50%, -50%) scale(var(--orbit-pulse-size, .55));
 }
 .presentation-actions { display: flex; flex-wrap: wrap; gap: .55rem; justify-content: center; margin-top: .45rem; }
 .presentation-leave { min-height: 34px; color: var(--muted); font-size: .76rem; padding: .25rem .7rem; border-radius: 6px; }

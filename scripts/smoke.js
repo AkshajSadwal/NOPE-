@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import { io } from "socket.io-client";
 
@@ -95,14 +95,14 @@ async function account() {
     body: JSON.stringify({ name: "Smoke Player" }) })).status, 200);
   const actor = await player(request);
   assert.equal(actor.identity.name, "Smoke Player");
-  actor.verifyDraw = async () => {
+  actor.verifyWin = async () => {
     for (let i = 0; i < 40; i++) {
       const response = await request("/api/profile");
       const profile = await response.json();
-      if (profile.stats?.DRAW === 1) return;
+      if (profile.stats?.WIN === 1) return;
       await delay(100);
     }
-    throw Error("The account's draw statistic was not recorded");
+    throw Error("The account's win statistic was not recorded");
   };
   actor.verifySignOut = async () => {
     actor.socket.disconnect();
@@ -122,31 +122,22 @@ async function privateMatch(host, guest) {
   await ok(guest, "join", { mode: "private", code: lobby.code });
   await host.wait((room) => room?.roster.length === 2, "two private seats");
   await ok(host, "start", { roomId: lobby.id });
-  const input = await host.wait((room) => room?.match?.state === "INPUT", "input opens with events off");
-  assert.equal(input.match.round.selection, null);
+  const input = await host.wait((room) => room?.match?.state === "FINAL_QUESTION", "two-seat duel question");
+  const question = input.match.finale.question;
+  assert.equal(question.solution, undefined);
+  assert.equal(input.chatEnabled, false);
   guest.room = null;
   guest.socket.io.engine.close();
-  const rejoined = await guest.wait((room) => room?.match?.round?.id, "round snapshot after reconnect");
-  assert.equal(rejoined.match.round.id, input.match.round.id);
-  const current = await host.wait((room) => room?.match?.state === "INPUT", "input opens", 15_000);
-  const roundId = current.match.round.id;
-  assert.equal(current.match.round.ai, null);
-  await ok(host, "assist", { roundId });
-  const assisted = await host.wait((room) => room?.match?.round?.assist?.length, "private Answer Assist");
-  assert.equal(assisted.match.round.assist.length, Math.ceil(current.match.round.category.count / 2));
-  assert.equal(guest.room.match.round.assist, null);
-  const answer = assisted.match.round.assist[0];
-  assert.equal((await host.command("draft", { roundId, seq: 1, text: answer })).validation, "VALID");
-  const restored = new Promise((resolve) => host.socket.once("connect", resolve));
-  host.socket.io.engine.close();
-  await Promise.race([restored, delay(5000).then(() => { throw Error("Reconnect timed out"); })]);
-  await host.wait((room) => room?.match?.round.own.seq === 1, "restored draft and assist");
-  assert.equal(host.room.match.round.assist[0], answer);
-  await ok(guest, "draft", { roundId, seq: 1, text: answer });
-  await host.wait((room) => room?.match?.result?.kind === "DRAW", "actual match reaches a draw", 42_000);
-  assert.equal(host.room.match.round.results.length, 2);
-  assert.deepEqual(host.room.match.round.results.map(({ reason }) => reason), ["ANSWER_COLLISION", "ANSWER_COLLISION"]);
-  await host.verifyDraw?.();
+  const restored = await guest.wait((room) => room?.match?.finale?.question?.id, "duel reconnect");
+  assert.equal(restored.match.finale.question.id, question.id);
+  const [left, operator, right] = question.text.split(" ");
+  const x = Number(left), y = Number(right);
+  const answer = ({ "+": x + y, "\u2212": x - y, "\u00d7": x * y, "\u00f7": x / y })[operator];
+  await ok(host, "action", { kind: "solve", requestId: randomUUID(), questionId: question.id, answer });
+  await host.wait((room) => room?.match?.finale?.scores?.[input.me] === 1, "server score");
+  await ok(guest, "leave", { roomId: lobby.id });
+  await host.wait((room) => room?.match?.result?.keys.includes(input.me), "remaining finalist wins");
+  await host.verifyWin?.();
 }
 
 async function publicRoom() {
@@ -167,7 +158,14 @@ async function publicRoom() {
   const again = await p.wait((room) => room?.state === "COUNTDOWN_VOTE", "fresh countdown after grace");
   assert.equal(again.yes, 4);
   assert(again.deadline - again.now > 4800);
-  await p.wait((room) => room?.match?.state === "INPUT", "public match begins", 18_000);
+  await p.wait((room) => room?.match?.state === "BRIEFING", "public match begins");
+  const live = await p.wait((room) => room?.match?.state === "DISCUSSION", "public discussion starts", 20_000);
+  const { round } = live.match;
+  assert.equal(live.match.points, 3); assert.ok(round.own.quest); assert.equal(round.ai, undefined);
+  await ok(p, "action", { kind: "select", roundId: round.id, requestId: randomUUID(), window: "discussion", answerId: round.choices[0].id });
+  await ok(p, "action", { kind: "lock", roundId: round.id, requestId: randomUUID(), window: "discussion" });
+  await ok(p, "action", { kind: "ready", roundId: round.id, requestId: randomUUID(), ready: true });
+  await p.wait((room) => room?.match?.round?.own?.ready, "server accepted separate readiness");
 }
 
 try {
@@ -184,8 +182,8 @@ try {
   assert.equal(wrongOrigin.status, 403);
   await Promise.all([privateMatch(host, guest), publicRoom()]);
   await signedIn?.verifySignOut();
-  console.log("Smoke passed: separate HTTP and socket origins, two simultaneous rooms, direct input with events off, vote grace, private assist, reconnect, and final draw.");
-  if (signedIn) console.log("PostgreSQL signup, password checks, case-insensitive uniqueness, invite callback, profile edits, persisted draw, and guest access after sign-out passed.");
+  console.log("Smoke passed: separate HTTP and socket origins, two simultaneous rooms, vote grace, briefing, private quest, select and lock, readiness, a reconnecting finalist, and server scoring.");
+  if (signedIn) console.log("PostgreSQL signup, password checks, case-insensitive uniqueness, invite callback, profile edits, persisted win, and guest access after sign-out passed.");
 } finally {
   for (const socket of sockets) socket.disconnect();
 }
