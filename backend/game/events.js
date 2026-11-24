@@ -19,15 +19,6 @@ export const events = source.events.map((event, i) => ({
 
 export const smallerCategoryNotice = source.tie;
 
-export function eventSchedule(rng) {
-  const guaranteed = Math.floor(rng() * 3);
-  return Array.from({ length: 3 }, (_, i) => {
-    if (i === guaranteed) return { slot: "guaranteed", active: true, roll: null };
-    const roll = rng();
-    return { slot: "chance", active: roll < 0.25, roll };
-  });
-}
-
 export function selectEvent(match, base, roster, settings, rng, forcedId) {
   const revivable = match.players.filter((player) => !player.alive && !player.quit);
   const revival = revivable.length ? planCategory(match, roster.length + 1, settings, rng) : null;
@@ -53,7 +44,8 @@ export function selectEvent(match, base, roster, settings, rng, forcedId) {
     22: count < 3 ? "NEEDS_THREE_ANSWERS" : null,
   };
   const candidates = events.filter(({ id }) => !reasons[id] && (settings.enabledEventIds?.includes(id) ?? true));
-  const event = forcedId ? candidates.find((candidate) => candidate.id === forcedId) : pick(candidates, rng);
+  const forced = candidates.find(({ id }) => id === forcedId);
+  const event = forced ?? pick(candidates, rng);
   const plan = { event, candidates: candidates.map(({ id }) => id), reasons, category: base.category, base };
   switch (event?.id) {
     case 1: return { ...plan, base: revival, category: revival.category, role: pick(revivable, rng).key };

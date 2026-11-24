@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Crosshair, Hash, Radio, Settings2, Shield, Swords, UserRound, Users, X, Zap } from "lucide-react";
 import { Account } from "./account";
 import { Arena } from "./arena";
@@ -79,7 +79,7 @@ export default function Arcade() {
       if (query.has("error")) { setPage("account"); setError("ACCOUNT_UNAVAILABLE"); }
     });
     fetch("/api/identity", { signal: stop.signal }).then((response) => response.json())
-      .then((value) => setInfo({ ...value, loading: false }))
+      .then((value) => { if (!stop.signal.aborted) setInfo({ ...value, loading: false }); })
       .catch(() => { if (!stop.signal.aborted) setInfo({ loading: false, user: null, accounts: false, google: false }); });
     return () => stop.abort();
   }, [setError]);
@@ -97,12 +97,8 @@ export default function Arcade() {
       return result;
     } finally { setBusy(false); }
   }
-  // A room invite should join immediately without a second click. Run at most
-  // once per page navigation, even if the socket publishes a new room state.
-  useEffect(() => {
-    if (!autoInvite || autoJoinAttempted.current || room || page !== "home" || status === "connecting") return;
-    autoJoinAttempted.current = true;
-    join(autoInvite).then((result) => {
+  const joinInvite = useEffectEvent((invite) => {
+    join(invite).then((result) => {
       setAutoInvite(null);
       if (!result?.error) {
         setInvite("");
@@ -113,8 +109,11 @@ export default function Arcade() {
         window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
       }
     });
-    // The ref prevents retries while waiting for the account panel or a connection restore.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useEffect(() => {
+    if (!autoInvite || autoJoinAttempted.current || room || page !== "home" || status === "connecting") return;
+    autoJoinAttempted.current = true;
+    joinInvite(autoInvite);
   }, [autoInvite, page, room, status]);
   function toggleMotion(event) {
     const enabled = event.target.checked;
@@ -145,7 +144,7 @@ export default function Arcade() {
         <label className="setting"><span><strong>Reduce motion</strong><small>Disable transitions and animated effects.</small></span><input type="checkbox" checked={reduced} onChange={toggleMotion} /></label>
         <button className="button secondary" onClick={() => setPage("home")}>Done</button>
       </section>}
-      {page === "account" && !room && <Account info={info} close={() => setPage("home")}
+      {page === "account" && !room && <Account key={info.user?.id ?? "guest"} info={info} close={() => setPage("home")}
         disconnectIdle={live.disconnectIdle} onNameChange={(name) => setInfo((current) =>
           current.user ? { ...current, user: { ...current.user, name } } : current)} />}
       {room && <div className={page === "settings" ? "behind-settings" : ""} hidden={page === "settings"}>

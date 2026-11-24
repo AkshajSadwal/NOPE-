@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronUp, MessageCircle, Send } from "lucide-react";
-import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CHAT_LIMIT } from "../../shared/chat";
 import { message as errorMessage } from "./messages";
 
@@ -21,6 +21,10 @@ export function useRoomChat(room, live) {
   const [view, setView] = useState(null);
   const current = view?.seat === seat ? view : null;
   const pending = useRef(null);
+  const markRead = useCallback((sequence) => setView((previous) => {
+    if (previous?.seat === seat && (previous?.seen ?? 0) >= sequence) return previous;
+    return { ...(previous?.seat === seat ? previous : { seat }), seen: sequence };
+  }), [seat]);
   const update = (change) => setView((previous) => ({
     ...(previous?.seat === seat ? previous : { seat }),
     ...change,
@@ -46,10 +50,7 @@ export function useRoomChat(room, live) {
     expanded: current?.expanded, eventExpanded: current?.eventExpanded,
     setExpanded: (open, compact) => update(compact ? { eventExpanded: open } : { expanded: open }),
     edit: (draft) => update({ draft, error: null }),
-    markRead: (sequence) => setView((previous) => {
-      if (previous?.seat === seat && (previous.seen ?? 0) >= sequence) return previous;
-      return { ...(previous?.seat === seat ? previous : { seat }), seen: sequence };
-    }),
+    markRead,
     send,
   };
 }
@@ -63,18 +64,17 @@ export function RoomChat({ chat, compact = false }) {
   const latest = chat.messages.at(-1)?.sequence ?? 0;
   const unread = chat.messages.filter(({ sequence, senderId }) => sequence > chat.seen && senderId !== chat.ownSeat).length;
   const online = chat.status === "online";
-  const jump = () => {
+  const { markRead } = chat;
+  const jump = useCallback(() => {
     if (!log.current) return;
     log.current.scrollTop = log.current.scrollHeight;
     pinned.current = true;
-    chat.markRead(latest);
-  };
+    markRead(latest);
+  }, [latest, markRead]);
 
   useLayoutEffect(() => {
     if (expanded && pinned.current) jump();
-    // Scroll only when a message arrives or the panel expands, rather than when the draft changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expanded, latest]);
+  }, [expanded, jump]);
 
   useEffect(() => {
     if (!expanded) pinned.current = true;

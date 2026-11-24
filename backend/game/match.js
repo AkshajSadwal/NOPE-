@@ -1,7 +1,7 @@
 import { categoryView, normalize, planCategory } from "./categories.js";
-import { eventSchedule, jackpot, selectEvent, setupInput, smallerCategoryNotice, voteWinner } from "./events.js";
+import { jackpot, selectEvent, setupInput, smallerCategoryNotice, voteWinner } from "./events.js";
 import { newSeed, pick, sample, seeded } from "./random.js";
-import { announcementTimeline, competitorStatus, eliminationTimeline, spinTimeline } from "./presentation.js";
+import { announcementTimeline, competitorStatus, eliminationTimeline, selectionTimeline } from "./presentation.js";
 import { EPIC_ANSWER_MS, EPIC_CHANCE, planEpicRound, resolveEpicRound } from "./epic.js";
 
 const byKey = (list, key) => list.find((item) => item.key === key);
@@ -68,7 +68,6 @@ export class Match {
     this.notify = notify;
     this.seed = seed;
     this.rng = seeded(seed);
-    this.scheduleRng = seeded(seed + ":schedule");
     this.epicRoll = settings.epicEvents ? seeded(seed + ":epic")() : null;
     this.epicActive = this.epicRoll !== null && this.epicRoll < EPIC_CHANCE;
     this.roundLimit = this.epicActive ? this.players.length : null;
@@ -138,43 +137,44 @@ export class Match {
     const base = epic ? { phase: "epic", interval: epic.bounds, category: epic.category, earlyBrutal: false }
       : planCategory(this, roster.length, this.settings, this.rng);
     if (base.error) return this.void(base.error);
-    const slot = (this.number - 1) % 3;
-    if (!epic && slot === 0) this.schedule = eventSchedule(this.scheduleRng);
-    const schedule = this.schedule?.[slot] ?? null;
     const forced = !epic && this.settings.ordinaryEvents && this.forcedEventRound === null &&
       (this.settings.enabledEventIds?.includes(this.forcedEvent) ?? true) ? this.forcedEvent : null;
-    const plan = !epic && this.settings.ordinaryEvents && (forced || schedule.active)
+    const plan = !epic && this.settings.ordinaryEvents
       ? selectEvent(this, base, roster, this.settings, this.rng, forced)
       : { base, category: base.category };
-    if (forced && plan.event) this.forcedEventRound = this.number;
-    if (plan.role && plan.event.id === 1) {
-      const revived = byKey(this.players, plan.role);
-      revived.alive = true;
-      roster.push(revived);
-    }
+    const activated = forced != null && plan.event?.id === forced;
+    if (activated) this.forcedEventRound = this.number;
+    if (plan.role && plan.event.id === 1) roster.push(byKey(this.players, plan.role));
     this.earlyBrutal = plan.base.earlyBrutal;
     if (plan.event?.id === 4 && plan.base.phase === "brutal") this.brutalBonus = true;
 
     const round = this.round = {
       number: this.number, id: this.id + "." + this.number, phase: plan.base.phase,
-      interval: plan.base.interval, category: plan.category, event: plan.event, schedule,
+      interval: plan.base.interval, category: plan.category, event: plan.event,
       entrants: roster.map(({ key }) => key), drafts: new Map(), assists: new Map(), ballots: new Map(),
       candidates: plan.candidates ?? [], ineligible: plan.reasons ?? {},
       params: { role: plan.role ?? null, baseCount: plan.baseCount ?? null, options: plan.pairs ?? [] },
       auditTimes: {}, ai: [], rows: null,
     };
     round.inputMode = epic ? null : plan.event?.id === 16 ? "TYPE" : this.settings.answerMode ?? "TYPE";
-    round.forced = forced ? { id: forced, activated: Boolean(plan.event), reason: plan.reasons[forced] ?? null } : null;
+    round.forced = forced ? { id: forced, activated, reason: plan.reasons[forced] ?? null } : null;
     if (epic) {
       round.epicChoices = epic.choices;
       this.openInput();
       return;
     }
-    if (plan.candidates && !plan.event && !forced) round.params.error = "EVENT_POOL_UNAVAILABLE";
-    const visualRandom = seeded(this.seed + ":wheel:" + round.number);
-    round.spin = spinTimeline(this.clock.now(), plan.event, Math.floor(visualRandom() * 4), this.settings);
-    this.transitionAt("EVENT_SPIN", round.spin.endsAt, () => {
-      if (!round.event) return this.afterIntro();
+    if (!round.event) {
+      if (plan.candidates) round.params.error = "EVENT_POOL_UNAVAILABLE";
+      return this.afterIntro();
+    }
+    const visualRandom = seeded(this.seed + ":selection:" + round.number);
+    round.selection = selectionTimeline(this.clock.now(), round.candidates, plan.event.id,
+      Math.floor(visualRandom() * 2 ** 32), this.settings);
+    this.transitionAt("EVENT_SELECTION", round.selection.endsAt, () => {
+      if (round.event.id === 1) {
+        const revived = byKey(this.players, round.params.role);
+        if (!revived.quit) revived.alive = true;
+      }
       round.announcement = announcementTimeline(this.clock.now(), round.event, this.settings);
       this.transitionAt("EVENT_ANNOUNCEMENT", round.announcement.endsAt, () => this.afterIntro());
     });
@@ -243,7 +243,7 @@ export class Match {
 
   canInput(key) {
     return ["INPUT", "CURSED"].includes(this.state) && this.round.entrants.includes(key) &&
-      !byKey(this.players, key).quit && this.clock.now() < this.inputDeadline(key);
+      byKey(this.players, key).alive && this.clock.now() < this.inputDeadline(key);
   }
 
   draft(key, { roundId, seq, text }) {
@@ -379,9 +379,9 @@ export class Match {
       ai: { mode: round.event?.id === 15 ? "copied" : round.ai.length ? "random" : "absent",
         at: round.aiAt, answers: round.ai.map(({ id }) => id), excluded: exclusions.map(({ id }) => id),
         matches: round.ai.map((answer) => round.rows.filter((row) => row.answer === answer).length) },
-      event: { id: round.event?.id ?? null, version: round.event?.version ?? null, schedule: round.schedule,
+      event: { id: round.event?.id ?? null, version: round.event?.version ?? null,
         candidates: round.candidates, ineligible: round.ineligible, role, baseCount, deadlines: round.auditTimes,
-        wheel: round.spin, announcementEndedAt: round.announcement?.endsAt ?? null,
+        selection: round.selection ?? null, announcementEndedAt: round.announcement?.endsAt ?? null,
         capOverride: round.event?.capOverride ?? false, shrinkOverride: round.event?.shrinkOverride ?? false,
         options: options.map(({ id, count }) => ({ id, count })), trap: trap?.id ?? null, spy: spy ?? null,
         leaked: leak?.id ?? null, initial: initial ?? null, ...effects },
@@ -451,7 +451,7 @@ export class Match {
         ? round.entrants.filter((other) => other !== key)
         : eventId === 19 ? [round.params.spy[key]].filter(Boolean) : [] : [];
     const showResults = (state === "REVEAL" || state === "FINISHED") && round.rows && round.connectedAtLock;
-    const preparing = state === "EVENT_SPIN";
+    const preparing = state === "EVENT_SELECTION";
     const event = !preparing && round.event ? { id: eventId, title: round.event.title,
       description: eventId === 20 && round.params.options[0]?.count !== round.params.options[1]?.count
         ? "Vote for the category you want to play. Each option shows its valid-answer count."
@@ -464,7 +464,7 @@ export class Match {
       ...view, round: { id: round.id, number: round.number, phase: round.phase, event,
         inputMode: preparing ? null : round.inputMode,
         ...(round.inputMode === "SELECT" && draftVisibleStates.includes(state) && { choices: round.category.answers.map(({ text }) => text) }),
-        spin: preparing ? round.spin : null,
+        selection: preparing ? round.selection : null,
         announcement: state === "EVENT_ANNOUNCEMENT" ? round.announcement : null,
         eliminationAudio: state === "REVEAL" ? round.eliminationAudio : null,
         ...(this.epicActive && { epic: {

@@ -37,7 +37,7 @@ function clients() {
   };
 }
 
-beforeEach(() => { context.db = clients()(); context.session = googleSession; });
+beforeEach(() => { vi.stubEnv("APP_ORIGIN", "https://nope.example"); context.db = clients()(); context.session = googleSession; });
 afterEach(() => vi.unstubAllEnvs());
 
 it.each([

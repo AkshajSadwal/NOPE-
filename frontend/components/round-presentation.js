@@ -1,66 +1,60 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ScanLine } from "lucide-react";
 import { useReducedMotion, useServerTime } from "../hooks/use-presentation-clock";
-import { progress, visibleDescription, WHEEL_SEGMENTS, wheelAngle, wheelPopup } from "../lib/round-presentation";
+import { visibleDescription } from "../lib/round-presentation";
+import events from "../../backend/game/event-copy.json";
 import { Robot } from "./robot";
 import { RoomChat } from "./room-chat";
 
-const radius = 95;
-const edge = 22.5 * Math.PI / 180;
-const x = radius * Math.sin(edge);
-const y = radius * Math.cos(edge);
-const wedge = `M100 100 L${100 - x} ${100 - y} A95 95 0 0 1 ${100 + x} ${100 - y} Z`;
+const EventOrbit = dynamic(() => import("./event-orbit"), { ssr: false });
+const titles = new Map(events.events.map(({ id, title }) => [id, title]));
 
-function Wheel({ room, spin, now, reduced, round }) {
-  const stopped = now >= spin.stoppedAt;
-  const angle = reduced && !stopped ? 0 : wheelAngle(spin, now);
-  const exiting = now >= spin.closesAt;
-  const mode = exiting ? "EXIT" : stopped ? spin.outcome === "YES" ? "EVENT_YES" : "EVENT_NO" : now < spin.spinAt ? "ROUND_START" : "NERVOUS";
-  const enteredAt = room.clientTime + (exiting ? spin.closesAt : spin.stoppedAt) - room.now;
-  return <div className="wheel-content">
-    <p className="section-label presentation-kicker">Round {round}</p>
-    <h2 id="round-presentation-title">EVENT?</h2>
-    <div className="wheel-frame" aria-hidden="true">
-      <svg className="wheel-disc" viewBox="0 0 200 200" style={{ transform: `rotate(${angle}deg)` }}>
-        {WHEEL_SEGMENTS.map((label, index) => <g key={index} transform={`rotate(${index * 45} 100 100)`}>
-          <path d={wedge} className={label === "YES" ? "wheel-yes" : "wheel-no"} />
-          <text x="100" y="44" textAnchor="middle" dominantBaseline="middle">{label}</text>
-        </g>)}
-        <circle cx="100" cy="100" r="95" className="wheel-outline" />
-      </svg>
-      <div className="wheel-hub"><Robot mode={mode} enteredAt={stopped ? enteredAt : undefined} reduced={reduced} /></div>
-      <span className="wheel-pointer" hidden={reduced && !stopped} />
+function Selection({ room, selection, still }) {
+  const [timeline] = useState(selection);
+  const [failed, setFailed] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const onFailure = useCallback(() => setFailed(true), []);
+  const { now, clientTime } = room;
+  useEffect(() => {
+    const reveal = () => setRevealed(true);
+    const timer = setTimeout(reveal, Math.max(0, clientTime + timeline.revealAt - now - performance.now()));
+    return () => clearTimeout(timer);
+  }, [clientTime, now, timeline]);
+  const showTitle = revealed || now >= timeline.revealAt;
+  return <div className="event-selection" data-revealed={showTitle}>
+    <div className="orbit-stage" aria-hidden="true">
+      <div className="orbit-fallback">
+        {timeline.candidates.length > 1 && <i />}
+        {timeline.candidates.length > 2 && <i />}
+        <span><ScanLine size={38} /></span>
+      </div>
+      {!still && !failed && <EventOrbit timeline={timeline} nowAtReceipt={now} receivedAt={clientTime} onFailure={onFailure} />}
     </div>
-    <p id="round-presentation-status" className="wheel-status" data-outcome={stopped ? spin.outcome : undefined} role="status">
-      {stopped ? spin.outcome === "YES" ? "YES!" : "NO EVENT" : now < spin.spinAt ? "Get ready" : "Spinning"}
-    </p>
+    <h2 id="round-presentation-title" className="orbit-caption" role="status">
+      {showTitle ? titles.get(timeline.selectedId) : "Selecting event…"}
+    </h2>
   </div>;
 }
 
-function Announcement({ room, timeline, now, reduced, audio }) {
-  const bubble = reduced ? 1 : progress(now, timeline.startedAt, timeline.titleAt + 150);
-  const titleProgress = now < timeline.titleAt ? 0 : reduced ? 1 : progress(now, timeline.titleAt, timeline.titleFinishedAt);
+function Announcement({ room, timeline, reduced, audio }) {
+  const now = useServerTime(room, reduced ? 150 : 45, timeline.endsAt);
   const printing = timeline.audio ? audio?.speaking : now >= timeline.descriptionAt && now < timeline.fullTextAt;
   const exiting = now >= timeline.endsAt - 550;
-  const mode = exiting ? "EXIT" : printing ? "SPEAKING" : now < timeline.descriptionAt ? "EVENT_YES" : "HAPPY";
-  const phaseAt = exiting ? timeline.endsAt - 550 : printing ? timeline.descriptionAt : now >= timeline.fullTextAt ? timeline.fullTextAt : timeline.startedAt;
+  const mode = exiting ? "EXIT" : printing ? "SPEAKING" : "HAPPY";
+  const phaseAt = exiting ? timeline.endsAt - 550 : printing ? timeline.descriptionAt : timeline.startedAt;
   const enteredAt = room.clientTime + phaseAt - room.now;
-  const words = visibleDescription(timeline, now);
   return <div className="announcement-content">
-    <p className="section-label presentation-kicker">Round event</p>
-    <div className="speech-bubble" style={{ opacity: bubble, transform: `translateY(${(1 - bubble) * 12}px)` }}>
-      <h2 id="round-presentation-title" style={{ opacity: titleProgress, transform: reduced ? undefined : `translateY(${(1 - titleProgress) * 8}px)` }}>
-        {timeline.title}
-      </h2>
+    <div className="speech-bubble">
+      <h2 id="round-presentation-title">{timeline.title}</h2>
       <div className="speech-copy">
         <p className="speech-measure" aria-hidden="true">{timeline.description}</p>
-        <p className="speech-words" aria-hidden="true">{words}</p>
+        <p className="speech-words" aria-hidden="true">{reduced ? timeline.description : visibleDescription(timeline, now)}</p>
       </div>
     </div>
-    <p id="round-presentation-status" className="sr-only" aria-live="polite">
-      {now >= timeline.fullTextAt ? timeline.description : ""}
-    </p>
+    <p className="sr-only" role="status">{timeline.description}</p>
     <Robot mode={mode} wordMs={timeline.wordMs} enteredAt={enteredAt} reduced={reduced} />
   </div>;
 }
@@ -68,10 +62,7 @@ function Announcement({ room, timeline, now, reduced, audio }) {
 export function RoundPresentation({ room, round, reduced, leave, online, audio, chat }) {
   const element = useRef(null);
   const still = useReducedMotion(reduced);
-  const { spin, announcement } = round;
-  const now = useServerTime(room, 32, spin?.endsAt ?? announcement.endsAt);
-  const pose = spin && !still ? wheelPopup(spin, now) : null;
-  const opacity = pose?.opacity ?? (still || !announcement ? 1 : progress(now, announcement.startedAt, announcement.titleAt));
+  const { selection, announcement } = round;
   useEffect(() => {
     const dialog = element.current;
     dialog.showModal();
@@ -79,14 +70,18 @@ export function RoundPresentation({ room, round, reduced, leave, online, audio, 
   }, []);
 
   return <dialog ref={element} className="round-modal" aria-labelledby="round-presentation-title"
-    style={{ opacity, transform: pose ? `scale(${pose.scale})` : undefined }}
-    aria-describedby="round-presentation-status" onCancel={(event) => event.preventDefault()}>
+    onCancel={(event) => event.preventDefault()}>
     <div className="round-modal-main">
-      {spin
-        ? <Wheel room={room} spin={spin} now={now} round={round.number} reduced={still} />
-        : <Announcement room={room} timeline={announcement} now={now} reduced={still} audio={audio} />}
-      {!spin && audio?.canResume && <button className="button secondary" type="button" onClick={audio.resume}>Play announcement</button>}
-      <button className="presentation-leave" type="button" onClick={leave} disabled={!online}>Leave match</button>
+      <p className="section-label presentation-kicker">Round {round.number} event</p>
+      <div className="event-presentation-stage">
+        {selection
+          ? <Selection room={room} selection={selection} still={still} />
+          : <Announcement room={room} timeline={announcement} reduced={still} audio={audio} />}
+      </div>
+      <div className="presentation-actions">
+        {!selection && audio?.canResume && <button className="button secondary" type="button" onClick={audio.resume}>Play announcement</button>}
+        <button className="presentation-leave" type="button" onClick={leave} disabled={!online}>Leave match</button>
+      </div>
     </div>
     {chat && <RoomChat chat={chat} compact />}
   </dialog>;

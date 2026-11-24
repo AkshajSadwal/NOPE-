@@ -3,7 +3,7 @@
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import { ArrowLeft, RefreshCw, Settings2 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const endpoint = "/api/admin/config";
 const errors = {
@@ -14,6 +14,14 @@ const errors = {
   ADMIN_REQUIRED: "This account does not have admin access.",
   CONFIG_UNAVAILABLE: "Configuration is temporarily unavailable. Try again shortly.",
 };
+const changeLabels = { answerMode: "Answer mode", ordinaryEvents: "Ordinary events", epicEvents: "Epic Mode",
+  enabledEventIds: "Enabled events", forcedEventId: "Forced event" };
+
+function historyValue(field, value) {
+  if (Array.isArray(value)) return value.length ? value.map((id) => "#" + id).join(", ") : "None";
+  if (typeof value === "boolean") return value ? "On" : "Off";
+  return field === "forcedEventId" && value != null ? "#" + value : value ?? "None";
+}
 
 function editable({ answerMode, ordinaryEvents, epicEvents, enabledEventIds, forcedEventId }) {
   return { answerMode, ordinaryEvents, epicEvents, enabledEventIds, forcedEventId };
@@ -33,9 +41,14 @@ export function AdminDashboard() {
   const [filter, setFilter] = useState("");
   const [pending, setPending] = useState("load");
   const [feedback, setFeedback] = useState(null);
+  const [history, setHistory] = useState(null);
+  const [historyFailed, setHistoryFailed] = useState(false);
+  const lifetime = useRef(null);
   const dirty = record && JSON.stringify(draft) !== JSON.stringify(editable(record));
 
-  async function request(operation, payload, signal) {
+  const request = useCallback(async (operation, payload) => {
+    const signal = lifetime.current?.signal;
+    if (!signal || signal.aborted) return;
     setPending(operation);
     setFeedback(null);
     try {
@@ -45,23 +58,31 @@ export function AdminDashboard() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(errors[data.error] ?? "Could not load or save the configuration.");
+      signal.throwIfAborted();
       setRecord(data.config);
       setDraft(editable(data.config));
       setEvents(data.events);
       if (operation !== "load") setFeedback({ text: operation === "reset" ? "Defaults restored." : "Changes saved." });
+      try {
+        const historyResponse = await fetch("/api/admin/history", { cache: "no-store", signal });
+        if (!historyResponse.ok) throw new Error("History unavailable");
+        const { changes } = await historyResponse.json();
+        if (!signal.aborted) { setHistory(changes); setHistoryFailed(false); }
+      } catch { if (!signal.aborted) setHistoryFailed(true); }
     } catch (error) {
       if (!signal?.aborted) setFeedback({ error: true, text: error.message === "Failed to fetch" ? "Could not reach the server." : error.message });
     } finally {
       if (!signal?.aborted) setPending(null);
     }
-  }
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
+    lifetime.current = controller;
     // The initial render already shows the loading state.
-    queueMicrotask(() => { if (!controller.signal.aborted) request("load", null, controller.signal); });
+    queueMicrotask(() => { if (!controller.signal.aborted) request("load"); });
     return () => controller.abort();
-  }, []);
+  }, [request]);
 
   function update(values) { setDraft((current) => ({ ...current, ...values })); }
   function enabled(ids) {
@@ -90,6 +111,7 @@ export function AdminDashboard() {
         <nav className="admin-nav" aria-label="Configuration sections">
           <a href="#match-settings">Game settings</a>
           <a href="#event-settings">Ordinary events</a>
+          <a href="#config-history">History</a>
         </nav>
         <div className="admin-status muted">
           <span>Active version {record.version}</span>
@@ -157,6 +179,21 @@ export function AdminDashboard() {
             {!shown.length && <p className="muted">No events match your search.</p>}
           </section>
         </fieldset>
+        <section className="panel admin-panel" aria-labelledby="config-history">
+          <h2 id="config-history">Configuration history</h2>
+          {historyFailed && <p className="warn" role="status">History is unavailable. Refresh configuration to try again.</p>}
+          {!history && !historyFailed && <p className="muted">Loading history…</p>}
+          {history?.length === 0 && <p className="muted">No configuration changes yet.</p>}
+          {!!history?.length && <ol className="admin-history">
+            {history.map(({ version, previousVersion, changedAt, changes }) => <li key={version}>
+              <div className="admin-row"><strong>Version {previousVersion} → {version}</strong>
+                <time className="muted" dateTime={changedAt}>{new Date(changedAt).toLocaleString()}</time></div>
+              {Object.entries(changes).map(([field, { before, after }]) => <p key={field} className="muted">
+                {changeLabels[field] ?? field} · {historyValue(field, before)} → {historyValue(field, after)}</p>)}
+              {!Object.keys(changes).length && <p className="muted">Settings were already current.</p>}
+            </li>)}
+          </ol>}
+        </section>
       </>}
     </main>
   </div>;

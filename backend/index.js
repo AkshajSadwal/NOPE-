@@ -18,10 +18,18 @@ if (voices.unmatched.length || voices.missing.length) {
   console.warn("Announcement voices", { unmatched: voices.unmatched, missing: voices.missing });
 }
 const log = await createAudit();
-const http = createServer((request, response) => {
+const db = database();
+const readConfig = db ? () => loadGameConfig(db) : undefined;
+const http = createServer(async (request, response) => {
   if (voices.serve(request, response)) return;
   if (request.method === "GET" && request.url === "/health") {
-    response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }).end('{"status":"ok"}');
+    const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+    try {
+      if (readConfig) await readConfig();
+      response.writeHead(200, headers).end('{"status":"ok"}');
+    } catch {
+      response.writeHead(503, headers).end('{"status":"unavailable"}');
+    }
     return;
   }
   response.writeHead(404).end();
@@ -32,9 +40,7 @@ const clock = {
   set: (fn, ms) => setTimeout(fn, ms),
   clear: (timer) => clearTimeout(timer),
 };
-const db = database();
-const { rooms, io } = realtime(http, { clock, settings: { ...defaults, voices }, catalog, audit: log.audit,
-  readConfig: db ? () => loadGameConfig(db) : undefined });
+const { rooms, io } = realtime(http, { clock, settings: { ...defaults, voices }, catalog, audit: log.audit, readConfig });
 http.on("error", (error) => {
   console.error("Backend listener failed", error.code ?? error.name);
   process.exit(1);

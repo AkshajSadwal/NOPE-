@@ -17,11 +17,9 @@ function game(overrides = {}, count = 4) {
   const entries = [];
   const match = new Match({ id: "config-test", mode: "private", capacity: count, players: players.slice(0, count), catalog,
     clock, settings: { ...settings, ...overrides }, audit: (kind, data) => entries.push({ kind, data }), notify() {}, seed: "config-test" });
-  let roll = 0;
-  match.scheduleRng = () => roll++ === 0 ? 0 : 0.9;
   match.start();
   const expire = () => clock.tick(match.deadline - clock.now());
-  const open = () => { while (["EVENT_SPIN", "EVENT_ANNOUNCEMENT", "PREDICT", "CATEGORY_VOTE"].includes(match.state)) expire(); };
+  const open = () => { while (["EVENT_SELECTION", "EVENT_ANNOUNCEMENT", "PREDICT", "CATEGORY_VOTE"].includes(match.state)) expire(); };
   const pick = (i, text, seq = 1, roundId = match.round.id) => match.draft(`p${i}`, { roundId, seq, text });
   return { match, clock, entries, expire, open, pick };
 }
@@ -65,7 +63,7 @@ it("uses stable server choices, preserves the saved draft, and scores a selectio
 });
 
 it("forces Trust Issues once and removes choices and validation only for its round", () => {
-  const { match, open, expire, pick, entries } = game({ ordinaryEvents: true, forcedEventId: 16, enabledEventIds: [16] });
+  const { match, open, expire, pick, entries } = game({ ordinaryEvents: true, forcedEventId: 16, enabledEventIds: [13, 16] });
   open();
   const { round } = match.view("p0");
   expect(round).toMatchObject({ inputMode: "TYPE", event: { id: 16 }, assistEnabled: false });
@@ -79,8 +77,9 @@ it("forces Trust Issues once and removes choices and validation only for its rou
   expire();
   expect(match.view("p2").round.results.find(({ key }) => key === "p2").reason).toBe("INVALID_ANSWER");
   expect(entries.find(({ kind }) => kind === "round").data.forcedEvent).toEqual({ id: 16, activated: true, reason: null });
+  match.rng = () => 0;
   expire(); open();
-  expect(match.view("p0").round).toMatchObject({ inputMode: "SELECT", event: null, choices: expect.any(Array) });
+  expect(match.view("p0").round).toMatchObject({ inputMode: "SELECT", event: { id: 13 }, choices: expect.any(Array) });
   expect(match.settings.answerMode).toBe("SELECT");
   expect(match.forcedEventRound).toBe(1);
 });
@@ -88,8 +87,10 @@ it("forces Trust Issues once and removes choices and validation only for its rou
 it("applies the global and per-event gates, and retries an infeasible event on the next round", () => {
   expect(game({ forcedEventId: 16 }).match.round.event).toBeUndefined();
   expect(game({ ordinaryEvents: true, forcedEventId: 16, enabledEventIds: [] }).match.round.event).toBeUndefined();
-  const { match, open, pick, expire } = game({ ordinaryEvents: true, forcedEventId: 1, enabledEventIds: [1] });
+  const { match, open, pick, expire } = game({ ordinaryEvents: true, forcedEventId: 1, enabledEventIds: [1, 13] });
   expect(match.round.forced).toEqual({ id: 1, activated: false, reason: "NO_FEASIBLE_REVIVAL" });
+  expect(match.round.event.id).toBe(13);
+  expect(match.forcedEventRound).toBeNull();
   open();
   const safe = match.round.category.answers.filter((answer) => !match.round.ai.includes(answer));
   for (let i = 0; i < 3; i++) pick(i, safe[i].text);

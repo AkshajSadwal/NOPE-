@@ -91,8 +91,10 @@ Epic schedules one round per starting player. It ends early when one or zero pla
 
 ### Live game configuration
 
-After applying the Prisma migrations, sign in with the authorized verified Google account and open `/admin`. Save changes to choose TYPE or SELECT for standard matches, turn ordinary or Epic events on or off, enable individual events, or force one enabled ordinary event for testing. The forced event runs at the first feasible round of each new standard match. When it activates, normal scheduling resumes for that match.
+After applying the Prisma migrations, sign in with the authorized verified Google account and open `/admin`. Save changes to choose TYPE or SELECT for standard matches, turn ordinary or Epic events on or off, enable individual events, or force one enabled ordinary event for testing. Every eligible standard round shows a server-selected event with a 4.8-second holographic reveal. The forced event runs on the first feasible round of each new standard match. Other feasible events can run while that override is still pending. Configuration history shows each saved version and its changes.
 
 SELECT offers the category's canonical answers and keeps the last choice accepted before the deadline. Trust Issues temporarily requires typing, with no answer list, validation feedback, or Answer Assist during input. Epic uses its separate two-choice vote.
 
 PostgreSQL stores the singleton configuration and the audit history. At first use and on **Restore defaults**, `ORDINARY_EVENTS` and `EPIC_EVENTS` supply the two global default switches. The other defaults are TYPE, all ordinary events enabled individually, and no forced event. Both processes should use the same bootstrap environment. Once initialized, the saved row takes precedence. At roster lock the backend reads the latest committed version and freezes it for that match. If a configured database cannot be read, new matches wait for a successful retry. Guest-only operation without `DATABASE_URL` uses the environment defaults and TYPE. [VM update procedure](deploy/README.md#update-an-existing-vm-for-live-configuration)
+
+`/health` checks access to live configuration when PostgreSQL is configured. HTTP 503 indicates configuration is unavailable. Guest-only mode has no database readiness check.

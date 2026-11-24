@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 import source from "../backend/data/sample.json" with { type: "json" };
 import { bounds, categoryPair, makeCatalog, planCategory } from "../backend/game/categories.js";
-import { events, eventSchedule, voteWinner } from "../backend/game/events.js";
+import { events, voteWinner } from "../backend/game/events.js";
 import { Match } from "../backend/game/match.js";
 import { Lobby, Rooms } from "../backend/game/rooms.js";
-import { announcementTimeline, spinTimeline } from "../backend/game/presentation.js";
+import { announcementTimeline, selectionTimeline } from "../backend/game/presentation.js";
 import { defaults } from "../backend/game/settings.js";
 import { loadVoices } from "../backend/server/voices.js";
-import { visibleDescription, WHEEL_SEGMENTS, wheelAngle, wheelPopup } from "../frontend/lib/round-presentation.js";
+import { orbitalAngle, orbitalCards, visibleDescription } from "../frontend/lib/round-presentation.js";
 import { makeClock } from "./helpers/clock.js";
 
 const identities = Array.from({ length: 24 }, (_, i) => ({ id: String(i), key: "p" + i, name: "Player " + i, type: "guest", connected: true }));
 const settings = { ...defaults, epicEvents: false, ordinaryEvents: false, revealMs: 1000, specialMs: 800,
-  wheelOpenMs: 10, wheelAnticipationMs: 15, spinMs: 100, wheelResultMs: 20, wheelCloseMs: 10 };
+  eventMaterializeMs: 10, eventAccelerateMs: 15, eventSearchMs: 100, eventLockMs: 20, eventRevealMs: 10 };
 const catalog = makeCatalog(source);
 
 function game(event, players = 2, configure = () => {}, customCatalog = catalog, autoAdvance = true) {
@@ -26,7 +26,7 @@ function game(event, players = 2, configure = () => {}, customCatalog = catalog,
   match.start();
   const expire = () => clock.tick(match.deadline - clock.now());
   if (autoAdvance) {
-    if (match.state === "EVENT_SPIN") expire();
+    if (match.state === "EVENT_SELECTION") expire();
     if (match.state === "EVENT_ANNOUNCEMENT") expire();
   }
   const draft = (i, text, seq = 1) => match.draft("p" + i, { roundId: match.round.id, seq, text });
@@ -136,7 +136,7 @@ describe("public lobby races", () => {
     rooms.join(identities[20], { mode: "create", capacity: 2 });
     rooms.join(identities[21], { mode: "private", code: rooms.members.get("20").code });
     rooms.members.get("20").startPrivate("20");
-    clock.tick(5000 + spinTimeline(0, null, 0, settings).endsAt);
+    clock.tick(5000);
     expect(first.match.state).toBe("INPUT");
     expect(second.match.state).toBe("INPUT");
     expect(rooms.members.get("20").match.state).toBe("INPUT");
@@ -153,7 +153,6 @@ describe("authoritative rounds", () => {
       const { match, clock } = game(null, 2, (match) => {
         match.number = number - 1;
         match.previous = previous;
-        match.schedule = eventSchedule(match.scheduleRng);
       });
       expect(match.round.phase).toBe(phase);
       expect(match.deadline - clock.now()).toBe(duration);
@@ -206,45 +205,43 @@ describe("authoritative rounds", () => {
 });
 
 describe("ordinary events", () => {
-  it("holds the selected sector through the result and closes before input starts", () => {
-    const spin = spinTimeline(100, null, 2, defaults);
-    expect(spin.openedAt - spin.startedAt).toBe(550);
-    expect(spin.spinAt - spin.openedAt).toBe(700);
-    expect(spin.stoppedAt - spin.spinAt).toBe(5500);
-    expect(spin.closesAt - spin.stoppedAt).toBe(1750);
-    expect(spin.endsAt - spin.closesAt).toBe(550);
-    expect(wheelAngle(spin, spin.spinAt)).toBe(0);
-    const landing = wheelAngle(spin, spin.stoppedAt);
-    expect(wheelAngle(spin, spin.endsAt)).toBe(landing);
-    expect(wheelAngle(spin, spin.spinAt + 500)).toBeLessThan(wheelAngle(spin, spin.spinAt + 3000) - wheelAngle(spin, spin.spinAt + 2500));
-    expect(wheelPopup(spin, spin.startedAt).opacity).toBe(0);
-    expect(wheelPopup(spin, spin.openedAt).opacity).toBe(1);
-    expect(wheelPopup(spin, spin.closesAt).opacity).toBe(1);
-    expect(wheelPopup(spin, spin.endsAt).opacity).toBe(0);
-    const { match, clock } = game(null, 2, () => {}, catalog, false);
-    clock.tick(match.deadline - clock.now() - 1);
-    expect(match.state).toBe("EVENT_SPIN");
+  it("shares a deterministic selection timeline and hides round details until the announcement", () => {
+    const { match, clock, expire } = game(7, 2, () => {}, catalog, false);
+    const first = match.view("p0").round;
+    const selection = first.selection;
+    expect(selection.candidates).toContain(selection.selectedId);
+    expect(selection.selectedId).toBe(7);
+    expect(match.view("p1").round.selection).toEqual(selection);
+    expect(first).toMatchObject({ event: null, category: null, canInput: false });
+    clock.tick(selection.lockAt - clock.now());
+    expect(match.view("p0").round.selection).toEqual(selection);
     expect(match.round.started).toBeUndefined();
-    clock.tick(1);
+    expire();
+    expect(match.state).toBe("EVENT_ANNOUNCEMENT");
+    expect(match.view("p0").round.selection).toBeNull();
+    expect(match.view("p0").round.announcement.title).toBe(events[6].title);
+    expire();
     expect(match.state).toBe("INPUT");
-    expect(match.deadline - clock.now()).toBe(30_000);
+    expect(match.deadline - clock.now()).toBe(settings.answerMs.normal + 5000);
   });
-  it("spins before every round and lands on the server-selected alternating segment", () => {
-    expect(WHEEL_SEGMENTS).toEqual(["YES", "NO", "YES", "NO", "YES", "NO", "YES", "NO"]);
-    for (const event of [null, 7]) {
-      const { match, expire } = game(event, 2, () => {}, catalog, false);
-      const { spin, event: hidden, category, canInput } = match.view("p0").round;
-      expect(match.view("p1").round.spin).toEqual(spin);
-      expect(hidden).toBeNull();
-      expect(category).toBeNull();
-      expect(canInput).toBe(false);
-      expect(spin.outcome).toBe(event ? "YES" : "NO");
-      const angle = wheelAngle(spin, spin.stoppedAt);
-      const underPointer = ((360 - angle % 360) % 360) / 45;
-      expect(WHEEL_SEGMENTS[underPointer]).toBe(spin.outcome);
-      expire();
-      expect(match.state).toBe(event ? "EVENT_ANNOUNCEMENT" : "INPUT");
-    }
+
+  it("orbits three ways, locks the chosen card, and gives a reconnect the same positions", () => {
+    const selection = selectionTimeline(100, [1, 2, 3, 4, 5, 6, 7], 5, 41_876, defaults);
+    expect([selection.accelerateAt, selection.searchAt, selection.lockAt, selection.revealAt, selection.endsAt])
+      .toEqual([700, 1500, 3100, 4100, 4900]);
+    const cards = orbitalCards(selection);
+    const chosen = cards.find(({ id }) => id === selection.selectedId);
+    const [inner, middle, outer] = cards.map((card) =>
+      orbitalAngle(card, chosen, selection, 2000) - orbitalAngle(card, chosen, selection, 1800));
+    expect(inner).toBeLessThan(outer);
+    expect(outer).toBeLessThan(0);
+    expect(middle).toBeGreaterThan(0);
+    expect(Math.cos(orbitalAngle(chosen, chosen, selection, selection.revealAt))).toBeCloseTo(1);
+    expect(orbitalAngle(chosen, chosen, selection, selection.revealAt)).toBe(orbitalAngle(chosen, chosen, selection, selection.endsAt));
+    expect(orbitalCards(JSON.parse(JSON.stringify(selection)))).toEqual(cards);
+    const single = orbitalCards({ ...selection, candidates: [5] });
+    expect(single).toHaveLength(1);
+    expect(orbitalAngle(single[0], single[0], selection, selection.endsAt)).toBeTypeOf("number");
   });
 
   it("resumes the same announcement on reconnect and starts special phases after the full reading period", () => {
@@ -275,13 +272,27 @@ describe("ordinary events", () => {
       expect(timeline.endsAt - timeline.fullTextAt).toBe(reading);
     }
   });
-  it("schedules one guaranteed slot and independently evaluates the other two", () => {
-    const rolls = [0.45, 0.24, 0.25];
-    expect(eventSchedule(() => rolls.shift())).toEqual([
-      { slot: "chance", active: true, roll: 0.24 },
-      { slot: "guaranteed", active: true, roll: null },
-      { slot: "chance", active: false, roll: 0.25 },
-    ]);
+  it("selects an enabled feasible event on each standard round without a lottery", () => {
+    const { match, draft, expire } = game(null, 3, (match) => {
+      match.settings = { ...match.settings, ordinaryEvents: true, enabledEventIds: [13] };
+    });
+    for (let round = 1; round <= 4; round++) {
+      expect(match.round.event?.id).toBe(13);
+      expect(match.round.selection.candidates).toEqual([13]);
+      if (round === 4) break;
+      for (let index = 0; index < 3; index++) draft(index, match.round.category.answers[index].text);
+      expire();
+      expire();
+      expire();
+      expire();
+    }
+    for (const enabled of [false, true]) {
+      const result = game(null, 2, (match) => {
+        match.settings = { ...match.settings, ordinaryEvents: enabled, enabledEventIds: [] };
+      });
+      expect(result.match.state).toBe("INPUT");
+      expect(result.match.round.selection).toBeUndefined();
+    }
   });
 
   it("preflights and activates every defined event under eligible conditions", () => {

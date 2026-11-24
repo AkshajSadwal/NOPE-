@@ -1,28 +1,10 @@
-import { useRef, useState } from "react";
+import { useAnswerSelection } from "../hooks/use-answer-selection";
 import { useReducedMotion, useServerTime } from "../hooks/use-presentation-clock";
 import { epicCoinPose } from "../lib/epic-presentation";
-import { Timer, useTime } from "./timer";
+import { Timer } from "./timer";
 
 export function EpicChoices({ round, room, online, issue, alive }) {
-  const [accepted, setAccepted] = useState(round.own);
-  const [pending, setPending] = useState(null);
-  const [failed, setFailed] = useState(false);
-  const nextSeq = useRef(round.own.seq);
-  const remaining = useTime(room, round.lockAt);
-  const open = online && round.canInput && remaining > 0;
-  const selected = pending?.text ?? accepted.text;
-
-  async function choose(text) {
-    const seq = ++nextSeq.current;
-    setPending({ seq, text });
-    setFailed(false);
-    const response = await issue("draft", { roundId: round.id, seq, text }, true);
-    if (!response.error) setAccepted((current) => current.seq < seq ? { seq, text } : current);
-    if (nextSeq.current === seq) {
-      setPending(null);
-      setFailed(Boolean(response.error));
-    }
-  }
+  const { text: selected, saving, failed, open, choose } = useAnswerSelection({ round, room, online, issue });
 
   return <>
     <div className="arena-heading">
@@ -33,8 +15,8 @@ export function EpicChoices({ round, room, online, issue, alive }) {
       {round.epic.choices.map(({ side, text }) => <button type="button" key={side} className="epic-choice"
         aria-pressed={selected === side} disabled={!open} onClick={() => choose(side)}><b>{side}</b><span>{text}</span></button>)}
     </div>
-    <p className="room-note" role="status">{!alive ? "Spectating" : failed ? "Pick could not be saved. Your last saved pick stands."
-      : pending ? "Saving pick…" : selected ? `Pick ${selected} saved.` : "Pick the answer you think will get more votes."}</p>
+    <p className="room-note" role="status">{!alive ? "Spectating" : !online ? "Reconnecting…" : !open ? "Pick locked"
+      : failed ? "Could not confirm this pick." : saving ? "Saving pick…" : selected ? `Pick ${selected} saved.` : "Pick the answer you think will get more votes."}</p>
   </>;
 }
 

@@ -18,15 +18,18 @@ export function Account({ info, close, disconnectIdle, onNameChange }) {
   const [alert, setAlert] = useState("");
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [displayName, setDisplayName] = useState(info.user?.name ?? "");
+  const accountId = info.user?.id;
   const signingUp = !info.user && tab === "signup";
   useEffect(() => {
-    if (!info.user) return;
+    if (!accountId) return;
     const stop = new AbortController();
     fetch("/api/profile", { signal: stop.signal })
       .then((response) => response.ok ? response.json() : Promise.reject())
-      .then(setProfile).catch(() => { if (!stop.signal.aborted) setAlert("Couldn’t load your profile."); });
+      .then((value) => { if (!stop.signal.aborted) setProfile(value); })
+      .catch(() => { if (!stop.signal.aborted) setAlert("Couldn’t load your profile."); });
     return () => stop.abort();
-  }, [info.user]);
+  }, [accountId]);
 
   async function submit(event) {
     event.preventDefault();
@@ -40,6 +43,7 @@ export function Account({ info, close, disconnectIdle, onNameChange }) {
         if (!response.ok) setAlert(message(result.error));
         else {
           setProfile((current) => ({ ...current, name: result.name }));
+          setDisplayName(result.name);
           onNameChange(result.name);
           disconnectIdle();
           setAlert("Display name saved.");
@@ -83,10 +87,10 @@ export function Account({ info, close, disconnectIdle, onNameChange }) {
     <UserRound className="accent" size={24} />
     <h1>{info.user ? "Your profile" : tab === "signup" ? "Create account" : "Sign in"}</h1>
     {!info.accounts && !info.user ? <p className="muted">Accounts are unavailable on this server. Guest play is open.</p> : null}
-    {info.accounts && !info.loading && <form key={info.user ? profile?.name : tab} onSubmit={submit} className="form" aria-busy={busy}>
+    {info.accounts && !info.loading && <form key={accountId ?? tab} onSubmit={submit} className="form" aria-busy={busy}>
       {info.user ? <>
         {profile?.username && <p className="muted">Username <strong>@{profile.username}</strong></p>}
-        <label>Nickname<input name="name" autoComplete="nickname" defaultValue={profile?.name ?? info.user.name} minLength={2} maxLength={32} required /></label>
+        <label>Nickname<input name="name" autoComplete="nickname" value={displayName} onChange={(event) => setDisplayName(event.target.value)} minLength={2} maxLength={32} required /></label>
         <div className="stats">
           {["WIN", "DRAW", "LOSS"].map((key) => <div key={key}><strong>{profile?.stats ? profile.stats[key] ?? 0 : "—"}</strong><span>{key === "LOSS" ? "Losses" : key === "WIN" ? "Wins" : "Draws"}</span></div>)}
         </div>

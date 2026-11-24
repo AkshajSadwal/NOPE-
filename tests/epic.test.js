@@ -74,7 +74,7 @@ it("accepts only current private picks during the exact 15-second input window",
   expect(round.epic.choices).toHaveLength(2);
   expect(round).not.toHaveProperty("choices");
   expect(new Set(round.epic.choices.map(({ text }) => text)).size).toBe(2);
-  expect(round).toMatchObject({ competitors: [], assistEnabled: false, event: null, spin: null });
+  expect(round).toMatchObject({ competitors: [], assistEnabled: false, event: null, selection: null });
   expect(match.assist("p0", round.id)).toEqual({ error: "ASSIST_DISABLED" });
   expect(choose("p0", "A")).toMatchObject({ validation: "VALID" });
   expect(choose("p0", "B", 2)).toMatchObject({ validation: "VALID" });

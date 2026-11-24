@@ -5,7 +5,7 @@
 .admin-feedback { min-height: 1.55em; }
 .admin-feedback[role="alert"] { color: var(--danger); }
 .admin-nav { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; }
-.admin-nav a { color: var(--lime); text-underline-offset: .2em; }
+.admin-nav a { color: var(--accent); text-underline-offset: .2em; }
 .admin-status { gap: .5rem 1.5rem; font-size: .85rem; }
 .admin-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; align-items: start; border: 0; padding: 0; margin: 0; min-width: 0; }
 .admin-panel { display: grid; gap: .85rem; padding: clamp(.9rem, 2vw, 1.4rem); }
@@ -15,11 +15,14 @@
 .admin-events { list-style: none; padding: 0; margin: 0; }
 .admin-events li { padding-block: .75rem; border-top: 1px solid var(--line); }
 .admin-events p { font-size: .85rem; }
+.admin-history { list-style: none; margin: 0; padding: 0; display: grid; max-height: 28rem; overflow: auto; }
+.admin-history li { padding: .65rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.admin-history time { font-size: .8rem; text-align: right; }
 .admin-event-tools input { flex: 1 1 10rem; }
 .admin-toggle { display: flex; align-items: center; gap: .55rem; flex: none; }
 .admin-toggle span { min-width: 2rem; }
-.admin-toggle input { appearance: none; display: grid; align-items: center; width: 2.5rem; height: 1.4rem; border: 1px solid #657762; border-radius: 1rem; margin: 0; padding: .14rem; cursor: pointer; }
+.admin-toggle input { appearance: none; display: grid; align-items: center; width: 2.5rem; height: 1.4rem; border: 1px solid #55709e; border-radius: 1rem; margin: 0; padding: .14rem; cursor: pointer; }
 .admin-toggle input::after { content: ""; width: .9rem; height: .9rem; border-radius: 100%; background: var(--muted); }
-.admin-toggle input:checked { justify-items: end; background: #283d1e; border-color: var(--lime); }
-.admin-toggle input:checked::after { background: var(--lime); }
+.admin-toggle input:checked { justify-items: end; background: #243d68; border-color: var(--accent); }
+.admin-toggle input:checked::after { background: var(--accent); }
 @media (max-width: 840px) { .admin-controls { grid-template-columns: minmax(0, 1fr); } }

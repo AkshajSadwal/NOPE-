@@ -141,7 +141,7 @@ export function Arena({ room, online, connection, issue, reduced, chat }) {
   const name = (key) => roster.find((person) => person.key === key)?.name ?? "Player";
   const survivors = roster.filter(({ alive }) => alive).length;
   const scoring = state === "REVEAL" || state === "FINISHED";
-  const presenting = state === "EVENT_SPIN" || state === "EVENT_ANNOUNCEMENT";
+  const presenting = state === "EVENT_SELECTION" || state === "EVENT_ANNOUNCEMENT";
   const voice = round?.announcement?.audio ?? round?.eliminationAudio;
   const audio = useAnnouncementAudio(voice ? round.id + ":" + state : null, voice, room);
   const leave = () => issue("leave", { roomId: room.id });

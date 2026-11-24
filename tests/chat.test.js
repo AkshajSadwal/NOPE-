@@ -45,6 +45,37 @@ function atMatchState(actor, state) {
   });
 }
 
+it("reconnects to the same event selection and sends accepted choices only to their owner", async () => {
+  Object.assign(server.rooms.settings, { ordinaryEvents: true, enabledEventIds: [13, 16], forcedEventId: 13, answerMode: "SELECT" });
+  const host = await player("select-host", "Host");
+  const guest = await player("select-guest", "Guest");
+  await join(host, { mode: "create", capacity: 2 });
+  await join(guest, { mode: "private", code: host.room.code });
+  const selection = atMatchState(guest, "EVENT_SELECTION");
+  await host.command("start", { roomId: host.room.id });
+  const original = (await selection).match.round.selection;
+  expect(original).toMatchObject({ candidates: [13, 16], selectedId: 13 });
+  expect(host.room.match.round.selection).toEqual(original);
+  guest.socket.disconnect();
+  clock.tick(2300);
+  const rejoined = await player("select-guest", "Guest");
+  expect(rejoined.room.match.round.selection).toEqual(original);
+  expect(rejoined.room.now - original.startedAt).toBe(2300);
+  const announcement = atMatchState(rejoined, "EVENT_ANNOUNCEMENT");
+  clock.tick(original.endsAt - clock.now());
+  const announced = await announcement;
+  expect(announced.match.round.event.id).toBe(original.selectedId);
+  expect(announced.match.round.selection).toBeNull();
+  const input = atMatchState(rejoined, "INPUT");
+  clock.tick(announced.match.deadline - clock.now());
+  const round = (await input).match.round;
+  const own = atMatchState(rejoined, "INPUT");
+  // Intentionally ignore the command acknowledgment, just as on a dropped reply.
+  rejoined.socket.emit("draft", { roundId: round.id, seq: 1, text: round.choices[0] }, () => {});
+  expect((await own).match.round.own).toMatchObject({ seq: 1, text: round.choices[0] });
+  expect(host.room.match.round.own.seq).toBe(0);
+});
+
 it.each(["public", "private"])("synchronizes the Epic reveal and suppresses chat in a %s match", async (mode) => {
   const seed = Array.from({ length: 200 }, (_, i) => `socket-${i}`).find((value) => random.seeded(value + ":epic")() < 0.10);
   expect(seed).toBeDefined();
@@ -188,10 +219,10 @@ it("restores only the newest 100 messages and preserves room history for spectat
   expect(new Set(messages.map(({ id }) => id)).size).toBe(100);
   expect(await host.command("start", { roomId: room.id })).toEqual({ ok: true });
   expect(room.chat.messages.at(-1).text).toBe("The match has begun.");
-  const duringWheel = await sendAndReceive(playerAgain, host, "During the wheel");
+  const duringRound = await sendAndReceive(playerAgain, host, "During the round");
   room.match.players.find(({ key }) => key === playerAgain.room.me).alive = false;
   const eliminated = await sendAndReceive(playerAgain, host, "Still here");
-  expect(eliminated.senderId).toBe(duringWheel.senderId);
+  expect(eliminated.senderId).toBe(duringRound.senderId);
   expect((await playerAgain.command("draft", { roundId: room.match.round.id, seq: 1, text: "no" })).error).toBeDefined();
   room.match.finish("WIN", [host.room.me]);
   expect(await host.command("returnLobby", { roomId: room.id })).toEqual({ ok: true });

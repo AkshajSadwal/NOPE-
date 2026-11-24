@@ -122,13 +122,12 @@ async function privateMatch(host, guest) {
   await ok(guest, "join", { mode: "private", code: lobby.code });
   await host.wait((room) => room?.roster.length === 2, "two private seats");
   await ok(host, "start", { roomId: lobby.id });
-  const spinning = await host.wait((room) => room?.match?.state === "EVENT_SPIN", "event wheel");
-  const firstSpin = spinning.match.round.spin;
-  assert.equal(firstSpin.outcome, "NO");
+  const input = await host.wait((room) => room?.match?.state === "INPUT", "input opens with events off");
+  assert.equal(input.match.round.selection, null);
   guest.room = null;
   guest.socket.io.engine.close();
-  const rejoined = await guest.wait((room) => room?.match?.round?.spin, "wheel snapshot after reconnect");
-  assert.deepEqual(rejoined.match.round.spin, firstSpin);
+  const rejoined = await guest.wait((room) => room?.match?.round?.id, "round snapshot after reconnect");
+  assert.equal(rejoined.match.round.id, input.match.round.id);
   const current = await host.wait((room) => room?.match?.state === "INPUT", "input opens", 15_000);
   const roundId = current.match.round.id;
   assert.equal(current.match.round.ai, null);
@@ -185,7 +184,7 @@ try {
   assert.equal(wrongOrigin.status, 403);
   await Promise.all([privateMatch(host, guest), publicRoom()]);
   await signedIn?.verifySignOut();
-  console.log("Smoke passed: separate HTTP and socket origins, two simultaneous rooms, synchronized wheel, vote grace, private assist, reconnect, and final draw.");
+  console.log("Smoke passed: separate HTTP and socket origins, two simultaneous rooms, direct input with events off, vote grace, private assist, reconnect, and final draw.");
   if (signedIn) console.log("PostgreSQL signup, password checks, case-insensitive uniqueness, invite callback, profile edits, persisted draw, and guest access after sign-out passed.");
 } finally {
   for (const socket of sockets) socket.disconnect();

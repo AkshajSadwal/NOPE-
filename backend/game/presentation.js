@@ -1,17 +1,11 @@
-export function spinTimeline(startedAt, selectedEvent, slot, settings) {
-  const openedAt = startedAt + settings.wheelOpenMs;
-  const spinAt = openedAt + settings.wheelAnticipationMs;
-  const stoppedAt = spinAt + settings.spinMs;
-  const closesAt = stoppedAt + settings.wheelResultMs;
+export function selectionTimeline(startedAt, candidates, selectedId, seed, settings) {
+  const accelerateAt = startedAt + settings.eventMaterializeMs;
+  const searchAt = accelerateAt + settings.eventAccelerateMs;
+  const lockAt = searchAt + settings.eventSearchMs;
+  const revealAt = lockAt + settings.eventLockMs;
   return {
-    startedAt,
-    openedAt,
-    spinAt,
-    stoppedAt,
-    closesAt,
-    endsAt: closesAt + settings.wheelCloseMs,
-    outcome: selectedEvent ? "YES" : "NO",
-    segment: slot * 2 + Number(!selectedEvent),
+    startedAt, accelerateAt, searchAt, lockAt, revealAt, endsAt: revealAt + settings.eventRevealMs,
+    candidates, selectedId, seed,
   };
 }
 

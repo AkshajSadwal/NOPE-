@@ -52,7 +52,8 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
     publish(id, value) {
       const socket = sockets.get(id);
       if (!socket) return;
-      socket.emit("state", { boot, room: value });
+      socket.data.stateSequence = (socket.data.stateSequence ?? 0) + 1;
+      socket.emit("state", { boot, sequence: socket.data.stateSequence, room: value });
       const roomId = value?.chatEnabled ? value.id : null;
       if (socket.data.chatRoom === roomId) return;
       socket.data.chatRoom = roomId;
@@ -106,6 +107,14 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
     if (!current.match) return { error: "NO_MATCH" };
     const key = current.roster.get(id).key;
     if (name === "assist") return current.match.assist(key, data.roundId);
+    if (name === "draft") {
+      const draft = current.match.draft(key, data);
+      if (!draft.error && (current.match.epicActive || current.match.round.inputMode === "SELECT")) {
+        // Selection reconciliation survives a lost acknowledgment. Only the submitting seat receives its draft.
+        rooms.publish(id, current.view(id));
+      }
+      return draft;
+    }
     return current.match[name](key, data);
   }
 
