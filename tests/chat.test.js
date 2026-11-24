@@ -45,6 +45,147 @@ function atMatchState(actor, state) {
   });
 }
 
+it.each([["private", "TYPE"], ["public", "SELECT"]])("forces and resolves Twisted Fate in a %s %s match across reconnect", async (mode, answerMode) => {
+  const { rooms } = server;
+  Object.assign(rooms.settings, { ordinaryEvents: true, enabledEventIds: [18], forcedEventId: 18, answerMode });
+  rooms.preferred.capacity = 4;
+  const ids = ["fate-voter", "fate-empty", "fate-target", "fate-winner"];
+  const [voter, empty, target, winner] = await Promise.all(ids.map((id) => player(id, id)));
+  await join(voter, mode === "private" ? { mode: "create", capacity: 4 } : { mode });
+  for (const actor of [empty, target, winner]) await join(actor, { mode, code: voter.room.code });
+  const room = rooms.rooms.get(voter.room.id);
+  const selecting = atMatchState(voter, "EVENT_SELECTION");
+  if (mode === "public") clock.tick(room.deadline - clock.now());
+  else expect(await voter.command("start", { roomId: room.id })).toEqual({ ok: true });
+  expect((await selecting).match.round.selection.selectedId).toBe(18);
+  const advance = (state, actors = [voter]) => {
+    const snapshots = actors.map((actor) => atMatchState(actor, state));
+    clock.tick(room.match.deadline - clock.now());
+    return Promise.all(snapshots);
+  };
+  const [announced] = await advance("EVENT_ANNOUNCEMENT");
+  expect(announced.match.round.announcement.title).toBe("THE TWISTED FATE");
+  const [opened] = await advance("INPUT");
+  expect(opened.match.round.inputMode).toBe(answerMode);
+  const { id: roundId, ai, category } = room.match.round;
+  const [first, second] = category.answers.filter((answer) => !ai.includes(answer));
+  for (const [actor, text] of [[voter, ai[0].text], [target, first.text], [winner, second.text]]) {
+    expect(await actor.command("draft", { roundId, seq: 1, text })).toMatchObject({ validation: "VALID" });
+  }
+  const voters = [voter, empty];
+  const [voting, missing, surviving] = await advance("FATE_VOTE", [...voters, target]);
+  const targets = [target.room.me, winner.room.me];
+  expect(voting.match.deadline - voting.now).toBe(8000);
+  expect(voting.match.result).toBeNull();
+  expect(voting.match.roster.filter(({ alive }) => alive).map(({ key }) => key)).toEqual(targets);
+  expect(voting.match.round).toMatchObject({ canVote: true, targets, ballot: null, results: null, ai: null });
+  expect(missing.match.round.canVote).toBe(true);
+  expect(surviving.match.round.canVote).toBe(false);
+  const vote = { roundId, stage: "FATE_VOTE", value: target.room.me };
+  expect(await target.command("ballot", vote)).toEqual({ error: "INVALID_BALLOT" });
+  expect(await voter.command("ballot", { ...vote, value: empty.room.me })).toEqual({ error: "INVALID_BALLOT" });
+  expect(await voter.command("draft", { roundId, seq: 2, text: first.text })).toEqual({ error: "INPUT_CLOSED" });
+  expect(await voter.command("ballot", vote)).toEqual({ ok: true });
+  voter.socket.disconnect();
+  clock.tick(3000);
+  const rejoined = await player(ids[0], ids[0]);
+  expect(rejoined.room.match.deadline - rejoined.room.now).toBe(5000);
+  expect(rejoined.room.match.round).toMatchObject({ canVote: true, ballot: target.room.me, targets, votesCast: 1 });
+  expect(await rejoined.command("ballot", { ...vote, value: winner.room.me })).toEqual({ error: "BALLOT_LOCKED" });
+  room.match.rng = () => 0.99; // A zero-vote fallback would pick the other survivor.
+  const reveals = await advance("REVEAL", [rejoined, empty, target, winner]);
+  for (const { match } of reveals) {
+    expect(match.round).toMatchObject({ fateTarget: target.room.me, ai: [ai[0].text] });
+    expect(match.round.results).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: rejoined.room.me, aiMatch: true, reason: "ANSWER_COLLISION" }),
+      expect.objectContaining({ key: target.room.me, reason: "TWISTED_FATE" }),
+    ]));
+  }
+  expect(await empty.command("ballot", vote)).toEqual({ error: "VOTE_CLOSED" });
+  const [finished] = await advance("FINISHED", [winner]);
+  expect(finished.match.result).toMatchObject({ kind: "WIN", keys: [winner.room.me] });
+});
+
+it("resumes a public SELECT reconsideration with a locked AI answer and private drafts", async () => {
+  const { rooms } = server;
+  Object.assign(rooms.settings, { ordinaryEvents: true, enabledEventIds: [23], forcedEventId: 23, answerMode: "SELECT" });
+  rooms.preferred.capacity = 2;
+  const a = await player("reconsider-a", "A");
+  const b = await player("reconsider-b", "B");
+  await join(a, { mode: "public" });
+  await join(b, { mode: "public" });
+  const room = rooms.rooms.get(a.room.id);
+  const tick = (state, actor = a) => {
+    const next = atMatchState(actor, state);
+    clock.tick((room.match?.deadline ?? room.deadline) - clock.now());
+    return next;
+  };
+  await tick("EVENT_SELECTION");
+  await tick("EVENT_ANNOUNCEMENT");
+  const initial = (await tick("INPUT")).match.round;
+  const ai = room.match.round.ai[0].text;
+  const [safe] = initial.choices.filter((text) => text !== ai);
+  const payload = { roundId: initial.id, inputPhase: "initial", text: ai, seq: 1 };
+  expect(await a.command("draft", payload)).toMatchObject({ validation: "VALID" });
+  expect(await b.command("draft", { ...payload, text: safe })).toMatchObject({ validation: "VALID" });
+  const after = (await tick("SECOND_THOUGHTS")).match.round;
+  b.socket.disconnect();
+  clock.tick(4200);
+  const resumed = await player("reconsider-b", "B");
+  expect(resumed.room.match.round).toMatchObject({ id: initial.id, own: { text: safe, seq: 1 }, choices: initial.choices,
+    ai: null, drafts: [], results: null, lockAt: after.lockAt });
+  expect(after.lockAt - resumed.room.now).toBe(5800);
+  expect(await resumed.command("draft", { ...payload, text: ai, seq: 2 })).toEqual({ error: "STALE_INPUT_PHASE" });
+  await tick("REVEAL");
+  expect(a.room.match.round.ai).toEqual([ai]);
+  expect((await tick("FINISHED")).match.result).toMatchObject({ kind: "WIN", keys: [resumed.room.me] });
+});
+
+it.each([["private", "TYPE"], ["public", "SELECT"]])("reconnects the %s %s alliance challenge and immunity without leaking the chosen seat", async (mode, answerMode) => {
+  Object.assign(server.rooms.settings, { ordinaryEvents: true, enabledEventIds: [23, 24], forcedEventId: 24, answerMode });
+  server.rooms.preferred.capacity = 3;
+  const actors = await Promise.all([player("alliance-a", "A"), player("alliance-b", "B"), player("alliance-c", "C")]);
+  await join(actors[0], mode === "private" ? { mode: "create", capacity: 3 } : { mode });
+  for (const actor of actors.slice(1)) await join(actor, { mode, code: actors[0].room.code });
+  const room = server.rooms.rooms.get(actors[0].room.id);
+  const begin = atMatchState(actors[0], "EVENT_SELECTION");
+  if (mode === "public") clock.tick(room.deadline - clock.now());
+  else expect(await actors[0].command("start", { roomId: room.id })).toEqual({ ok: true });
+  await begin;
+  const tick = (state) => {
+    const pending = actors.map((actor) => atMatchState(actor, state));
+    clock.tick(room.match.deadline - clock.now());
+    return Promise.all(pending);
+  };
+  const chosen = room.match.round.params.role;
+  const index = actors.findIndex(({ room: snapshot }) => snapshot.me === chosen);
+  const announcements = await tick("EVENT_ANNOUNCEMENT");
+  expect(announcements.map(({ match }) => match.round.allianceChallenge)).toEqual(actors.map((_, i) => i === index ? true : undefined));
+  actors[index].socket.disconnect();
+  actors[index] = await player(`alliance-${"abc"[index]}`, "ABC"[index]);
+  expect(actors[index].room.match.round).toMatchObject({ allianceChallenge: true, event: { id: 24, role: null } });
+  await tick("INPUT");
+  const [partner, survivor] = actors.filter((actor) => actor.room.me !== chosen);
+  const round = room.match.round;
+  const [a, b] = round.category.answers.filter((answer) => !round.ai.includes(answer)).map(({ text }) => text);
+  await Promise.all([[actors[index], a], [partner, a], [survivor, b]].map(([actor, text]) =>
+    actor.command("draft", { roundId: round.id, seq: 1, text })));
+  const reveal = await tick("REVEAL");
+  expect(reveal.every(({ match }) => match.round.allianceResult?.key === chosen)).toBe(true);
+  room.match.rng = () => 0;
+  const next = await tick("EVENT_SELECTION");
+  expect(next[0].match.roster.find(({ key }) => key === chosen).aiImmunity).toBe(true);
+  await tick("EVENT_ANNOUNCEMENT");
+  await tick("INPUT");
+  const second = room.match.round;
+  await actors[index].command("draft", { roundId: second.id, inputPhase: "initial", seq: 1, text: second.ai[0].text });
+  await tick("SECOND_THOUGHTS");
+  const final = await tick("REVEAL");
+  expect(final[0].match.round.results.find(({ key }) => key === chosen)).toMatchObject({ aiImmunityUsed: true });
+  await tick("FINISHED");
+  expect(actors[index].room.match.result).toMatchObject({ kind: "WIN", keys: [chosen] });
+});
+
 it("reconnects to the same event selection and sends accepted choices only to their owner", async () => {
   Object.assign(server.rooms.settings, { ordinaryEvents: true, enabledEventIds: [13, 16], forcedEventId: 13, answerMode: "SELECT" });
   const host = await player("select-host", "Host");

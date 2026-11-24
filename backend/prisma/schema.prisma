@@ -84,6 +84,7 @@ model GameConfig {
   ordinaryEvents  Boolean
   epicEvents      Boolean
   enabledEventIds Int[]
+  eventCatalogVersion Int    @default(2)
   forcedEventId   Int?
   version         Int        @default(1)
   updatedAt       DateTime   @updatedAt

@@ -12,11 +12,11 @@ export function useAnswerSelection({ round, room, online, issue }) {
   async function choose(text) {
     const seq = Math.max(nextSeq.current, round.own.seq) + 1;
     nextSeq.current = seq;
-    setAttempt({ seq, text, pending: true });
-    const response = await issue("draft", { roundId: round.id, seq, text }, true);
+    setAttempt({ seq, text, inputPhase: round.inputPhase, pending: true });
+    const response = await issue("draft", { roundId: round.id, seq, text, inputPhase: round.inputPhase }, true);
     if (!response.error) setAccepted((current) => current.seq < seq ? { seq, text } : current);
-    setAttempt((current) => current?.seq === seq ? { seq, error: response.error } : current);
+    setAttempt((current) => current?.seq === seq ? { seq, inputPhase: current.inputPhase, error: response.error } : current);
   }
 
-  return { ...selectionFeedback(round.own, accepted, attempt), open, choose };
+  return { ...selectionFeedback(round.own, accepted, attempt?.inputPhase === round.inputPhase ? attempt : null), open, choose };
 }

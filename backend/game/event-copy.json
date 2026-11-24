@@ -109,6 +109,16 @@
       "id": 22,
       "title": "AI-FREE ZONE",
       "description": "Two answer are protected from the AI! The announced answer cannot cause an AI-match elimination, but humans can still match it and get eliminated."
+    },
+    {
+      "id": 23,
+      "title": "SECOND THOUGHTS",
+      "description": "Regretting your life choices? You might get a chance to fix them! If any answers match between players or the AI, everyone gets a secret warning and 10 extra seconds to rethink their choices. No names, no clues, just paranoia!"
+    },
+    {
+      "id": 24,
+      "title": "DANGEROUS ALLIANCE",
+      "description": "Congratulations! You have 2 choices: find a human with the same brain cell as you and earn AI immunity next round, or match the AI and get a complimentary funeral! And don't celebrate too early—AI can't kill you next round, but your fellow players still can. Even death has better customer service than this game!"
     }
   ],
   "tie": "You couldn't even agree on ONE category? Absolutely embarrassing! God has officially lost patience and chosen the category with fewer valid answers for you. Enjoy your limited options, sinners! Should've learned to compromise."

@@ -1,4 +1,5 @@
 export const LIMIT = 80;
+export const SECOND_THOUGHTS_MS = 10_000;
 
 export const defaults = Object.freeze({
   ordinaryEvents: process.env.ORDINARY_EVENTS !== "0",

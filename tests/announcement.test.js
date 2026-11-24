@@ -11,9 +11,14 @@ const voices = loadVoices(events);
 
 it("maps every provided MP3, validates its duration and fits event text into the timeline", () => {
   expect(voices.unmatched).toEqual([]);
-  expect(voices.missing).toEqual([]);
+  expect(voices.missing).toEqual(["event-23", "event-24"]);
   for (const event of events) {
     const timeline = announcementTimeline(500, event, { ...defaults, voices });
+    if ([23, 24].includes(event.id)) {
+      expect(timeline.audio).toBeNull();
+      expect(timeline.fullTextAt).toBeLessThan(timeline.endsAt);
+      continue;
+    }
     expect(timeline.audio.url).toBe("/voices/event-" + event.id + ".mp3");
     expect(timeline.audio.durationMs).toBeGreaterThan(0);
     expect(timeline.endsAt).toBe(500 + timeline.audio.durationMs + 2000);

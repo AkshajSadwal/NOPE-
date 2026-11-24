@@ -20,7 +20,7 @@ function game(overrides = {}, count = 4) {
   match.start();
   const expire = () => clock.tick(match.deadline - clock.now());
   const open = () => { while (["EVENT_SELECTION", "EVENT_ANNOUNCEMENT", "PREDICT", "CATEGORY_VOTE"].includes(match.state)) expire(); };
-  const pick = (i, text, seq = 1, roundId = match.round.id) => match.draft(`p${i}`, { roundId, seq, text });
+  const pick = (i, text, seq = 1, roundId = match.round.id) => match.draft(`p${i}`, { roundId, seq, text, inputPhase: match.inputPhase });
   return { match, clock, entries, expire, open, pick };
 }
 

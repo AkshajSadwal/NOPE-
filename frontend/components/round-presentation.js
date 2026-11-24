@@ -8,6 +8,7 @@ import { visibleDescription } from "../lib/round-presentation";
 import events from "../../backend/game/event-copy.json";
 import { Robot } from "./robot";
 import { RoomChat } from "./room-chat";
+import { AllianceChallenge, ImmunityShield } from "./collision-events";
 
 const EventOrbit = dynamic(() => import("./event-orbit"), { ssr: false });
 const titles = new Map(events.events.map(({ id, title }) => [id, title]));
@@ -76,8 +77,12 @@ export function RoundPresentation({ room, round, reduced, leave, online, audio, 
       <div className="event-presentation-stage">
         {selection
           ? <Selection room={room} selection={selection} still={still} />
-          : <Announcement room={room} timeline={announcement} reduced={still} audio={audio} />}
+          : <>
+            <Announcement room={room} timeline={announcement} reduced={still} audio={audio} />
+            {round.allianceChallenge && <AllianceChallenge />}
+          </>}
       </div>
+      {room.match.roster.some(({ key, aiImmunity }) => key === room.me && aiImmunity) && <ImmunityShield />}
       <div className="presentation-actions">
         {!selection && audio?.canResume && <button className="button secondary" type="button" onClick={audio.resume}>Play announcement</button>}
         <button className="presentation-leave" type="button" onClick={leave} disabled={!online}>Leave match</button>

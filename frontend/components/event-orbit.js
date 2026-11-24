@@ -63,6 +63,7 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
     const camera = new PerspectiveCamera(33, 1, 0.1, 38);
     const cardGeometry = new PlaneGeometry(1.00, 1.34);
     const cards = orbitalCards(timeline);
+    const orbitCardScale = cards.length >= 20 ? 0.85 : 1;
     const selected = cards.find(({ id }) => id === timeline.selectedId);
     const meshes = cards.map((card) => {
       const sheet = document.createElement("canvas");
@@ -116,14 +117,15 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
         const depth = Math.cos(angle) * card.radius;
         mesh.position.set(Math.sin(angle) * card.radius, card.height + sway, depth);
         mesh.rotation.set(-0.10 + 0.12 * Math.sin(angle), angle, 0.08 * Math.cos(angle));
-        mesh.scale.setScalar(0.86 + appears * 0.14);
+        mesh.scale.setScalar(orbitCardScale * (0.86 + appears * 0.14));
         mesh.material.opacity = appears * (0.62 + 0.32 * front + 0.055 * Math.sin(age * 3 + card.id));
         if (isSelected) {
           mesh.material.opacity += lock * (1 - mesh.material.opacity);
           if (reveal > 0) {
+            const revealScale = fit > 1.2 ? 1.60 : 1.79;
             mesh.position.set(0, card.height * (1 - reveal) + 1.08 * reveal, depth * (1 - reveal) + 4.35 * reveal);
             mesh.rotation.set(-0.10 - 0.33 * reveal, 0, -orbit.rotation.z * reveal);
-            mesh.scale.setScalar(1 + reveal * (fit > 1.2 ? 0.60 : 0.79));
+            mesh.scale.setScalar(orbitCardScale + reveal * (revealScale - orbitCardScale));
           }
         } else {
           mesh.material.opacity *= 1 - lock * 0.78 - reveal * 0.19;
@@ -141,7 +143,7 @@ export default function EventOrbit({ timeline, nowAtReceipt, receivedAt, onFailu
       const width = host.clientWidth, height = host.clientHeight;
       if (!width || !height) return;
       camera.aspect = width / height;
-      fit = Math.max(1, 1.45 / camera.aspect);
+      fit = Math.max(1, 1.72 / camera.aspect);
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
       refresh();

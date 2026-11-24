@@ -70,7 +70,7 @@ it("rejects unauthorized, cross-origin, oversized, and invalid admin writes", as
   expect((await put({ ...values, role: "admin", email: google.email })).status).toBe(401);
   context.session = googleSession;
   expect((await put(values, "https://other.example")).status).toBe(403);
-  for (const invalid of [{ answerMode: "EPIC" }, { isAdmin: true }, { enabledEventIds: [1, 1] }, { enabledEventIds: [23] },
+  for (const invalid of [{ answerMode: "EPIC" }, { isAdmin: true }, { enabledEventIds: [1, 1] }, { enabledEventIds: [25] },
     { enabledEventIds: [], forcedEventId: 16 }, { ordinaryEvents: false, forcedEventId: 16 }, { extra: "a".repeat(4096) }]) {
     expect((await put({ ...values, ...invalid })).status).toBe(400);
   }
@@ -84,7 +84,7 @@ it("saves atomically, rejects conflicting versions, and audits reset", async () 
   vi.stubEnv("EPIC_EVENTS", "0");
   const first = await loadGameConfig(context.db);
   expect(first).toMatchObject({ version: 1, answerMode: "TYPE", ordinaryEvents: false, epicEvents: false });
-  expect(first.enabledEventIds).toHaveLength(22);
+  expect(first.enabledEventIds).toHaveLength(24);
   const values = { ...configDefaults(), answerMode: "SELECT" };
   const writes = await Promise.all([put({ ...values, version: 1 }), put({ ...values, version: 1 })]);
   expect(writes.map(({ status }) => status).sort()).toEqual([200, 409]);
@@ -103,4 +103,18 @@ it("saves atomically, rejects conflicting versions, and audits reset", async () 
     { version: 2, previousVersion: 1, adminId: "admin-user", changes: { answerMode: { before: "TYPE", after: "SELECT" } } },
   ]);
   expect(await saveGameConfig(reader, 1, values, "admin-user")).toBeNull();
+});
+
+it("lists, forces, disables and restores the new events through the existing admin API", async () => {
+  const response = await adminRoute("read")(new Request("https://nope.example/api/admin/config"));
+  const { config, events } = await response.json();
+  expect(events.slice(-2)).toMatchObject([{ id: 23, title: "SECOND THOUGHTS" }, { id: 24, title: "DANGEROUS ALLIANCE" }]);
+  expect(config.enabledEventIds).toEqual(events.map(({ id }) => id));
+  const values = { ...configDefaults(), ordinaryEvents: true };
+  expect((await put({ ...values, version: 1, enabledEventIds: [23, 24], forcedEventId: 23 })).status).toBe(200);
+  expect((await put({ ...values, version: 2, enabledEventIds: [24], forcedEventId: 24 })).status).toBe(200);
+  expect((await put({ ...values, version: 3, enabledEventIds: [], forcedEventId: null })).status).toBe(200);
+  expect((await loadGameConfig(context.db)).enabledEventIds).toEqual([]);
+  expect((await put({ ...values, version: 4 })).status).toBe(200);
+  expect((await loadGameConfig(context.db)).enabledEventIds).toEqual(config.enabledEventIds);
 });

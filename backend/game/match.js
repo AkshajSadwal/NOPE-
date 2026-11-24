@@ -1,12 +1,14 @@
 import { categoryView, normalize, planCategory } from "./categories.js";
-import { jackpot, selectEvent, setupInput, smallerCategoryNotice, voteWinner } from "./events.js";
+import { DANGEROUS_ALLIANCE, SECOND_THOUGHTS, jackpot, selectEvent, setupInput, smallerCategoryNotice, voteWinner } from "./events.js";
 import { newSeed, pick, sample, seeded } from "./random.js";
 import { announcementTimeline, competitorStatus, eliminationTimeline, selectionTimeline } from "./presentation.js";
 import { EPIC_ANSWER_MS, EPIC_CHANCE, planEpicRound, resolveEpicRound } from "./epic.js";
+import { SECOND_THOUGHTS_MS } from "./settings.js";
 
 const byKey = (list, key) => list.find((item) => item.key === key);
 const specialState = { 12: "PREDICT", 20: "CATEGORY_VOTE" };
-const draftVisibleStates = ["INPUT", "CURSED", "LOCKED"];
+const inputStates = ["INPUT", "CURSED", "SECOND_THOUGHTS"];
+const draftVisibleStates = [...inputStates, "LOCKED"];
 const abstentionsAllowed = ["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"];
 
 export function checkedAnswer(round, key, value) {
@@ -18,11 +20,25 @@ export function checkedAnswer(round, key, value) {
   return { answer };
 }
 
-export function resolveAnswers(round, rng, quit = () => false) {
-  const rows = round.entrants.map((key) => ({
+function acceptedAnswers(round, inactive) {
+  return round.entrants.map((key) => ({
     key,
-    ...(quit(key) ? { reason: "FORFEIT" } : checkedAnswer(round, key, round.drafts.get(key)?.text)),
+    ...(inactive(key) ? { reason: "FORFEIT" } : checkedAnswer(round, key, round.drafts.get(key)?.text)),
   }));
+}
+
+function hasCollision(round, inactive) {
+  const seen = new Set(round.ai);
+  for (const { answer } of acceptedAnswers(round, inactive)) {
+    if (!answer) continue;
+    if (seen.has(answer)) return true;
+    seen.add(answer);
+  }
+  return false;
+}
+
+export function resolveAnswers(round, rng, inactive = () => false) {
+  const rows = acceptedAnswers(round, inactive);
   const valid = rows.filter(({ answer }) => answer);
   if (round.event?.id === 15) {
     const copied = pick(valid, rng);
@@ -35,8 +51,15 @@ export function resolveAnswers(round, rng, quit = () => false) {
   for (const row of valid) {
     row.humanMatches = counts.get(row.answer) - 1;
     row.aiMatch = round.ai.includes(row.answer);
+    const challenged = round.event?.id === DANGEROUS_ALLIANCE && row.key === round.params.role;
     if (row.answer === round.params.trap) row.reason = "KILLER_WORD";
-    else if (row.humanMatches || row.aiMatch) row.reason = "ANSWER_COLLISION";
+    else if (challenged && row.aiMatch) row.reason = "ALLIANCE_AI_COLLISION";
+    else if (challenged && row.humanMatches) { row.allianceEarned = true; row.saved = true; }
+    else if (row.humanMatches) row.reason = "ANSWER_COLLISION";
+    else if (row.aiMatch) {
+      if (round.immuneKeys?.has(row.key)) { row.aiImmunityUsed = true; row.saved = true; }
+      else row.reason = "ANSWER_COLLISION";
+    }
     if (row.reason && ((round.event?.id === 2 && row.key === round.params.role) ||
       round.params.jackpots?.includes(row.key))) {
       row.reason = null;
@@ -58,7 +81,7 @@ export class Match {
     this.mode = mode;
     this.capacity = capacity;
     this.players = players.map(({ id: account, key, name, type, connected }) => ({
-      account, key, name, type, connected, alive: true, quit: false,
+      account, key, name, type, connected, alive: true, quit: false, aiImmunityRound: null,
     }));
     this.catalog = catalog;
     this.settings = Object.freeze({ ...settings, answerMs: Object.freeze({ ...settings.answerMs }),
@@ -152,6 +175,7 @@ export class Match {
       number: this.number, id: this.id + "." + this.number, phase: plan.base.phase,
       interval: plan.base.interval, category: plan.category, event: plan.event,
       entrants: roster.map(({ key }) => key), drafts: new Map(), assists: new Map(), ballots: new Map(),
+      immuneKeys: new Set(roster.filter(({ aiImmunityRound }) => aiImmunityRound === this.number).map(({ key }) => key)),
       candidates: plan.candidates ?? [], ineligible: plan.reasons ?? {},
       params: { role: plan.role ?? null, baseCount: plan.baseCount ?? null, options: plan.pairs ?? [] },
       auditTimes: {}, ai: [], rows: null,
@@ -223,6 +247,10 @@ export class Match {
     round.lockAt = round.started + duration - (id === 17 ? 2000 : 0);
     round.revealAt = round.started + duration + (id === 6 ? 6700 : 0);
     round.aiAt = round.ai.length ? round.started : null;
+    if (id === SECOND_THOUGHTS) {
+      Object.freeze(round.ai);
+      round.secondThoughts = { initialDeadline: round.lockAt, aiLocked: Object.isFrozen(round.ai), extension: null };
+    }
     round.connectedAtLock = {};
     this.used.add(round.category.id);
     this.previous = round.category.count;
@@ -237,17 +265,24 @@ export class Match {
   }
 
   inputDeadline(key) {
-    const { event, params, revealAt, lockAt } = this.round;
+    const { event, params, revealAt, lockAt, secondThoughts } = this.round;
+    if (this.state === "SECOND_THOUGHTS") return secondThoughts.extension.endsAt;
     return event?.id === 6 && params.role === key ? revealAt : lockAt;
   }
 
   canInput(key) {
-    return ["INPUT", "CURSED"].includes(this.state) && this.round.entrants.includes(key) &&
+    return inputStates.includes(this.state) && this.round.entrants.includes(key) &&
       byKey(this.players, key).alive && this.clock.now() < this.inputDeadline(key);
   }
 
-  draft(key, { roundId, seq, text }) {
+  get inputPhase() {
+    if (this.round?.event?.id !== SECOND_THOUGHTS || !inputStates.includes(this.state)) return undefined;
+    return this.state === "SECOND_THOUGHTS" ? "reconsideration" : "initial";
+  }
+
+  draft(key, { roundId, seq, text, inputPhase }) {
     if (roundId !== this.round?.id || !this.canInput(key)) return { error: "INPUT_CLOSED" };
+    if (inputPhase !== this.inputPhase) return { error: "STALE_INPUT_PHASE" };
     const round = this.round;
     const current = round.drafts.get(key);
     if (current && seq <= current.seq) return { error: "STALE_DRAFT" };
@@ -262,8 +297,9 @@ export class Match {
     return { seq, validation: round.event?.id === 16 ? null : validation.reason ?? "VALID" };
   }
 
-  assist(key, roundId) {
+  assist(key, roundId, inputPhase) {
     if (roundId !== this.round?.id || !this.canInput(key)) return { error: "INPUT_CLOSED" };
+    if (inputPhase !== this.inputPhase) return { error: "STALE_INPUT_PHASE" };
     const round = this.round;
     if (this.epicActive || round.inputMode === "SELECT" || round.event?.id === 16) return { error: "ASSIST_DISABLED" };
     if (!round.assists.has(key)) {
@@ -310,7 +346,21 @@ export class Match {
       } else this.commitRound();
       return;
     }
-    round.rows = resolveAnswers(round, this.rng, (key) => byKey(this.players, key).quit);
+    const inactive = (key) => !byKey(this.players, key).alive;
+    if (round.secondThoughts) {
+      const now = this.clock.now();
+      if (now < this.deadline) return;
+      if (this.state === "INPUT" && !round.secondThoughts.extension && hasCollision(round, inactive)) {
+        const endsAt = now + SECOND_THOUGHTS_MS;
+        round.secondThoughts.extension = { startedAt: now, endsAt };
+        round.revealAt = endsAt;
+        round.connectedAtLock = {};
+        round.auditTimes.SECOND_THOUGHTS = endsAt;
+        this.transitionAt("SECOND_THOUGHTS", endsAt, () => this.resolve());
+        return;
+      }
+    }
+    round.rows = resolveAnswers(round, this.rng, inactive);
     if (round.event?.id === 15 && round.ai.length) round.aiAt = this.clock.now();
     for (const { key, connected } of this.players) round.connectedAtLock[key] ??= connected;
     if (round.event?.id === 18) {
@@ -321,7 +371,7 @@ export class Match {
           const targets = round.targets.filter((key) => !byKey(this.players, key).quit);
           const ballots = new Map([...round.ballots].filter(([key]) => byKey(this.players, key).connected));
           round.params.fateVotes = Object.fromEntries(round.ballots);
-          if (targets.length) {
+          if (targets.length && round.voters.some((key) => !byKey(this.players, key).quit)) {
             const { winner, counts } = voteWinner(targets, ballots, this.rng);
             round.params.fateTarget = winner;
             round.params.fateTotals = counts;
@@ -343,6 +393,14 @@ export class Match {
       const player = byKey(this.players, row.key);
       if (player.quit) row.reason = "FORFEIT";
       player.alive = !row.reason;
+      if (player.aiImmunityRound === round.number) player.aiImmunityRound = null;
+      if (row.allianceEarned && player.alive) player.aiImmunityRound = round.number + 1;
+    }
+    if (round.event?.id === DANGEROUS_ALLIANCE) {
+      const challenged = byKey(round.rows, round.params.role);
+      round.allianceResult = { key: challenged.key,
+        outcome: challenged.reason ?? (challenged.allianceEarned ? "ALLIANCE_SUCCESS" : "UNIQUE_ANSWER"),
+        grantedForRound: !challenged.reason && challenged.allianceEarned ? round.number + 1 : null };
     }
     const winners = round.rows.filter(({ reason }) => !reason).map(({ key }) => key);
     const draw = round.rows.filter(({ reason }) => reason !== "FORFEIT").map(({ key }) => key);
@@ -374,6 +432,12 @@ export class Match {
       category: round.category.id, version: round.category.version, count: round.category.count,
       bounds: round.interval, started: round.started, lockAt: round.lockAt, revealAt: round.revealAt,
       inputMode: round.inputMode, forcedEvent: round.forced,
+      ...(round.secondThoughts && { secondThoughts: { initialDeadline: round.secondThoughts.initialDeadline,
+        activated: Boolean(round.secondThoughts.extension), extendedDeadline: round.secondThoughts.extension?.endsAt ?? null,
+        aiLocked: round.secondThoughts.aiLocked } }),
+      ...(round.allianceResult && { alliance: { ...round.allianceResult,
+        matchedAI: Boolean(byKey(round.rows, round.params.role).aiMatch),
+        humanQualified: Boolean(byKey(round.rows, round.params.role).allianceEarned) } }),
       ...(this.epicActive && { epic: { ...round.epicVote, coin: round.coin ?? null,
         choices: Object.fromEntries(Object.entries(round.epicChoices).map(([side, { id }]) => [side, id])) } }),
       ai: { mode: round.event?.id === 15 ? "copied" : round.ai.length ? "random" : "absent",
@@ -396,6 +460,8 @@ export class Match {
           assist: assist ? { at: assist.at, size: assist.answers.length, ids: assist.answers.map(({ id }) => id),
             permitted: Boolean(row.answer) } : null,
           humanMatches: row.humanMatches ?? 0, aiMatch: row.aiMatch ?? false,
+          ...(round.immuneKeys.has(row.key) && { aiImmunity: { validForRound: round.number,
+            expiredAtRound: round.number, preventedElimination: Boolean(row.aiImmunityUsed) } }),
           reason: row.reason ?? null, survived: !row.reason, saved: Boolean(row.saved),
         };
       }),
@@ -409,6 +475,7 @@ export class Match {
       player.quit = true;
       player.alive = false;
       player.connected = false;
+      player.aiImmunityRound = null;
       if (this.players.every((other) => other.quit) && this.state !== "REVEAL") return this.void("ALL_PLAYERS_LEFT");
       if (this.epicActive && ["EPIC_INTRO", "INPUT"].includes(this.state)) {
         const remaining = this.players.filter(({ alive }) => alive);
@@ -423,6 +490,7 @@ export class Match {
   finish(kind, keys, reason = null) {
     if (this.result) return;
     this.result = { kind, keys, reason };
+    for (const player of this.players) player.aiImmunityRound = null;
     this.audit("match:end", { id: this.id, ended: this.clock.now(), result: this.result,
       forcedEvent: this.forcedEvent ? { id: this.forcedEvent, activatedRound: this.forcedEventRound } : null,
       stats: kind === "VOID" ? [] : this.players.filter(({ type }) => type !== "guest").map(({ account, key, quit }) =>
@@ -433,7 +501,13 @@ export class Match {
   view(key) {
     const { round, state, result } = this;
     const player = byKey(this.players, key);
-    const roster = this.players.map(({ key, name, connected, alive, quit }) => ({ key, name, connected, alive, quit }));
+    const fateVoting = state === "FATE_VOTE";
+    const fateTargets = fateVoting ? round.targets.filter((key) => !byKey(this.players, key).quit) : [];
+    const roster = this.players.map(({ key, name, connected, alive, quit, aiImmunityRound }) => {
+      const surviving = alive && (!fateVoting || fateTargets.includes(key));
+      return { key, name, connected, alive: surviving, quit,
+        ...(surviving && aiImmunityRound === this.number && { aiImmunity: true }) };
+    });
     const view = { id: this.id, state, deadline: this.deadline, roster, result,
       variant: this.epicActive ? "epic" : "standard", roundLimit: this.roundLimit };
     if (!round) return view;
@@ -456,13 +530,18 @@ export class Match {
       description: eventId === 20 && round.params.options[0]?.count !== round.params.options[1]?.count
         ? "Vote for the category you want to play. Each option shows its valid-answer count."
         : round.event.description,
-      role: round.params.role, notice: visible ? round.params.notice : null,
+      role: eventId === DANGEROUS_ALLIANCE ? null : round.params.role, notice: visible ? round.params.notice : null,
       hints: visible ? { leak: round.params.leak?.text, initial: round.params.initial,
         exclusions: round.params.exclusions?.map(({ text }) => text), jackpots: round.params.jackpots } : null,
     } : null;
     return {
       ...view, round: { id: round.id, number: round.number, phase: round.phase, event,
         inputMode: preparing ? null : round.inputMode,
+        inputPhase: this.inputPhase,
+        ...(state === "SECOND_THOUGHTS" && { reconsideration: round.secondThoughts.extension }),
+        ...(!preparing && !showResults && eventId === DANGEROUS_ALLIANCE && player?.alive &&
+          key === round.params.role && { allianceChallenge: true }),
+        ...(showResults && round.allianceResult && { allianceResult: round.allianceResult }),
         ...(round.inputMode === "SELECT" && draftVisibleStates.includes(state) && { choices: round.category.answers.map(({ text }) => text) }),
         selection: preparing ? round.selection : null,
         announcement: state === "EVENT_ANNOUNCEMENT" ? round.announcement : null,
@@ -481,11 +560,11 @@ export class Match {
         own: { seq: own?.seq ?? 0, text: cleared ? "" : own?.text ?? "", validation },
         drafts: targets.map((other) => ({ key: other, text: round.drafts.get(other)?.text ?? "" })),
         options: state === "CATEGORY_VOTE" ? round.params.options.map(categoryView) : [],
-        canVote: !player?.quit && (state === "FATE_VOTE" ? round.voters.includes(key) : round.entrants.includes(key)),
-        targets: state === "FATE_VOTE" ? round.targets.filter((target) => !byKey(this.players, target).quit) : [],
+        canVote: !player?.quit && (fateVoting ? fateTargets.length > 0 && round.voters.includes(key) : round.entrants.includes(key)),
+        targets: fateTargets,
         ballot: round.ballots.get(key) ?? null, votesCast: round.ballots.size,
-        results: showResults ? round.rows.map(({ key, answer, attempted, reason, saved, aiMatch, humanMatches }) =>
-          ({ key, answer: (answer ?? attempted)?.text ?? null, reason, saved, aiMatch, humanMatches })) : null,
+        results: showResults ? round.rows.map(({ key, answer, attempted, reason, saved, aiMatch, humanMatches, aiImmunityUsed, allianceEarned }) =>
+          ({ key, answer: (answer ?? attempted)?.text ?? null, reason, saved, aiMatch, humanMatches, aiImmunityUsed, allianceEarned })) : null,
         ai: showResults ? round.ai.map(({ text }) => text) : null,
         trap: showResults ? round.params.trap?.text : null,
         lottery: showResults ? round.params.lottery : null,

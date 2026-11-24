@@ -14,6 +14,7 @@ export const errors = {
   BALLOT_LOCKED: "Your choice is already locked.",
   INVALID_BALLOT: "That choice is no longer available.",
   INPUT_CLOSED: "Your answer window has closed.",
+  STALE_INPUT_PHASE: "The answer window changed. Try again in the current phase.",
   ASSIST_DISABLED: "Answer Assist is unavailable this round.",
   INVALID_EPIC_CHOICE: "Choose one of the two answers shown.",
   HOST_ONLY: "Only the current host can do that.",
@@ -43,6 +44,7 @@ export const message = (code) => errors[code] || "That action couldn’t be comp
 
 export const reasons = {
   ANSWER_COLLISION: "Matched another answer",
+  ALLIANCE_AI_COLLISION: "Matched AI during the alliance challenge",
   EMPTY_ANSWER: "No answer at the deadline",
   INVALID_ANSWER: "Outside the category",
   ANSWER_ASSIST_NOT_PERMITTED: "Outside your Answer Assist choices",

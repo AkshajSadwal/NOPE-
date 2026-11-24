@@ -3,11 +3,15 @@ import { categoryPair, exactCategory, planCategory } from "./categories.js";
 import { pick, sample } from "./random.js";
 import { LIMIT } from "./settings.js";
 
+export const SECOND_THOUGHTS = 23;
+export const DANGEROUS_ALLIANCE = 24;
+
 const stages = [
   "roster", "collision", "collision", "category", "category", "input", "timer",
   "timer", "ai", "information", "input", "prediction", "ai", "information",
   "post-validation", "validation", "timer", "post-collision-vote", "input",
   "category-vote", "outcome", "ai",
+  "post-input", "collision",
 ];
 export const events = source.events.map((event, i) => ({
   ...event,
@@ -18,6 +22,19 @@ export const events = source.events.map((event, i) => ({
 }));
 
 export const smallerCategoryNotice = source.tie;
+
+function alliancePossible(match, base, roster, settings) {
+  const { id, count } = base.category;
+  // A single AI answer takes one slot from the survivor pool unless a player has inherited immunity.
+  const protectedSlot = roster.some(({ aiImmunityRound }) => aiImmunityRound === match.number);
+  const maximum = Math.min(roster.length, count - 1 + Number(protectedSlot));
+  const next = { catalog: match.catalog, number: match.number + 1, previous: count,
+    earlyBrutal: base.earlyBrutal, used: new Set([...match.used, id]) };
+  for (let survivors = 2; survivors <= maximum; survivors++) {
+    if (!planCategory(next, survivors, settings, () => 0).error) return true;
+  }
+  return false;
+}
 
 export function selectEvent(match, base, roster, settings, rng, forcedId) {
   const revivable = match.players.filter((player) => !player.alive && !player.quit);
@@ -42,6 +59,7 @@ export function selectEvent(match, base, roster, settings, rng, forcedId) {
     12: count < 2 ? "NO_SHRINKING_SUCCESSOR_IF_JACKPOTS_SURVIVE" : null,
     20: pairs ? null : "NEEDS_TWO_CATEGORIES",
     22: count < 3 ? "NEEDS_THREE_ANSWERS" : null,
+    [DANGEROUS_ALLIANCE]: alliancePossible(match, base, roster, settings) ? null : "NO_FEASIBLE_FOLLOWING_ROUND",
   };
   const candidates = events.filter(({ id }) => !reasons[id] && (settings.enabledEventIds?.includes(id) ?? true));
   const forced = candidates.find(({ id }) => id === forcedId);
@@ -50,7 +68,8 @@ export function selectEvent(match, base, roster, settings, rng, forcedId) {
   switch (event?.id) {
     case 1: return { ...plan, base: revival, category: revival.category, role: pick(revivable, rng).key };
     case 2:
-    case 6: return { ...plan, role: pick(roster, rng).key };
+    case 6:
+    case DANGEROUS_ALLIANCE: return { ...plan, role: pick(roster, rng).key };
     case 4: return { ...plan, category: pick(larger, rng), baseCount: count };
     case 5: return { ...plan, category: smaller, baseCount: count };
     case 20: return { ...plan, pairs };

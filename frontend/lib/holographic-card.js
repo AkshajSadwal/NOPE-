@@ -22,6 +22,8 @@ const symbols = {
   20: "M2 8h20M5 8v12h14V8 M9 3l7 2-2 6-7-2z M9 16h6",
   21: "M4 5h16v16H4z M2 5h20M12 11l2 2-2 2-2-2zM8 18h8M7 2v3m10-3v3",
   22: "M5 6h14v12H5z M8 10h1m6 0h1m-6 4h4M12 3v3M3 21 21 3",
+  23: "M5 7V3h14v4 M4 6h14v14H4z M8 13a4 4 0 1 0 1-3 M8 9v4h4 M12 10v3l2 1",
+  24: "M4 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0z M16 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0z M2 12v-2l4-2 4 2m4 0 4-2 4 2v2 M7 12l5-2 5 2v4c0 3-2 5-5 6-3-1-5-3-5-6z M10 16l1.5 1.5 2.5-3",
 };
 
 export function drawHolographicCard(context, id, ring) {

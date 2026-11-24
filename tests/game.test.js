@@ -29,7 +29,7 @@ function game(event, players = 2, configure = () => {}, customCatalog = catalog,
     if (match.state === "EVENT_SELECTION") expire();
     if (match.state === "EVENT_ANNOUNCEMENT") expire();
   }
-  const draft = (i, text, seq = 1) => match.draft("p" + i, { roundId: match.round.id, seq, text });
+  const draft = (i, text, seq = 1) => match.draft("p" + i, { roundId: match.round.id, seq, text, inputPhase: match.inputPhase });
   const ballot = (i, value) => match.ballot("p" + i, { roundId: match.round.id, stage: match.state, value });
   return { match, clock, notes, draft, ballot, expire };
 }
@@ -226,10 +226,16 @@ describe("ordinary events", () => {
   });
 
   it("orbits three ways, locks the chosen card, and gives a reconnect the same positions", () => {
-    const selection = selectionTimeline(100, [1, 2, 3, 4, 5, 6, 7], 5, 41_876, defaults);
+    const selection = selectionTimeline(100, events.map(({ id }) => id), 24, 41_876, defaults);
     expect([selection.accelerateAt, selection.searchAt, selection.lockAt, selection.revealAt, selection.endsAt])
       .toEqual([700, 1500, 3100, 4100, 4900]);
     const cards = orbitalCards(selection);
+    expect(cards).toHaveLength(24);
+    for (const ring of [0, 1, 2]) {
+      const members = cards.filter((card) => card.ring === ring);
+      expect(members).toHaveLength(8);
+      expect(members[1].angle - members[0].angle).toBeCloseTo(Math.PI / 4);
+    }
     const chosen = cards.find(({ id }) => id === selection.selectedId);
     const [inner, middle, outer] = cards.map((card) =>
       orbitalAngle(card, chosen, selection, 2000) - orbitalAngle(card, chosen, selection, 1800));
@@ -296,7 +302,7 @@ describe("ordinary events", () => {
   });
 
   it("preflights and activates every defined event under eligible conditions", () => {
-    expect(events.map(({ id }) => id)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
+    expect(events.map(({ id }) => id)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
     for (const { id } of events) {
       const { match, expire } = game(id, 5, (match) => { match.players[4].alive = false; });
       expect(match.round.event?.id, "event " + id).toBe(id);
@@ -372,13 +378,80 @@ describe("ordinary events", () => {
     draft(1, picks[1].text);
     expire();
     expect(match.state).toBe("FATE_VOTE");
+    expect(match.view("p2").roster.filter(({ alive }) => alive).map(({ key }) => key)).toEqual(["p0", "p1"]);
+    expect(match.view("p2").round).toMatchObject({ canVote: true, targets: ["p0", "p1"], results: null, ai: null });
     expect(ballot(0, "p1").error).toBe("INVALID_BALLOT");
     ballot(2, "p0");
     ballot(3, "p1");
     ballot(4, "p1");
     expire();
     expect(match.round.params.fateTarget).toBe("p1");
+    expect(match.view("p0").round.results.find(({ key }) => key === "p1").reason).toBe("TWISTED_FATE");
     expect(voteWinner(["a", "b"], new Map(), () => 0.99).winner).toBe("b");
+    expect(voteWinner(["a", "b", "c"], new Map([[1, "a"], [2, "b"]]), () => 0.99).winner).toBe("b");
+  });
+
+  it("does not eliminate a random survivor when every Twisted Fate voter forfeits", () => {
+    const { match, draft, ballot, expire } = game(18);
+    draft(0, match.round.category.answers.find((answer) => !match.round.ai.includes(answer)).text);
+    expire();
+    expect(match.state).toBe("FATE_VOTE");
+    expect(ballot(1, "p0")).toEqual({ ok: true });
+    match.forfeit("p1");
+    expire();
+    expect(match.view("p0").round.fateTarget).toBeUndefined();
+    expire();
+    expect(match.result).toMatchObject({ kind: "WIN", keys: ["p0"] });
+  });
+
+  it.each(["voters", "survivors"])("skips the Twisted Fate vote with no initial %s", (missing) => {
+    const { match, draft, expire } = game(18);
+    if (missing === "voters") {
+      const [a, b] = match.round.category.answers.filter((answer) => !match.round.ai.includes(answer));
+      draft(0, a.text);
+      draft(1, b.text);
+    }
+    expire();
+    expect(match.state).toBe("REVEAL");
+    expect(match.view("p0").round.fateTarget).toBeUndefined();
+    expect(match.players.every(({ alive }) => alive === (missing === "voters"))).toBe(true);
+  });
+
+  it("ignores a disconnected ballot and randomly chooses an eligible survivor when no votes count", () => {
+    const { match, draft, ballot, expire } = game(18, 3);
+    const [a, b] = match.round.category.answers.filter((answer) => !match.round.ai.includes(answer));
+    draft(0, a.text);
+    draft(1, b.text);
+    expire();
+    expect(ballot(2, "p0")).toEqual({ ok: true });
+    match.players[2].connected = false;
+    match.rng = () => 0.99;
+    expire();
+    expect(match.view("p0").round.fateTarget).toBe("p1");
+    expect(match.round.params.fateTotals).toEqual({ p0: 0, p1: 0 });
+  });
+
+  it("allows Twisted Fate to eliminate the last survivor after AI immunity saves them from the AI", () => {
+    const { match, draft, ballot, expire, notes } = game(18, 3, (match) => {
+      match.players[0].aiImmunityRound = 1;
+      match.players[2].alive = false;
+    });
+    draft(0, match.round.ai[0].text);
+    expire();
+    expect(match.state).toBe("FATE_VOTE");
+    expect(match.view("p1").round.targets).toEqual(["p0"]);
+    expect(match.view("p2").round.canVote).toBe(false);
+    expect(ballot(2, "p0").error).toBe("INVALID_BALLOT");
+    expect(match.view("p0").roster[0]).toMatchObject({ alive: true, aiImmunity: true });
+    expect(ballot(1, "p0")).toEqual({ ok: true });
+    const voteTimeout = match.timer.callback;
+    expire();
+    voteTimeout();
+    expect(match.view("p0").round.results[0]).toMatchObject({ key: "p0", aiImmunityUsed: true, reason: "TWISTED_FATE" });
+    expect(match.view("p0").roster[0].aiImmunity).toBeUndefined();
+    expect(notes.filter(({ action }) => action === "round")).toHaveLength(1);
+    expire();
+    expect(match.result).toMatchObject({ kind: "DRAW", keys: ["p0", "p1"] });
   });
 
   it("prefers equal answers for category votes, then closest counts and the smaller tied option", () => {

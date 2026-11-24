@@ -12,6 +12,7 @@ const cap = z.int().min(2).max(20);
 const id = z.string().max(80).min(1);
 const room = z.object({ roomId: id });
 const round = z.object({ roundId: id });
+const answerWindow = round.extend({ inputPhase: z.enum(["initial", "reconsideration"]).optional() });
 const chatMessage = room.extend({ text: z.string().max(CHAT_LIMIT) }).strict();
 const commands = {
   join: z.discriminatedUnion("mode", [
@@ -25,8 +26,8 @@ const commands = {
   vote: room.extend({ yes: z.boolean(), generation: z.int().nonnegative() }),
   start: room,
   capacity: room.extend({ capacity: cap }),
-  draft: round.extend({ seq: z.int().positive().max(2_000_000), text: z.string().max(MAX_ANSWER_LENGTH).regex(/^[^\p{Cc}\p{Cf}]*$/u) }),
-  assist: round,
+  draft: answerWindow.extend({ seq: z.int().positive().max(2_000_000), text: z.string().max(MAX_ANSWER_LENGTH).regex(/^[^\p{Cc}\p{Cf}]*$/u) }),
+  assist: answerWindow,
   ballot: round.extend({ stage: z.enum(["PREDICT", "CATEGORY_VOTE", "FATE_VOTE"]), value: z.union([z.int(), id]) }),
 };
 
@@ -106,10 +107,10 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
     }
     if (!current.match) return { error: "NO_MATCH" };
     const key = current.roster.get(id).key;
-    if (name === "assist") return current.match.assist(key, data.roundId);
+    if (name === "assist") return current.match.assist(key, data.roundId, data.inputPhase);
     if (name === "draft") {
       const draft = current.match.draft(key, data);
-      if (!draft.error && (current.match.epicActive || current.match.round.inputMode === "SELECT")) {
+      if (!draft.error && (current.match.epicActive || current.match.round.inputMode === "SELECT" || current.match.inputPhase)) {
         // Selection reconciliation survives a lost acknowledgment. Only the submitting seat receives its draft.
         rooms.publish(id, current.view(id));
       }
