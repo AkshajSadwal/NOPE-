@@ -40,7 +40,8 @@ export function createCharacterController(seed = 7139) {
       if (CHARACTER_STATES[name].priority < CHARACTER_STATES[state].priority) return false;
       reaction = { name, at: now }; return true;
     },
-    sample({ mode = "idle", enteredAt, wordMs = 145, still = false }, now) {
+    sample({ mode = "idle", enteredAt, mouth, still = false }, now) {
+      const wasSpeaking = state === "SPEAKING";
       const desired = characterState(mode);
       if (requested !== desired || (desired === "PETTING" && petAt !== enteredAt)) {
         requested = desired;
@@ -156,9 +157,8 @@ export function createCharacterController(seed = 7139) {
         p.y *= 0.4; p.x = 0.008 * Math.sin(t * 13); p.eyeY = 1.08; p.gazeX *= 1.4;
       }
       if (state === "SPEAKING") {
-        const pulse = Math.sin((age * 1000 % wordMs) / wordMs * Math.PI) ** 2;
-        const accent = 0.55 + 0.45 * Math.sin(Math.floor(age * 1000 / wordMs) * 2.399) ** 2;
-        p.mouth = 0.22 + 0.7 * pulse * accent; p.y += 0.017 * pulse * accent;
+        p.mouth = still ? 0 : clamp(mouth?.(now) ?? 0);
+        p.y += 0.017 * p.mouth;
         p.rz += 0.025 * Math.sin(age * 3.1); p.eyeY = 0.94; p.gazeX *= 0.35;
       }
       if (state === "SURPRISED") {
@@ -174,10 +174,10 @@ export function createCharacterController(seed = 7139) {
       if (still) {
         // Keep static emotional cues, without drift, blinking, squash or movement.
         Object.assign(p, { x: 0, y: 0, rx: 0.03, ry: 0.05, rz: -0.025, scale: 1, stretch: 1, wink: 0, gazeX: 0, gazeY: 0 });
-        p.mouth = state === "SPEAKING" ? 0.25 : p.mouth;
       } else p.eyeY *= blink;
       const blend = first || still ? 1 : 1 - Math.exp(-dt * 13);
       for (const key of Object.keys(p)) current[key] += (p[key] - current[key]) * blend;
+      if (state === "SPEAKING" || wasSpeaking) current.mouth = p.mouth;
       return { ...current, state };
     },
   };

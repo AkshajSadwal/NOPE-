@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ANNOUNCEMENT_SEEK_THRESHOLD_MS, startAnnouncementPlayer } from "../lib/announcement-player";
 
-export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { muted = false, scheduled = false, beforeStart } = {}) {
+export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { muted = false, scheduled = false, beforeStart, analysis } = {}) {
   const element = useRef(null);
   const media = useRef(null);
   const [status, setStatus] = useState(null);
   const timing = useRef(null);
   const { now, clientTime, presentationTime, socketUrl } = room ?? {};
-  const receivedAt = scheduled || beforeStart ? presentationTime ?? clientTime : clientTime;
+  const receivedAt = scheduled || beforeStart || analysis ? presentationTime ?? clientTime : clientTime;
   const source = timeline?.url ?? preloadUrl;
   const url = source && socketUrl ? new URL(source, socketUrl).href : null;
   const startedAt = timeline?.startedAt;
@@ -27,6 +27,7 @@ export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { mute
     // Keep the same element and its buffered bytes when selection becomes the announcement.
     const audio = new Audio();
     audio.preload = "auto";
+    if (analysis) audio.crossOrigin = "anonymous";
     audio.src = url;
     element.current = audio;
     return () => {
@@ -34,7 +35,7 @@ export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { mute
       audio.removeAttribute("src");
       audio.load();
     };
-  }, [scopeId, url]);
+  }, [scopeId, url, analysis]);
 
   useEffect(() => {
     if (element.current) element.current.muted = muted;
@@ -51,20 +52,31 @@ export function useAnnouncementAudio(scopeId, timeline, room, preloadUrl, { mute
     if (scheduled && audio.currentTime > 0) audio.currentTime = 0;
     const catchUp = timing.current.now - startedAt > ANNOUNCEMENT_SEEK_THRESHOLD_MS;
     const player = startAnnouncementPlayer(audio, { durationMs, endOffsetMs: endsAt - startedAt, offset, catchUp, scheduled, beforeStart,
-      onState: (state) => setStatus({ key, state }) });
+      onState: (state) => {
+        analysis?.track(audio, state === "playing");
+        setStatus({ key, state });
+      } });
     media.current = { key, player };
     return () => {
       media.current = null;
       player.dispose();
+      analysis?.track(audio, false);
     };
-  }, [key, startedAt, endsAt, durationMs, scheduled, beforeStart]);
+  }, [key, startedAt, endsAt, durationMs, scheduled, beforeStart, analysis]);
 
   const stop = useCallback(() => media.current?.player.stop(), []);
+  const position = useCallback(() => element.current?.currentTime * 1000 || 0, []);
   const state = status?.key === key ? status.state : null;
   return {
-    speaking: state === "playing",
+    state,
+    speaking: state === "playing" && !muted,
+    position,
     canResume: !muted && (state === "blocked" || state === "paused"),
-    resume: () => { if (media.current?.key === key) media.current.player.play(); },
+    resume: () => {
+      if (media.current?.key !== key) return;
+      analysis?.activate();
+      media.current.player.play();
+    },
     stop,
   };
 }

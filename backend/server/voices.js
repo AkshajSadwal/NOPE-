@@ -1,14 +1,8 @@
 import { createReadStream, readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import { EVENT_SPIN_VOICE } from "../game/settings.js";
-import legacy from "../game/event-copy.json" with { type: "json" };
-
-const eliminationFiles = [
-  "Noone died", "when someone eliminated", "When a single player get eliminated",
-  "Two player eliminated in same round",
-];
-const nameKey = (name) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+import { voiceRegistry, recordingName, recordingKey } from "../game/voice-registry.js";
 const mpeg1Rates = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
 const lowerRates = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
 
@@ -40,31 +34,34 @@ export function mp3DurationMs(bytes) {
   return Math.round(duration * 1000);
 }
 
-export function loadVoices(events, directory = fileURLToPath(new URL("../data/voices/", import.meta.url))) {
-  const expected = new Map([...legacy.events, ...events].map(({ id, title }) => [nameKey(title), "event-" + id]));
-  eliminationFiles.forEach((title, index) => expected.set(nameKey(title), "elimination-" + index));
-  expected.set(nameKey(EVENT_SPIN_VOICE), EVENT_SPIN_VOICE);
+export function loadVoices(directory = fileURLToPath(new URL("../data/voices/", import.meta.url))) {
+  const expected = new Map([...voiceRegistry.values()].map((voice) => [recordingKey(voice.filename), voice]));
   let files;
   try { files = readdirSync(directory, { withFileTypes: true }); }
   catch (error) { if (error.code !== "ENOENT") throw error; files = []; }
   const assets = new Map();
   const unmatched = [];
+  const invalid = [];
   for (const file of files) {
     if (!file.isFile() || !/\.mp3$/iu.test(file.name)) continue;
-    const id = expected.get(nameKey(file.name.slice(0, -4)));
-    if (!id) { unmatched.push(file.name); continue; }
+    const { filename, audience } = recordingName(file.name);
+    const definition = expected.get(recordingKey(filename));
+    if (!definition) { unmatched.push(file.name); continue; }
+    const { id } = definition;
+    if (audience && audience !== definition.audience) throw new Error("Wrong voice audience for " + file.name);
     const path = join(directory, file.name);
     if (assets.has(id)) throw new Error("Multiple voices match " + id);
-    const bytes = readFileSync(path);
     try {
-      assets.set(id, { path, size: bytes.length, url: "/voices/" + id + ".mp3", durationMs: mp3DurationMs(bytes) });
+      const bytes = readFileSync(path);
+      const revision = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+      assets.set(id, { path, size: bytes.length, url: "/voices/" + id + ".mp3?v=" + revision, durationMs: mp3DurationMs(bytes) });
     } catch (error) {
-      throw new Error(file.name + ": " + error.message, { cause: error });
+      invalid.push({ filename: file.name, reason: error.message });
     }
   }
-  const missing = [...new Set(expected.values())].filter((id) => !assets.has(id));
+  const missing = [...voiceRegistry.keys()].filter((id) => !assets.has(id));
   return {
-    unmatched, missing,
+    unmatched, missing, invalid,
     get(id) {
       const asset = assets.get(id);
       return asset ? { url: asset.url, durationMs: asset.durationMs } : null;
@@ -76,6 +73,7 @@ export function loadVoices(events, directory = fileURLToPath(new URL("../data/vo
       const headers = {
         "Content-Type": "audio/mpeg",
         "Cache-Control": "public, max-age=3600",
+        "Access-Control-Allow-Origin": "*",
         "Cross-Origin-Resource-Policy": "cross-origin",
         "Accept-Ranges": "bytes",
       };

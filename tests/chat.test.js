@@ -7,6 +7,7 @@ import { makeCatalog } from "../backend/game/categories.js";
 import { defaults } from "../backend/game/settings.js";
 import { randomUUID } from "node:crypto";
 import { realtime } from "../backend/server/realtime.js";
+import { loadVoices } from "../backend/server/voices.js";
 import { issue } from "../shared/security.js";
 import { makeClock } from "./helpers/clock.js";
 
@@ -64,7 +65,8 @@ async function sendAndReceive(sender, receiver, text) {
   return (await message)[0];
 }
 
-it("publishes one committed wallet per seat and reconciles a purchase after reconnect without charging again", async () => {
+it("restores purchases and settled quest rewards after reconnect without changing another seat’s wallet", async () => {
+  server.rooms.settings.voices = loadVoices();
   const [host, buyer, peer] = await Promise.all([
     player("wallet-host", "Host"), player("wallet-buyer", "Buyer"), player("wallet-peer", "Peer"),
   ]);
@@ -91,8 +93,11 @@ it("publishes one committed wallet per seat and reconciles a purchase after reco
     own: { ledger: [{ amount: -1, label: "SAFE ZONE" }] },
   } });
   expect(ownPacket.room.match.round.own.safe).toHaveLength(1);
+  const speech = ownPacket.room.match.voiceCues.find(({ name }) => name === "ability-safe-zone");
+  expect(speech?.url).toContain("/voices/ability-safe-zone.mp3");
   expect(theirPacket.room.match).toMatchObject({ points: 3, round: { own: { safe: [], ledger: [] } } });
   expect(theirPacket.room.match).not.toHaveProperty("lastAction");
+  expect(theirPacket.room.match.voiceCues.map(({ name }) => name)).toEqual(["discussion-start"]);
   expect(theirPacket.room.match.roster.find((row) => row.key === key)).not.toHaveProperty("points");
   expect(theirPacket.room.match.round).not.toHaveProperty("openQuests");
   const sawDisconnect = once(peer.socket, "state");
@@ -102,9 +107,41 @@ it("publishes one committed wallet per seat and reconciles a purchase after reco
   expect(restored.room.me).toBe(key);
   expect(restored.room.match).toMatchObject({ points: 2, lastAction: { requestId: request.requestId } });
   expect(restored.room.match.round.own.safe).toEqual(ownPacket.room.match.round.own.safe);
+  expect(restored.room.match.voiceCues.filter(({ name }) => name === "ability-safe-zone")).toEqual([speech]);
   expect(await restored.command("action", request)).toEqual({ ok: true });
   expect(await restored.command("action", { ...request, ability: 2 })).toEqual({ error: "REQUEST_REUSED" });
   expect(restored.room.match.points).toBe(2);
+
+  const match = server.rooms.members.get("wallet-buyer").match;
+  const round = match.round;
+  round.states.get(host.room.me).quest = { id: 2, targets: [], choices: [] };
+  round.states.get(key).quest = { id: 5, targets: [host.room.me], choices: [] };
+  round.states.get(peer.room.me).quest = null;
+  const safe = round.category.answers.filter(({ id: answerId }) => answerId !== round.threats.ai.id && !round.threats.high.includes(answerId));
+  for (const [actor, answer] of [[host, safe[0]], [restored, safe[0]], [peer, safe[1]]]) {
+    expect(await actor.command("action", { kind: "select", roundId: id, requestId: "select", window: "discussion", answerId: answer.id }))
+      .toEqual({ ok: true });
+  }
+  const closing = [host, restored, peer].map(async (actor) => {
+    while (actor.room.match?.state !== "REVEAL") await once(actor.socket, "state");
+  });
+  clock.tick(match.deadline - clock.now());
+  await Promise.all(closing);
+  expect([host, restored, peer].map(({ room }) => room.match.points)).toEqual([5, 4, 3]);
+  const rewards = restored.room.match.voiceCues.filter(({ name }) => name === "point-reward");
+  expect(rewards).toHaveLength(1);
+  expect(peer.room.match.voiceCues.some(({ name }) => name === "point-reward")).toBe(false);
+  expect(peer.room.match.pointRewardRevision).toBe(0);
+  const disconnected = once(peer.socket, "state");
+  restored.socket.disconnect();
+  await disconnected;
+  const settled = await player("wallet-buyer", "Buyer");
+  expect(settled.room.match).toMatchObject({ points: 4, pointRewardRevision: 1, round: {
+    own: { ledger: [{ amount: -1, label: "SAFE ZONE" }, { amount: 2, label: "Quest reward" }] },
+  } });
+  expect(settled.room.match.voiceCues.filter(({ name }) => name === "point-reward")).toEqual(rewards);
+  round.finish();
+  expect(match.view(key).points).toBe(4);
 });
 
 it("delivers authenticated chat only to its room, rejects bad inputs, and limits across reconnects", async () => {

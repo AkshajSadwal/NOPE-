@@ -2,9 +2,12 @@
 
 import * as Dialog from "@radix-ui/react-alert-dialog";
 import { Coins, Eye, LockKeyhole, MessageCircle, ScanLine, Shield, Target, Trophy, Users, Zap } from "lucide-react";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAnnouncementAudio } from "../hooks/use-announcement-audio";
+import { useGameplayVoice } from "../hooks/use-gameplay-voice";
 import { useMatchAction } from "../hooks/use-match-action";
+import { useReducedMotion } from "../hooks/use-presentation-clock";
+import { createSpeechAnalysis } from "../lib/speech-mouth";
 import { EpicChoices, EpicReveal } from "./epic-round";
 import { message, reasons } from "./messages";
 import { Robot } from "./robot";
@@ -13,10 +16,11 @@ import { RoundPresentation } from "./round-presentation";
 import { Timer, useTime } from "./timer";
 
 const phases = {
-  EVENT_SELECTION: "Event selection", CATEGORY_VOTE: "Category vote", BRIEFING: "Briefing",
+  EVENT_SELECTION: "Event selection", EVENT_ANNOUNCEMENT: "Event announcement",
+  CATEGORY_VOTE: "Category vote", BRIEFING: "Briefing",
   DISCUSSION: "Discussion", CHAT_ONLY: "Answers locked", CURSED: "Exclusive extension",
   SECOND_THOUGHTS: "Second Thoughts", RESCUE_OFFER: "Second Chance", RESCUE: "Retry window",
-  RESOLVING: "Resolving answers", REVEAL: "Round results", FINAL_COUNTDOWN: "Next question",
+  REVEAL: "Round results", FINAL_COUNTDOWN: "Next question",
   FINAL_QUESTION: "Final Duel", EPIC_INTRO: "Epic Mode", INPUT: "Epic vote", EPIC_TIE: "Coin flip",
 };
 const tabs = [["arena", "Arena", ScanLine], ["quest", "Quest", Target], ["abilities", "Abilities", Zap], ["chat", "Chat", MessageCircle]];
@@ -148,6 +152,30 @@ function Results({ round, name }) {
   </section>;
 }
 
+function SpeakingFu({ audio, reduced, mouth, theme }) {
+  if (!audio.speaking && !audio.canResume) return null;
+  return <div className="v2-speaking">
+    <Robot className="roster-robot" reduced={reduced} theme={theme} mode={audio.speaking ? "SPEAKING" : "idle"} mouth={mouth} />
+    {audio.canResume && <button className="button secondary" onClick={audio.resume}>Play announcement</button>}
+  </div>;
+}
+
+function PointBalance({ points, rewardRevision = 0, reduced }) {
+  const badge = useRef(null);
+  const seen = useRef(rewardRevision);
+  const still = useReducedMotion(reduced);
+  useEffect(() => {
+    if (rewardRevision <= seen.current) return;
+    seen.current = rewardRevision;
+    if (still) return;
+    const pulse = badge.current?.animate?.([
+      { transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" },
+    ], { duration: 360, easing: "ease-out" });
+    return () => pulse?.cancel();
+  }, [rewardRevision, still]);
+  return <strong ref={badge} className="v2-points"><Coins size={16} aria-hidden="true" /> {points} PT</strong>;
+}
+
 export function Arena({ room, online, connection, issue, reduced, muted, spin, chat }) {
   const { match } = room;
   const { round, state, roster, result, finale } = match;
@@ -162,9 +190,17 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
   const name = (key) => names.get(key) ?? "Player";
   const answer = (id) => choices.find((item) => item.id === id)?.text ?? "—";
   const targets = roster.filter(({ key, alive, quit }) => alive && !quit && key !== room.me);
+  const [analysis] = useState(createSpeechAnalysis);
+  useEffect(() => () => analysis.close(), [analysis]);
+  const eventPresentation = state === "EVENT_SELECTION" || state === "EVENT_ANNOUNCEMENT";
+  const audio = useGameplayVoice(room, { blocked: eventPresentation || muted, muted, analysis });
+  const stopQueuedVoice = audio.stop;
+  const stopSpin = spin.stop;
+  const handoff = useCallback(() => { stopQueuedVoice(); stopSpin(); }, [stopQueuedVoice, stopSpin]);
   const eventVoice = round?.selection?.announcementAudio ?? round?.announcement?.audio;
-  const audio = useAnnouncementAudio(round?.id, eventVoice ?? round?.eliminationAudio, room, null,
-    { muted, beforeStart: eventVoice ? spin.stop : undefined });
+  const eventAudio = useAnnouncementAudio(round?.id, eventVoice, room, null,
+    { muted, analysis, beforeStart: eventVoice ? handoff : undefined });
+  const mouth = analysis.sample;
   const leave = () => issue("leave", { roomId: room.id });
 
   const choose = (answerId) => act("select", { answerId, window: own.window });
@@ -173,14 +209,14 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
   const regular = !epic && !finale && !result;
   const clockDeadline = (own?.retryUntil && !own.locked ? own.retryUntil : null) ?? match.deadline;
   const readyCount = round?.readyCount ?? 0;
-  const showTab = regular && tab !== "arena";
+  const showTab = regular && !eventPresentation && tab !== "arena";
   return <div className="v2-match" data-tab={showTab ? tab : "arena"}>
     <header className="panel v2-match-header">
       <div><span className="section-label">{finale ? "Final Duel" : epic ? "Epic Mode" : "Command Center"}</span>
         <strong>{round ? "Round " + round.number + " of " + match.roundLimit : result ? "Match complete" : "Match"}</strong>
         {round?.phase && round.phase !== "epic" && <span className={"phase " + round.phase}>{round.phase}</span>}</div>
       <div className="v2-match-status">
-        {match.points != null && <strong className="v2-points"><Coins size={16} aria-hidden="true" /> {match.points} PT</strong>}
+        {match.points != null && <PointBalance points={match.points} rewardRevision={match.pointRewardRevision} reduced={reduced} />}
         {clockDeadline != null && <Timer room={room} deadline={clockDeadline} caption={phases[state] ?? "Time remaining"} />}
       </div>
     </header>
@@ -197,16 +233,20 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
           <h1>{result.kind === "WIN" ? result.keys.includes(room.me) ? "You win!" : name(result.keys[0]) + " wins"
             : result.kind === "DRAW" ? "Shared draw" : result.kind === "NO_WINNER" ? "No winner" : "Match ended early"}</h1>
           {result.reason && <p>{reasons[result.reason]}</p>}
+          <SpeakingFu {...{ audio, reduced, mouth }} theme={epic ? "epic" : "standard"} />
           {!!round?.results && <Results round={round} name={name} />}
           {(own?.questOutcome || own?.ledger.length > 0) && <QuestPanel {...{ own, name, answer, act, disabled }} />}
           <button className="button primary" disabled={disabled}
             onClick={() => issue(room.mode === "private" ? "returnLobby" : "requeue", { roomId: room.id })}>
             {room.mode === "private" ? "Return to lobby" : "Play again"}
           </button>
-        </section> : finale ? <FinalDuel key={finale.question?.id ?? "countdown"} {...{ finale, room, act, disabled, name }} />
+        </section> : finale ? <>
+          <FinalDuel key={finale.question?.id ?? "countdown"} {...{ finale, room, act, disabled, name }} />
+          <SpeakingFu {...{ audio, reduced, mouth }} />
+        </>
           : epic ? <section className="panel v2-center">
             <div className="epic-host"><Robot theme="epic" className="epic-mascot" reduced={reduced}
-              mode={audio.speaking ? "SPEAKING" : state === "EPIC_TIE" ? "CURIOUS" : "idle"} /></div>
+              mode={audio.speaking ? "SPEAKING" : state === "EPIC_TIE" ? "CURIOUS" : "idle"} mouth={mouth} /></div>
             {state === "EPIC_INTRO" && <><h1>Epic Mode</h1><p>Pick the answer you think most players will choose. The majority advances. A tie goes to a coin flip. Chat is off.</p></>}
             {state === "INPUT" && <EpicChoices key={round.id + ":" + connection} {...{ round, room, online, issue }} alive={me?.alive} />}
             {round?.epic?.totals && <EpicReveal {...{ round, room, reduced }} />}
@@ -217,7 +257,7 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
               {own?.quest && <button className="button secondary v2-shortcut" onClick={() => setTab("quest")}>{own.quest.title} · Details</button>}
               {own?.abilities.length > 0 && <button className="button secondary v2-shortcut" onClick={() => setTab("abilities")}>Open abilities</button>}
             </div>
-            {state === "EVENT_SELECTION" && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, audio, spin }} />}
+            {eventPresentation && <RoundPresentation key={round.id} {...{ room, round, reduced, leave, online, spin, mouth }} audio={eventAudio} />}
             {round?.event && <article className="event-card"><span className="section-label"><Zap size={15} /> Active event</span>
               <h2>{round.event.title}</h2><p>{round.event.description}</p>
               {round.hints?.blackout && <p className="warn">Blackout active · Quests cancelled</p>}
@@ -226,10 +266,7 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
               {round.hints?.killerInitial && <p className="warn">Killer Word starts with <strong>{round.hints.killerInitial}</strong></p>}
               {round.hints?.safe && <p className="v2-safe">AI-safe answer · {round.hints.safe}</p>}
             </article>}
-            {(audio.speaking || audio.canResume) && <div className="v2-speaking">
-              <Robot className="roster-robot" reduced={reduced} mode={audio.speaking ? "SPEAKING" : "idle"} />
-              {audio.canResume && <button className="button secondary" onClick={audio.resume}>Play announcement</button>}
-            </div>}
+            {!eventPresentation && <SpeakingFu {...{ audio, reduced, mouth }} />}
             {state === "CATEGORY_VOTE" && <section><h1>Vote for a category</h1><div className="v2-answers">
               {round.options.map(({ id, title, count }) => <button key={id} className="button secondary" disabled={disabled || !round.canVote || !!round.ballot}
                 aria-pressed={round.ballot === id} onClick={() => act("categoryVote", { categoryId: id })}>{title} · {count} answers</button>)}

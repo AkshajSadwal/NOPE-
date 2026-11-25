@@ -1,5 +1,6 @@
 import { EVENT_SPIN_VOICE } from "./settings.js";
 import { eventSpin } from "../../shared/event-spin.js";
+import dialogue from "./voice-dialogue.json" with { type: "json" };
 
 export function selectionTimeline(startedAt, candidates, selectedId, seed, settings) {
   const accelerateAt = startedAt + eventSpin.materializedAt;
@@ -19,6 +20,7 @@ export function selectionTimeline(startedAt, candidates, selectedId, seed, setti
 export function announcementTimeline(startedAt, event, settings) {
   const voice = settings.voices?.get("event-" + event.id);
   const audio = voiceTimeline(startedAt, voice);
+  const captions = audio ? dialogue[event.id] ?? null : null;
   const words = event.description.match(/\S+/gu)?.length ?? 0;
   const titleAt = startedAt + settings.robotEntryMs;
   const titleFinishedAt = titleAt + settings.titleMs;
@@ -36,6 +38,7 @@ export function announcementTimeline(startedAt, event, settings) {
     readingMs,
     wordMs,
     audio,
+    captions,
     title: event.title,
     description: event.description,
   };
@@ -47,20 +50,7 @@ function voiceTimeline(startedAt, voice) {
 
 export function eliminationTimeline(startedAt, count, voices, random) {
   const index = count === 0 ? 0 : count === 1 ? 1 + Math.floor(random() * 2) : count === 2 ? 3 : 1;
-  return voiceTimeline(startedAt, voices?.get("elimination-" + index));
-}
-
-export function competitorStatus(round, { preparing, accepting, revealed }) {
-  const eventId = preparing ? null : round.event?.id;
-  return Array.from({ length: eventId === 9 ? 2 : 1 }, (_, index) => {
-    if (eventId === 13) return { status: "absent" };
-    if (revealed) {
-      const answer = round.ai[index];
-      if (!answer) return { status: "no-copy" };
-      const matched = round.rows.some((row) => row.answer === answer);
-      return { status: eventId === 15 ? "copied" : "revealed", reaction: matched ? "success" : "setback" };
-    }
-    if (!accepting) return { status: preparing ? "waiting" : "thinking" };
-    return { status: eventId === 15 ? "copying" : "submitted" };
-  });
+  const name = "elimination-" + index;
+  const timeline = voiceTimeline(startedAt, voices?.get(name));
+  return timeline && { ...timeline, name };
 }

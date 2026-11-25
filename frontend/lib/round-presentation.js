@@ -50,3 +50,12 @@ export function visibleDescription(announcement, now) {
   const count = 1 + Math.floor((now - announcement.descriptionAt) / announcement.wordMs);
   return (announcement.description.match(/\s*\S+\s*/gu) ?? []).slice(0, count).join("");
 }
+
+export function announcementCopy(timeline, now, position, mediaState, still) {
+  const { captions, description } = timeline;
+  const full = captions?.map(([, text]) => text).join(" ") ?? description;
+  if (still || ["ended", "blocked", "paused"].includes(mediaState)) return { full, visible: full };
+  const visible = captions ? captions.filter(([at]) => at <= position).map(([, text]) => text).join(" ")
+    : visibleDescription(timeline, now);
+  return { full, visible };
+}

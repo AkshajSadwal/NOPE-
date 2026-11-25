@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Scene } from "three";
 import { aiCharacterMode, CHARACTER_STATES, createCharacterController } from "../frontend/lib/mascot-controller.js";
 import { applyCharacterPose, createMascot, FULL_FUR_COUNT, nearEye, pebbleGeometry, sampleCoat } from "../frontend/lib/mascot-model.js";
+import { createSpeechAnalysis, SPEECH_MOUTH } from "../frontend/lib/speech-mouth.js";
 
 describe("mascot coat", () => {
   it("has exactly 5,000 deterministic, outward-facing fibers with only eye clearances", () => {
@@ -83,10 +84,46 @@ describe("character presentation", () => {
     expect(controller.react("HAPPY", 1900)).toBe(false);
     expect(controller.sample({ mode: "EXIT" }, 2000).state).toBe("EXIT");
   });
-  it("aligns speech to supplied timeline regardless of when the component mounts", () => {
-    const a = createCharacterController(), b = createCharacterController();
-    const config = { mode: "SPEAKING", enteredAt: 100, wordMs: 145 };
-    expect(a.sample(config, 817).mouth).toBe(b.sample(config, 817).mouth);
+  it("follows quiet speech, vowels and pauses and releases the shared analyser on exit", () => {
+    let level = 0.018;
+    const connect = vi.fn(), disconnect = vi.fn();
+    const createSource = vi.fn(() => ({ connect, disconnect }));
+    const close = vi.fn().mockResolvedValue();
+    const Context = vi.fn(function AudioContext() {
+      this.state = "running";
+      this.createAnalyser = () => ({ connect() {}, getFloatTimeDomainData: (samples) => samples.fill(level) });
+      this.createMediaElementSource = createSource;
+      this.close = close;
+    });
+    vi.stubGlobal("window", { AudioContext: Context });
+    try {
+      const audio = { volume: 1, muted: false, paused: false, ended: false };
+      const analysis = createSpeechAnalysis(), controller = createCharacterController();
+      const config = { mode: "SPEAKING", mouth: analysis.sample };
+      analysis.track(audio, true);
+      expect(controller.sample(config, 16).mouth).toBeGreaterThan(0.25);
+      level = 0.16;
+      const vowel = controller.sample(config, 48);
+      expect(vowel.mouth).toBeGreaterThan(0.75);
+      const mascot = createMascot(new Scene());
+      applyCharacterPose(mascot, vowel, 48, false);
+      expect(mascot.mouth.scale.y).toBeCloseTo(0.008 + vowel.mouth * SPEECH_MOUTH.shapeScale);
+      level = 0;
+      expect(controller.sample(config, 100).mouth).toBeLessThan(vowel.mouth);
+      expect(controller.sample({ ...config, still: true }, 115).mouth).toBe(0);
+      analysis.track(audio, false);
+      expect(controller.sample(config, 120).mouth).toBe(0);
+      analysis.track(audio, true);
+      expect(Context).toHaveBeenCalledOnce();
+      expect(createSource).toHaveBeenCalledOnce();
+      audio.muted = true;
+      expect(controller.sample(config, 136).mouth).toBe(0);
+      analysis.close();
+      expect(disconnect).toHaveBeenCalledTimes(2);
+      expect(close).toHaveBeenCalledOnce();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
   it("gives each new reaction a distinct pose and suppresses winks in reduced motion", () => {
     const modes = ["GREETING", "CURIOUS", "WINK", "STRETCH", "LOCKED_IN", "COPYING"];

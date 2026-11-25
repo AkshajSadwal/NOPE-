@@ -279,7 +279,7 @@ export class Rooms {
     if (room.mode !== "private") return { error: "PRIVATE_ROOM_ONLY" };
     if (!room.match?.result) return { error: "MATCH_NOT_FINISHED" };
 
-    this.clock.clear(room.match.timer);
+    room.match.clearTimers();
     this.clock.clear(room.cleanup);
     room.cleanup = null;
     room.match = null;
@@ -380,7 +380,7 @@ export class Rooms {
 
   close(room) {
     this.clock.clear(room.timer);
-    this.clock.clear(room.match?.timer);
+    room.match?.clearTimers();
     this.clock.clear(room.cleanup);
     this.rooms.delete(room.id);
     room.chat.clear();

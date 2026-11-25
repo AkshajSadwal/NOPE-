@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScanLine } from "lucide-react";
 import { useReducedMotion, useServerTime } from "../hooks/use-presentation-clock";
-import { visibleDescription } from "../lib/round-presentation";
+import { announcementCopy } from "../lib/round-presentation";
 import catalog from "../../shared/v2-catalog.json";
 import { Robot } from "./robot";
 import { RoomChat } from "./room-chat";
@@ -43,27 +43,28 @@ function Selection({ room, selection, still }) {
   </div>;
 }
 
-function Announcement({ room, timeline, reduced, audio }) {
+function Announcement({ room, timeline, reduced, audio, mouth }) {
   const now = useServerTime(room, reduced ? 150 : 45, timeline.endsAt);
-  const printing = timeline.audio ? audio?.speaking : now >= timeline.descriptionAt && now < timeline.fullTextAt;
+  const printing = audio.speaking;
   const exiting = !printing && now >= timeline.endsAt - 550;
   const mode = exiting ? "EXIT" : printing ? "SPEAKING" : "HAPPY";
-  const phaseAt = exiting ? timeline.endsAt - 550 : printing ? timeline.descriptionAt : timeline.startedAt;
-  const enteredAt = room.clientTime + phaseAt - room.now;
+  const phaseAt = exiting ? timeline.endsAt - 550 : timeline.startedAt;
+  const enteredAt = (room.presentationTime ?? room.clientTime) + phaseAt - room.now;
+  const { full: transcript, visible: displayed } = announcementCopy(timeline, now, audio.position(), audio.state, reduced);
   return <div className="announcement-content">
     <div className="speech-bubble">
       <h2 id="round-presentation-title">{timeline.title}</h2>
       <div className="speech-copy">
-        <p className="speech-measure" aria-hidden="true">{timeline.description}</p>
-        <p className="speech-words" aria-hidden="true">{reduced ? timeline.description : visibleDescription(timeline, now)}</p>
+        <p className="speech-measure" aria-hidden="true">{transcript}</p>
+        <p className="speech-words" aria-hidden="true">{displayed}</p>
       </div>
     </div>
-    <p className="sr-only" role="status">{timeline.description}</p>
-    <Robot mode={mode} wordMs={timeline.wordMs} enteredAt={enteredAt} reduced={reduced} />
+    <p className="sr-only" role="status">{transcript}</p>
+    <Robot mode={mode} mouth={mouth} enteredAt={enteredAt} reduced={reduced} />
   </div>;
 }
 
-export function RoundPresentation({ room, round, reduced, leave, online, audio, spin, chat }) {
+export function RoundPresentation({ room, round, reduced, leave, online, audio, spin, chat, mouth }) {
   const element = useRef(null);
   const still = useReducedMotion(reduced);
   const { selection, announcement } = round;
@@ -81,7 +82,7 @@ export function RoundPresentation({ room, round, reduced, leave, online, audio, 
       <div className="event-presentation-stage">
         {selection
           ? <Selection room={room} selection={selection} still={still} />
-          : <Announcement room={room} timeline={announcement} reduced={still} audio={audio} />}
+          : <Announcement room={room} timeline={announcement} reduced={still} audio={audio} mouth={mouth} />}
       </div>
       <div className="presentation-actions">
         {activeAudio?.canResume && <button className="button secondary" type="button" onClick={activeAudio.resume}>

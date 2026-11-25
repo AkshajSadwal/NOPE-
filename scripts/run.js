@@ -6,7 +6,7 @@ import { configureAuthSecret } from "../frontend/auth-environment.js";
 const mode = process.argv[2];
 if (!["dev", "start"].includes(mode)) throw new Error("Expected dev or start.");
 loadEnvironment();
-if (mode === "start") process.env.NODE_ENV ||= "production";
+process.env.NODE_ENV ||= mode === "start" ? "production" : "development";
 configureAuthSecret();
 // Both children must share the socket signing key.
 if (mode === "dev") process.env.SOCKET_SECRET ||= randomBytes(48).toString("base64url");

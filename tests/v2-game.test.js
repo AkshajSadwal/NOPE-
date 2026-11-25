@@ -1,12 +1,13 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { makeCatalog } from "../backend/game/categories.js";
 import { Match } from "../backend/game/match.js";
 import { Rooms } from "../backend/game/rooms.js";
 import { defaults } from "../backend/game/settings.js";
 import { lockThreats } from "../backend/game/v2-events.js";
 import { configDefaults } from "../shared/game-config.js";
-import { defaultRules, events } from "../shared/v2-rules.js";
+import { defaultRules } from "../shared/v2-rules.js";
 import { loadVoices } from "../backend/server/voices.js";
+import { nextVoiceCue } from "../frontend/lib/voice-queue.js";
 import { makeClock } from "./helpers/clock.js";
 
 const catalog = makeCatalog({ version: "test", categories: [] });
@@ -30,7 +31,7 @@ function game({ event = null, count = 4, tune, voices, onPublish } = {}) {
     window: match.round?.inputWindow, ...fields });
   const advance = () => clock.tick(match.deadline - clock.now());
   const discussion = () => {
-    while (["EVENT_SELECTION", "CATEGORY_VOTE", "BRIEFING"].includes(match.state)) advance();
+    while (["EVENT_SELECTION", "EVENT_ANNOUNCEMENT", "CATEGORY_VOTE", "BRIEFING"].includes(match.state)) advance();
     for (const state of match.round.states.values()) state.quest = null;
     return match.round;
   };
@@ -71,6 +72,9 @@ it("samples weighted AI and preserves the high and zero probabilities without ex
   const starting = match.view("p0").round;
   expect(starting.selection.selectedId).toBe(16);
   expect(starting).not.toHaveProperty("choices");
+  advance();
+  expect(match.state).toBe("EVENT_ANNOUNCEMENT");
+  expect(match.view("p0").round.announcement.audio).toBeNull();
   advance();
   expect(match.state).toBe("BRIEFING");
   const view = match.view("p0").round;
@@ -153,6 +157,7 @@ it("charges purchases once, hides the purchaser, and carries exactly one Overtim
 it("cancels every quest under Blackout and compensates departing targets only once", () => {
   const { match, advance, action } = game({ event: 30, tune: (r) => { r.general.startingPoints = 10; } });
   advance();
+  advance();
   match.round.states.get("p0").quest = quest(7, "p2", "p3");
   match.forfeit("p2");
   expect(match.player("p0").points).toBe(11);
@@ -203,22 +208,82 @@ it("offers a private rescue, preserves an initially fulfilled quest, and settles
 });
 
 it("shares exactly six seconds of spin even with an old timing override", () => {
-  const { match, advance, clock } = game({ event: 10, voices: loadVoices(events), tune: (rules) => { rules.timing.spin = 8000; } });
+  const voices = loadVoices();
+  const { match, advance, clock } = game({ event: 10, voices, tune: (rules) => { rules.timing.spin = 8000; } });
   const selection = match.view("p0").round.selection;
   expect(match.rules.timing.spin).toBe(6000);
   expect(selection.endsAt - selection.startedAt).toBe(6000);
   expect(selection.revealAt - selection.startedAt).toBe(4825);
-  expect(selection.audio).toEqual({ url: "/voices/event-spin-electric-warp-6s.mp3", durationMs: 6000,
+  expect(selection.audio).toEqual({ url: voices.get("event-spin-electric-warp-6s").url, durationMs: 6000,
     startedAt: selection.startedAt, endsAt: selection.endsAt });
   clock.tick(5999);
   expect(match.state).toBe("EVENT_SELECTION");
   expect(match.view("p1").round.selection).toEqual(selection);
   advance();
-  expect(match.state).toBe("BRIEFING");
+  expect(match.state).toBe("EVENT_ANNOUNCEMENT");
   expect(match.view("p0").round.announcement.audio).toEqual(selection.announcementAudio);
   expect(selection.announcementAudio.startedAt).toBe(selection.endsAt);
+  expect(match.deadline - selection.endsAt).toBe(voices.get("event-10").durationMs + 2000);
+  expect(match.view("p0").round).not.toHaveProperty("choices");
+  advance();
+  expect(match.state).toBe("BRIEFING");
   expect(match.view("p0").round.hints.safe).not.toBe(match.round.threats.ai.text);
-  expect(match.deadline - selection.endsAt).toBe(15_000);
+  expect(match.deadline - clock.now()).toBe(15_000);
+});
+
+it("keeps voting and discussion at their full lengths and sends only relevant countdown cues", () => {
+  const { match, advance, clock, action } = game({ event: 20, voices: loadVoices() });
+  const names = (key) => match.voiceView(key).map(({ name }) => name);
+  advance();
+  expect(match.state).toBe("EVENT_ANNOUNCEMENT");
+  advance();
+  expect(match.state).toBe("CATEGORY_VOTE");
+  expect(match.deadline - clock.now()).toBe(15_000);
+  expect(names("p0")).toEqual(["category-vote-start"]);
+  expect(names("p1")).toEqual(names("p0"));
+  advance();
+  advance();
+  const before = match.deadline;
+  expect(before - clock.now()).toBe(90_000);
+  action("p0", "select", { answerId: safe(match.round) });
+  action("p0", "lock");
+  expect(names("p0")).toContain("answer-lock-confirmed");
+  expect(names("p1")).not.toContain("answer-lock-confirmed");
+  clock.tick(before - clock.now() - 10_000);
+  expect(names("p0")).not.toContain("ten-seconds-left");
+  expect(names("p1")).toContain("ten-seconds-left");
+  expect(action("p1", "purchase", { ability: 11 }).ok).toBe(true);
+  expect(names("p0")).toContain("overtime");
+  expect(names("p1")).not.toContain("ten-seconds-left");
+  expect(match.deadline - before).toBe(30_000);
+});
+
+it("ends the elimination cue before the terminal match announcement", () => {
+  const { match, advance, discussion } = game({ voices: loadVoices() });
+  discussion();
+  advance();
+  expect(match.state).toBe("REVEAL");
+  expect(match.voiceView("p0").map(({ name }) => name)).toEqual(["elimination-1"]);
+  advance();
+  expect(match.result.kind).toBe("NO_WINNER");
+  expect(match.voiceView("p0").map(({ name }) => name)).toEqual(["no-winner"]);
+});
+
+it("keeps math feedback private and discards it when its question is over", () => {
+  const { match, advance, action, clock } = game({ count: 2, voices: loadVoices() });
+  const names = (key) => match.voiceView(key).map(({ name }) => name);
+  expect(names("p0")).toEqual(["math-finale"]);
+  expect(names("p1")).toEqual(names("p0"));
+  advance();
+  const question = match.finale.question;
+  expect(action("p0", "solve", { questionId: question.id, answer: question.solution + 1 })).toEqual({ error: "INCORRECT_ANSWER" });
+  expect(names("p0")).toContain("math-incorrect");
+  expect(names("p1")).not.toContain("math-incorrect");
+  clock.tick(match.rules.finale.cooldown);
+  expect(action("p0", "solve", { questionId: question.id, answer: question.solution }).ok).toBe(true);
+  expect(names("p0")).toContain("math-correct");
+  expect(names("p0")).not.toContain("math-incorrect");
+  expect(names("p1")).not.toContain("math-correct");
 });
 
 it("reopens Second Thoughts only for an AI match and respects prior manual locks", () => {
@@ -298,6 +363,93 @@ it.each([
   }
 });
 
+it.each([[false, 3], [true, 3], [false, 1_000_000]])(
+  "credits simultaneous quest and bodyguard bonuses (delayed deadline %s, starting balance %i)", (delayed, starting) => {
+  const { match, action, advance, discussion, clock } = game({ count: 5, voices: loadVoices(),
+    tune: (rules) => { rules.general.startingPoints = starting; } });
+  const round = discussion();
+  round.states.get("p0").quest = quest(5, "p4");
+  round.states.get("p1").quest = quest(7, "p4", "p3");
+  round.states.get("p2").quest = quest(6, "p0");
+  for (const player of match.players) action(player.key, "select", { answerId: safe(round, true) });
+  if (delayed) {
+    clock.jump(match.deadline - clock.now() + 1);
+    match.forfeit("p4");
+    clock.tick(0);
+  } else advance();
+  const expected = [4, 4, 2, 1, 1].map((increase) => starting + increase);
+  expect(match.players.map(({ points }) => points)).toEqual(expected);
+  expect(match.view("p0").round.own.ledger).toEqual([
+    { amount: 2, label: "Quest reward" }, { amount: 1, label: "High-risk answer" }, { amount: 1, label: "Bodyguard reward" },
+  ]);
+  const { voiceCues, pointRewardRevision } = match.view("p0");
+  expect(pointRewardRevision).toBe(3);
+  expect(voiceCues.filter(({ name }) => name === "point-reward")).toHaveLength(1);
+  const elimination = voiceCues.find(({ name }) => name === "elimination-0");
+  expect(nextVoiceCue(voiceCues, elimination.at + elimination.durationMs, new Set([elimination.id])).name).toBe("point-reward");
+  round.finish();
+  expect(match.players.map(({ points }) => points)).toEqual(expected);
+  expect(match.view("p0")).toMatchObject({ pointRewardRevision, voiceCues });
+});
+
+it("applies own penalties, lock-ordered theft and earned credits to one wallet in that order", () => {
+  const { match, action, advance, discussion } = game({ count: 5, tune: (rules) => { rules.general.startingPoints = 12; } });
+  const round = discussion();
+  round.states.get("p0").quest = quest(17, "p4");
+  round.states.get("p1").quest = quest(17, "p4");
+  round.states.get("p4").quest = quest(3);
+  for (const player of match.players) action(player.key, "select", { answerId: safe(round, true) });
+  action("p1", "lock");
+  action("p0", "lock");
+  advance();
+  expect(match.players.map(({ points }) => points)).toEqual([16, 18, 13, 13, 4]);
+  expect(match.view("p4").round.own.ledger.map(({ amount }) => amount)).toEqual([-1, -5, -3, 1]);
+});
+
+it.each([[25, 4, 2, 0], [26, 2, 1, 1]])(
+  "uses projected and actual prices in event %i and applies each purchase once", (event, shieldCost, safeCost, closing) => {
+  const { match, action, discussion } = game({ event, tune: (rules) => { rules.general.startingPoints = 4; } });
+  discussion();
+  const own = match.view("p0").round.own;
+  expect(own.abilities.find(({ id }) => id === 1).cost).toBe(shieldCost);
+  expect(own.abilities.find(({ id }) => id === 4).cost).toBe(safeCost);
+  const request = { ability: 1, requestId: "shield" };
+  expect(action("p0", "purchase", request)).toEqual({ ok: true });
+  expect(action("p0", "purchase", request)).toEqual({ ok: true });
+  expect(match.view("p0").points).toBe(4 - shieldCost);
+  const safePurchase = action("p0", "purchase", { ability: 4 });
+  expect(safePurchase).toEqual(event === 25 ? { error: "INSUFFICIENT_POINTS" } : { ok: true });
+  expect(match.view("p0").points).toBe(closing);
+});
+
+it("logs exact transaction details once in development and omits them from private snapshots", () => {
+  const debug = vi.spyOn(console, "debug").mockImplementation(() => {});
+  try {
+    vi.stubEnv("NODE_ENV", "development");
+    const { match, action, discussion } = game();
+    const round = discussion();
+    const purchase = { ability: 4, requestId: "safe-1" };
+    action("p0", "purchase", purchase);
+    action("p0", "purchase", purchase);
+    const repeatPlan = vi.fn();
+    expect(round.pointTransactions.commit(JSON.stringify(["purchase", "p0", "safe-1"]), repeatPlan).applied).toBe(false);
+    expect(repeatPlan).not.toHaveBeenCalled();
+    expect(debug).toHaveBeenCalledExactlyOnceWith("[points]", {
+      roundId: round.id, transactionId: expect.any(String), playerId: "p0", reason: "SAFE ZONE",
+      previousBalance: 3, change: -1, finalBalance: 2,
+    });
+    expect(match.view("p0").points).toBe(2);
+    expect(JSON.stringify(match.view("p0"))).not.toContain("transactionId");
+    vi.stubEnv("NODE_ENV", "production");
+    action("p0", "purchase", { ability: 4 });
+    expect(match.view("p0").points).toBe(1);
+    expect(debug).toHaveBeenCalledTimes(1);
+  } finally {
+    debug.mockRestore();
+    vi.unstubAllEnvs();
+  }
+});
+
 it("settles vault, penalties and high-risk rewards once and retains the resulting wallets", () => {
   const { match, action, advance, discussion } = game({ count: 5 });
   const round = discussion();
@@ -353,6 +505,7 @@ it("retains a spent wallet through elimination and revival and replays the old p
   advance();
   expect(match.view("p0").points).toBe(2);
   advance();
+  advance();
   expect(match.player("p0")).toMatchObject({ alive: true, points: 2 });
   expect(match.view("p0").round.own).toMatchObject({ intel: undefined, ledger: [] });
   expect(action("p0", "purchase", request).ok).toBe(true);
@@ -393,6 +546,7 @@ it("assigns a feasible Contractor choice with all purchases disabled", () => {
   const { match, advance, action } = game({ event: 37, tune: (rules) => {
     for (const [id, entry] of Object.entries(rules.quests)) entry.enabled = Number(id) === 31;
   } });
+  advance();
   advance();
   const { round } = match.view("p0");
   expect(round.own.quest.id).toBe(31);

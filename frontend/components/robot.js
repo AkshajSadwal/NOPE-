@@ -28,7 +28,7 @@ class SceneBoundary extends Component {
   render() { return this.state.failed ? <RobotAvatar className="robot-fallback" /> : this.props.children; }
 }
 
-export const Robot = memo(function Robot({ mode = "idle", reduced, enteredAt, wordMs, cue, className = "", theme = "standard" }) {
+export const Robot = memo(function Robot({ mode = "idle", reduced, enteredAt, cue, mouth, className = "", theme = "standard" }) {
   const still = useReducedMotion(reduced);
   const root = useRef(null);
   const [visible, setVisible] = useState(true);
@@ -40,7 +40,7 @@ export const Robot = memo(function Robot({ mode = "idle", reduced, enteredAt, wo
   return <span ref={root} className={"robot-stage " + className} data-robot-mode={mode} data-robot-theme={theme} aria-hidden="true">
     <span className="robot-shadow" />
     <SceneBoundary>
-      <RobotScene mode={mode} still={still} visible={visible} enteredAt={enteredAt} wordMs={wordMs} cue={cue} theme={theme}
+      <RobotScene mode={mode} still={still} visible={visible} enteredAt={enteredAt} cue={cue} theme={theme} mouth={mouth}
         fallback={<RobotAvatar mode={mode} className="robot-fallback" />} />
     </SceneBoundary>
   </span>;

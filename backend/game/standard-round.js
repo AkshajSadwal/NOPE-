@@ -3,11 +3,13 @@ import { categoryView } from "./categories.js";
 import { announcementTimeline, eliminationTimeline, selectionTimeline } from "./presentation.js";
 import { pick, seeded } from "./random.js";
 import { firstCharacter, lockThreats } from "./v2-events.js";
-import { assignQuest, mandatory, ownPoints, postPoints, questSatisfied, questView, settleQuests } from "./v2-quests.js";
+import { assignQuest, mandatory, questSatisfied, questView, settleQuests } from "./v2-quests.js";
+import { PointTransactions } from "./point-transactions.js";
 
 const monitorPhases = new Set(["DISCUSSION", "CHAT_ONLY", "CURSED"]);
 const abilityNames = new Map(abilities.map(({ id, title }) => [id, title]));
-const obsoleteVoices = new Set([2, 7, 8, 16, 17, 20, 22]);
+const privatePurchases = { 1: "ability-ai-shield", 2: "ability-intel", 4: "ability-safe-zone",
+  5: "ability-quest-reroll", 6: "ability-point-vault", 8: "ability-spy" };
 
 export class StandardRound {
   constructor(match, plan) {
@@ -17,6 +19,7 @@ export class StandardRound {
     this.phase = match.number < 4 ? "normal" : match.number < 7 ? "hard" : "brutal";
     Object.assign(this, plan);
     this.states = new Map();
+    this.pointTransactions = new PointTransactions(this);
     this.ballots = new Map();
     this.lockSequence = 0;
     this.blackoutOwner = null;
@@ -30,24 +33,26 @@ export class StandardRound {
   start() {
     const { match, event, candidates, rules } = this;
     if (!event) return this.brief();
-    const voiceAllowed = !obsoleteVoices.has(event.id) && (event.id !== 6 || rules.modifiers.cursed === 6700);
-    const settings = { ...match.settings, voices: { get: (id) =>
-      !voiceAllowed && id === "event-" + event.id ? null : match.settings.voices?.get(id) } };
     this.selection = selectionTimeline(match.clock.now(), candidates, event.id,
-      Math.floor(seeded(match.seed + ":selection:" + this.number)() * 2 ** 32), settings);
+      Math.floor(seeded(match.seed + ":selection:" + this.number)() * 2 ** 32), match.settings);
+    this.announcement = announcementTimeline(this.selection.endsAt, event, match.settings);
     if (this.forced) match.forcedEventRound = this.number;
     match.lastEventId = event.id;
-    match.transitionAt("EVENT_SELECTION", this.selection.endsAt, () => {
-      this.announcement = announcementTimeline(this.selection.endsAt, event, settings);
-      if (this.eventId === 20) {
+    match.transitionAt("EVENT_SELECTION", this.selection.endsAt, () => match.transitionAt(
+      "EVENT_ANNOUNCEMENT", this.announcement.endsAt, () => {
+        if (this.eventId !== 20) return this.brief();
+        this.speak("category-vote-start", null, ["CATEGORY_VOTE"]);
         match.transition("CATEGORY_VOTE", rules.modifiers.categoryVote, () => {
           const totals = this.ballotOptions.map(({ id }) => [...this.ballots.values()].filter((vote) => vote === id).length);
           const most = Math.max(...totals);
           this.category = pick(this.ballotOptions.filter((_, index) => totals[index] === most), match.rng);
           this.brief();
         });
-      } else this.brief();
-    });
+      }));
+  }
+
+  speak(name, to, phases, startBy) {
+    return this.match.speak(name, to, { phases, roundId: this.id, startBy });
   }
 
   brief() {
@@ -55,7 +60,10 @@ export class StandardRound {
     if (match.living().length < 3) return match.nextRound();
     if (this.revive) {
       const player = match.player(this.revive);
-      if (!player.quit) player.alive = true;
+      if (!player.quit) {
+        player.alive = true;
+        this.speak("revived", player.key, ["BRIEFING", "DISCUSSION"]);
+      }
     }
     const living = match.living();
     this.answers = new Map(category.answers.map((answer) => [answer.id, answer]));
@@ -67,7 +75,10 @@ export class StandardRound {
       this.states.set(player.key, { key: player.key, answer: null, selectedAt: null, changed: false, ready: false, lock: 0,
         quest: assignQuest(match, this, player), shield: this.eventId === 2 && role === player.key, watch,
         safe: [], ledger: [], notices: [], outgoing: 0, retryUntil: 0 });
+      if (this.states.get(player.key).quest) this.speak("quest-briefing", player.key, ["BRIEFING"],
+        match.clock.now() + rules.timing.briefing - 500);
     }
+    this.speak(this.number === 1 ? "match-start" : "round-start", null, ["BRIEFING"]);
     match.used.add(category.id);
     match.transition("BRIEFING", rules.timing.briefing, () => this.openDiscussion());
   }
@@ -79,6 +90,7 @@ export class StandardRound {
     this.discussionEnd = this.discussionStarted + rules.timing.discussion +
       (this.eventId === 7 ? extraBreath : this.eventId === 8 ? -sideEffect : 0);
     this.cutoff = this.discussionEnd - (this.eventId === 17 ? timeThief : 0);
+    this.speak("discussion-start", null, ["DISCUSSION"]);
     this.scheduleDiscussion();
   }
 
@@ -107,7 +119,10 @@ export class StandardRound {
       return;
     }
     for (const state of this.active()) if (state.key !== this.cursed) this.lock(state);
-    if (this.eventId === 17 && now < this.discussionEnd) match.transitionAt("CHAT_ONLY", this.discussionEnd, () => this.preliminary());
+    if (this.eventId === 17 && now < this.discussionEnd) {
+      this.speak("answers-locked", null, ["CHAT_ONLY"]);
+      match.transitionAt("CHAT_ONLY", this.discussionEnd, () => this.preliminary());
+    }
     else if (this.cursed && !match.player(this.cursed).quit) match.transition("CURSED", rules.modifiers.cursed, () => this.preliminary());
     else this.preliminary();
   }
@@ -140,6 +155,7 @@ export class StandardRound {
     this.initialFulfilled = fulfilled;
     this.updateRescueOffers(reasons);
     if (this.active().some((state) => this.hasRescueOffer(state))) {
+      if (this.eventId !== 17) this.speak("answers-locked", null, ["RESCUE_OFFER", "RESCUE"]);
       match.transition("RESCUE_OFFER", rules.timing.rescueOffer, () => this.advanceRescue());
     } else this.finish();
   }
@@ -148,6 +164,11 @@ export class StandardRound {
     for (const state of this.active()) {
       const reason = reasons.get(state.key);
       state.offered = Boolean(reason && reason !== "EMPTY_ANSWER" && this.available(3, state));
+      if (this.hasRescueOffer(state) && !state.rescueSpoken) {
+        state.rescueSpoken = true;
+        this.speak("second-chance", state.key, ["RESCUE_OFFER"]);
+      }
+      if (!state.offered) this.match.cancelVoice("second-chance", state.key, this.id);
     }
   }
 
@@ -171,15 +192,13 @@ export class StandardRound {
   finish() {
     if (this.settled) return;
     const { match } = this;
-    if (this.announcement?.endsAt > match.clock.now()) {
-      match.transitionAt("RESOLVING", this.announcement.endsAt, () => this.finish());
-      return;
-    }
     for (const state of this.active()) this.lock(state);
     const answers = this.snapshot();
     const { reasons, fulfilled } = this.reasons(answers, this.initialFulfilled);
     const survivors = new Set([...answers.keys()].filter((key) => !reasons.has(key)));
-    settleQuests(match, this, answers, survivors, fulfilled);
+    const now = match.clock.now();
+    const revealVoiceCutoff = now + Math.max(8500, this.rules.timing.results - 500);
+    const settlement = settleQuests(match, this, answers, survivors, fulfilled);
     this.settled = true;
     this.results = [...answers].map(([key, answerId]) => {
       const player = match.player(key);
@@ -189,11 +208,20 @@ export class StandardRound {
       player.lastQuest = state.quest?.id ?? null;
       player.lastMatches = answerId ? [...answers].filter(([other, answer]) => other !== key && answer === answerId).map(([other]) => other) : [];
       const reason = reasons.get(key);
+      if (settlement.applied) {
+        const changes = settlement.entries.filter(({ playerId }) => playerId === key);
+        if (state.questOutcome === "fulfilled") this.speak("quest-success", key, ["REVEAL"], revealVoiceCutoff);
+        if (state.questOutcome === "failed") this.speak(mandatory(state.quest) ? "survival-quest-failed" : "quest-failed",
+          key, ["REVEAL"], revealVoiceCutoff);
+        if (changes.some(({ change }) => change < 0)) this.speak("point-loss", key, ["REVEAL"], revealVoiceCutoff);
+        if (changes.some(({ change }) => change > 0)) this.speak("point-reward", key, ["REVEAL"], revealVoiceCutoff);
+      }
       return { key, answer: this.answers.get(answerId)?.text ?? null, reason: reason === "QUEST_FAILED" ? "ELIMINATED" : reason ?? null };
     });
-    const now = match.clock.now();
     this.eliminationAudio = eliminationTimeline(now, reasons.size, match.settings.voices,
       seeded(match.seed + ":elimination-voice:" + this.number));
+    if (this.eliminationAudio) match.speak(this.eliminationAudio.name, null, { at: this.eliminationAudio.startedAt,
+      phases: ["REVEAL"], timeline: this.eliminationAudio });
     match.audit("round", { matchId: match.id, number: this.number, category: this.category.id, event: this.eventId ?? null,
       results: this.results });
     match.transitionAt("REVEAL", Math.max(now + this.rules.timing.results, this.eliminationAudio?.endsAt ?? now), () => match.nextRound());
@@ -202,12 +230,16 @@ export class StandardRound {
   depart(key) {
     if (this.settled) return;
     const affected = this.active().filter((state) => state.quest?.targets.includes(key));
-    postPoints(affected.map((state) => [this.match.player(state.key), state, this.rules.departurePoints, "Quest target left"]));
+    const compensation = this.pointTransactions.commit(JSON.stringify(["departure", key]), ({ add }) => {
+      for (const state of affected) add(state.key, this.rules.departurePoints, "Quest target left");
+    });
+    if (!compensation.applied) return;
     this.ballots.delete(key);
     for (const state of affected) {
       state.quest = null;
       state.questOutcome = "cancelled";
       state.notices.push("Your quest was cancelled because a target left.");
+      this.speak("quest-target-left", state.key);
     }
     if (this.match.state === "RESCUE_OFFER") {
       const answers = new Map(this.active().map((state) => [state.key, this.firstAnswers.get(state.key)]));
@@ -280,19 +312,31 @@ export class StandardRound {
           participant.quest = null;
           participant.questOutcome = "cancelled";
         }
+        this.speak("blackout", null, ["BRIEFING", "DISCUSSION"]);
       }; break;
       case 11: apply = () => {
         this.extended = true;
         this.cutoff += rules.timing.overtime;
         this.discussionEnd += rules.timing.overtime;
+        match.cancelVoice("ten-seconds-left", null, this.id);
+        this.speak("overtime", null, ["DISCUSSION"]);
         this.scheduleDiscussion();
       }; break;
       default: return { error: "ABILITY_DISABLED" };
     }
-    ownPoints(match.player(state.key), state, -this.cost(id), abilityNames.get(id));
+    const purchase = this.pointTransactions.commit(JSON.stringify(["purchase", state.key, data.requestId]), ({ add }) => {
+      add(state.key, -this.cost(id), abilityNames.get(id));
+      return { ok: true, ...result };
+    });
+    if (!purchase.applied) return purchase.value;
     state.usedAbility = true;
     apply();
-    return { ok: true, ...result };
+    if (privatePurchases[id]) this.speak(privatePurchases[id], state.key, ["DISCUSSION"]);
+    if (id === 3) {
+      match.cancelVoice("second-chance", state.key, this.id);
+      match.scheduleWarning();
+    }
+    return purchase.value;
   }
 
   canChange(state) {
@@ -344,6 +388,7 @@ export class StandardRound {
         if (data.window !== this.inputWindow || !this.canChange(state) || !state.answer) return { error: "INPUT_CLOSED" };
         if (data.window === "rescue") this.lockExpiredRetries(match.clock.now());
         this.lock(state);
+        this.speak("answer-lock-confirmed", state.key);
         if (match.state === "RESCUE") this.advanceRescue();
         else this.maybeEarly();
         break;
@@ -356,6 +401,7 @@ export class StandardRound {
       case "decline":
         if (match.state !== "RESCUE_OFFER" || match.clock.now() >= match.deadline || !this.hasRescueOffer(state)) return { error: "ABILITY_CLOSED" };
         state.declined = true;
+        match.cancelVoice("second-chance", state.key, this.id);
         break;
       case "freeReroll": {
         if (![ "BRIEFING", "DISCUSSION" ].includes(match.state) || match.clock.now() >= match.deadline ||
@@ -373,9 +419,15 @@ export class StandardRound {
             !Number.isSafeInteger(data.amount) || data.amount <= 0 ||
             state.outgoing + data.amount > rules.modifiers.brokerCap || data.amount > player.points ||
             !Number.isSafeInteger(recipient.points + data.amount)) return { error: "TRANSFER_UNAVAILABLE" };
-        postPoints([[player, state, -data.amount, "Broker transfer sent"],
-          [recipient, other, data.amount, "Broker transfer received"]]);
-        state.outgoing += data.amount;
+        const transfer = this.pointTransactions.commit(JSON.stringify(["broker", player.key, data.requestId]), ({ add }) => {
+          add(player.key, -data.amount, "Broker transfer sent");
+          add(recipient.key, data.amount, "Broker transfer received");
+        });
+        if (transfer.applied) {
+          state.outgoing += data.amount;
+          this.speak("point-loss", player.key, ["DISCUSSION"]);
+          this.speak("point-reward", recipient.key, ["DISCUSSION"]);
+        }
         break;
       }
       default: return { error: "INVALID_REQUEST" };
@@ -388,10 +440,10 @@ export class StandardRound {
     const phase = match.state;
     const base = { id: this.id, number: this.number, phase: this.phase };
     if (phase === "EVENT_SELECTION") return { ...base, selection: this.selection };
-    const announcement = this.announcement?.endsAt > match.clock.now() ? this.announcement : null;
-    if (phase === "CATEGORY_VOTE") return { ...base, event, announcement, options: this.ballotOptions.map(categoryView),
+    if (phase === "EVENT_ANNOUNCEMENT") return { ...base, announcement: this.announcement };
+    if (phase === "CATEGORY_VOTE") return { ...base, event, options: this.ballotOptions.map(categoryView),
       ballot: this.ballots.get(key) ?? null, canVote: Boolean(match.player(key)?.alive) };
-    if (!threats) return { ...base, event, announcement };
+    if (!threats) return { ...base, event };
     const player = match.player(key);
     const state = player && !player.quit ? this.states.get(key) : null;
     const participants = this.active();
@@ -406,7 +458,7 @@ export class StandardRound {
       ? (this.eventId === 11 || this.cursed === key ? participants.filter((s) => s.key !== key) :
         state.watch ? participants.filter((s) => s.key === state.watch) : []) : [];
     return {
-      ...base, category: categoryView(category), event, announcement, hints,
+      ...base, category: categoryView(category), event, hints,
       choices: category.answers.map(({ id, text }) => ({ id, text, risk: !showRisk ? null :
         threats.high.includes(id) ? rules.ai.highPercent : threats.zero.includes(id) ? 0 : threats.lowPercent,
       high: showRisk && threats.high.includes(id) })),

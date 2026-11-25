@@ -5,6 +5,7 @@ import {
   QuadraticBezierCurve3, RepeatWrapping, SphereGeometry, TubeGeometry, Vector3,
 } from "three";
 import { seededRandom } from "./mascot-controller";
+import { SPEECH_MOUTH } from "./speech-mouth";
 
 export const FULL_FUR_COUNT = 5000;
 export const LOW_FUR_COUNT = 1800;
@@ -170,7 +171,8 @@ export function applyCharacterPose(robot, pose, now, still) {
     eye.scale.set(pose.eyeX, pose.eyeY * (index === 0 ? 1 - 0.9 * pose.wink : 1), 1);
     eye.rotation.z = (index ? -1 : 1) * pose.eyeTilt;
   });
-  mouth.visible = pose.mouth > 0.05; mouth.scale.y = 0.008 + pose.mouth * 0.032;
+  mouth.visible = pose.mouth > 0.05;
+  mouth.scale.y = 0.008 + pose.mouth * (pose.state === "SPEAKING" ? SPEECH_MOUTH.shapeScale : 0.032);
   smile.visible = pose.smile >= 0.5;
   robot.sway.value = still ? 0 : now / 1000;
 }

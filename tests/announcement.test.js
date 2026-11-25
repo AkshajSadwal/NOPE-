@@ -1,13 +1,18 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { loadCatalog, normalize } from "../backend/game/categories.js";
 import { events } from "../shared/v2-rules.js";
 import { announcementTimeline, eliminationTimeline, selectionTimeline } from "../backend/game/presentation.js";
 import { defaults } from "../backend/game/settings.js";
 import { loadVoices } from "../backend/server/voices.js";
+import { voiceRegistry, recordingName } from "../backend/game/voice-registry.js";
 import { startAnnouncementPlayer } from "../frontend/lib/announcement-player.js";
+import { nextVoiceCue } from "../frontend/lib/voice-queue.js";
+import { announcementCopy } from "../frontend/lib/round-presentation.js";
 
-const voices = loadVoices(events);
+const voices = loadVoices();
 
 function fakeAudio(readyState = 1) {
   const audio = new EventTarget();
@@ -217,30 +222,73 @@ it("drops a pending autoplay rejection and cutoff when leaving the announcement"
 
 it("maps every provided MP3, validates its duration and fits event text into the timeline", () => {
   expect(voices.unmatched).toEqual([]);
-  expect(voices.missing).toEqual([23, 24, 25, 26, 28, 30, 33, 34, 37].map((id) => "event-" + id));
+  expect(voices.missing).toEqual([]);
+  expect(voices.invalid).toEqual([]);
+  expect(voiceRegistry.size).toBe(61);
+  expect(recordingName("ability-ai-shield.mp3 [private].mp3")).toEqual({ filename: "ability-ai-shield.mp3", audience: "private" });
+  expect(voiceRegistry.get("ability-ai-shield").audience).toBe("private");
+  expect(voiceRegistry.get("event-4").filename).toBe("THINK OUTSIDE THE BOX.mp3");
+  expect(voiceRegistry.get("event-spin-electric-warp-6s").audience).toBe("effect");
   for (const event of events) {
     const timeline = announcementTimeline(500, event, { ...defaults, voices });
     const selection = selectionTimeline(0, [event.id], event.id, 0, { ...defaults, voices });
     expect(selection.announcementAudio).toEqual(announcementTimeline(selection.endsAt, event, { ...defaults, voices }).audio);
-    if (voices.missing.includes("event-" + event.id)) {
-      expect(timeline.audio).toBeNull();
-      expect(timeline.fullTextAt).toBeLessThan(timeline.endsAt);
-      continue;
-    }
-    expect(timeline.audio.url).toBe("/voices/event-" + event.id + ".mp3");
+    expect(timeline.audio.url.split("?")[0]).toBe("/voices/event-" + event.id + ".mp3");
     expect(timeline.audio.durationMs).toBeGreaterThan(0);
+    expect(timeline.captions?.length).toBeGreaterThan(0);
+    expect(timeline.captions.every(([at, phrase], index, rows) => at >= 0 && at < timeline.audio.durationMs &&
+      (index === 0 || at > rows[index - 1][0]) && phrase.length > 0)).toBe(true);
     expect(timeline.endsAt).toBe(500 + timeline.audio.durationMs + 2000);
     expect(timeline.fullTextAt).toBeLessThanOrEqual(timeline.endsAt - 2000);
   }
-  // AIHOOD's supplied constant-rate stream is 61,056 bytes at 128 kbps.
-  expect(voices.get("event-9").durationMs).toBe(3816);
+  expect(voices.get("event-9")).toBeNull();
+  expect(voices.get("event-10").durationMs).toBe(7104);
+});
+
+it("picks the highest priority fresh cue and skips replayed or expired snapshot entries", () => {
+  const cues = [
+    { id: 1, at: 100, startBy: 5000, priority: 20 },
+    { id: 2, at: 500, startBy: 800, priority: 90 },
+    { id: 3, at: 200, startBy: 2000, priority: 70 },
+    { id: 4, at: 200, startBy: 2000, priority: 70 },
+  ];
+  expect(nextVoiceCue(cues, 400, new Set())?.id).toBe(3);
+  expect(nextVoiceCue(cues, 550, new Set())?.id).toBe(2);
+  expect(nextVoiceCue(cues, 900, new Set([3]))?.id).toBe(4);
+  expect(nextVoiceCue(cues, 2500, new Set([1]))).toBeNull();
+});
+
+it("uses the actual playhead for captions and shows readable copy if audio fails or is unavailable", () => {
+  const event = events.find(({ id }) => id === 10);
+  const spoken = announcementTimeline(100, event, { ...defaults, voices });
+  const first = spoken.captions[0][1];
+  const transcript = spoken.captions.map(([, text]) => text).join(" ");
+  expect(announcementCopy(spoken, spoken.endsAt - 2000, 900, "playing", false).visible).toBe(first);
+  expect(announcementCopy(spoken, spoken.startedAt, 0, "ended", false).visible).toBe(transcript);
+  expect(announcementCopy(spoken, spoken.startedAt, 0, "blocked", false).visible).toBe(transcript);
+  expect(announcementCopy(spoken, spoken.startedAt, 0, "playing", true).visible).toBe(transcript);
+  const missing = announcementTimeline(100, event, defaults);
+  expect(missing.audio).toBeNull();
+  expect(announcementCopy(missing, missing.fullTextAt, 0, null, false).visible).toBe(event.description);
+  const fixture = mkdtempSync(join(tmpdir(), "nope-voice-"));
+  const path = join(fixture, "LEAKED INTEL.mp3");
+  try {
+    writeFileSync(path, "invalid MPEG data");
+    const result = loadVoices(fixture);
+    expect(result.invalid.map(({ filename }) => filename)).toEqual(["LEAKED INTEL.mp3"]);
+    expect(result.get("event-10")).toBeNull();
+    expect(announcementTimeline(100, event, { ...defaults, voices: result }).audio).toBeNull();
+  } finally {
+    unlinkSync(path);
+    rmdirSync(fixture);
+  }
 });
 
 it.each([
   [0, 0.1, 0], [1, 0.1, 1], [1, 0.9, 2], [2, 0.1, 3], [3, 0.9, 1], [20, 0.9, 1],
 ])("selects the correct elimination clip for %i players and random value %f", (count, roll, id) => {
   const audio = eliminationTimeline(100, count, voices, () => roll);
-  expect(audio.url).toBe("/voices/elimination-" + id + ".mp3");
+  expect(audio.url.split("?")[0]).toBe("/voices/elimination-" + id + ".mp3");
   expect(audio.endsAt).toBe(100 + audio.durationMs + 2000);
 });
 

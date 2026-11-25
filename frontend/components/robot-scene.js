@@ -5,10 +5,10 @@ import { AmbientLight, DirectionalLight, NeutralToneMapping, PerspectiveCamera, 
 import { createCharacterController } from "../lib/mascot-controller";
 import { applyCharacterPose, createMascot, FULL_FUR_COUNT, LOW_FUR_COUNT } from "../lib/mascot-model";
 import { getMascotPortrait, publishMascotPortrait } from "../lib/mascot-portrait";
-export default function RobotScene({ fallback, visible, still, mode, enteredAt, wordMs, cue, theme }) {
+export default function RobotScene({ fallback, visible, still, mode, enteredAt, cue, theme, mouth }) {
   const surface = useRef(null);
   const controls = useRef(null);
-  const settings = useRef({ visible, still, mode, enteredAt, wordMs, cue });
+  const settings = useRef({ visible, still, mode, enteredAt, cue, mouth });
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -125,9 +125,9 @@ export default function RobotScene({ fallback, visible, still, mode, enteredAt, 
   }, [failed, theme]);
 
   useEffect(() => {
-    settings.current = { visible, still, mode, enteredAt, wordMs, cue };
+    settings.current = { visible, still, mode, enteredAt, cue, mouth };
     controls.current?.refresh();
-  }, [visible, still, mode, enteredAt, wordMs, cue]);
+  }, [visible, still, mode, enteredAt, cue, mouth]);
 
   return failed ? fallback : <span ref={surface} className="robot-surface" />;
 }

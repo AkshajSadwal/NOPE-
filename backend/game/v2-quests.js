@@ -5,26 +5,6 @@ const templates = new Map(quests.map((quest) => [quest.id, quest]));
 const riskQuests = new Set([24, 25, 26, 32, 38, 39]);
 const percentage = (amount, percent, up = false) => Number((BigInt(amount) * BigInt(percent) + (up ? 99n : 0n)) / 100n);
 
-function checkedBalance(next) {
-  if (!Number.isSafeInteger(next) || next < 0) throw new RangeError("Invalid match balance");
-  return next;
-}
-
-export function ownPoints(player, state, amount, label) {
-  if (!amount) return;
-  player.points = checkedBalance(player.points + amount);
-  state.ledger.push({ amount, label });
-}
-
-export function postPoints(entries) {
-  const balances = new Map();
-  for (const [player, , amount] of entries) {
-    balances.set(player, checkedBalance((balances.get(player) ?? player.points) + amount));
-  }
-  for (const [player, points] of balances) player.points = points;
-  for (const [, state, amount, label] of entries) if (amount) state.ledger.push({ amount, label });
-}
-
 export function assignQuest(match, round, player, excluded = null, balance = player.points) {
   const { rules, rng } = match;
   const id = round.event?.id;
@@ -119,24 +99,34 @@ export function questSatisfied(round, state, answers, survivors, rules) {
 }
 
 export function settleQuests(match, round, answers, survivors, mandatoryFulfilled) {
+  const settlement = round.pointTransactions.commit("settlement", (draft) =>
+    planSettlement(match, round, answers, survivors, mandatoryFulfilled, draft));
+  if (settlement.applied) {
+    for (const [key, outcome] of settlement.value.outcomes) round.states.get(key).questOutcome = outcome;
+    for (const [key, notices] of settlement.value.notices) round.states.get(key).notices.push(...notices);
+  }
+  return settlement;
+}
+
+function planSettlement(match, round, answers, survivors, mandatoryFulfilled, { balance, add }) {
   const { rules, rng } = match;
-  // Compute against temporary wallets and ledgers. Any invalid closing balance aborts the entire settlement.
-  const players = new Map(match.players.filter(({ key }) => answers.has(key)).map(({ key, points }) => [key, { points }]));
-  const states = [...round.states.values()].filter(({ key }) => answers.has(key))
-    .map((state) => ({ ...state, ledger: [], notices: [] }));
-  const byKey = new Map(states.map((state) => [state.key, state]));
+  const states = [...round.states.values()].filter(({ key }) => answers.has(key));
+  const outcomes = new Map();
+  const notices = new Map();
+  const notice = (key, message) => {
+    if (!notices.has(key)) notices.set(key, []);
+    notices.get(key).push(message);
+  };
   const credits = [];
   const credit = (key, amount, label) => { if (amount && answers.has(key)) credits.push([key, amount, label]); };
   const withdraw = (victim, amount, recipient) => {
-    const state = byKey.get(victim);
-    if (state.vault) {
-      state.notices.push("Point Vault blocked a quest deduction.");
+    if (round.states.get(victim).vault) {
+      notice(victim, "Point Vault blocked a quest deduction.");
       return;
     }
-    const player = players.get(victim);
-    const taken = Math.min(player.points, amount);
-    ownPoints(player, state, -taken, "Quest deduction");
-    if (taken) state.notices.push("Another player’s quest deducted " + taken + " PT.");
+    const taken = Math.min(balance(victim), amount);
+    add(victim, -taken, "Quest deduction");
+    if (taken) notice(victim, "Another player’s quest deducted " + taken + " PT.");
     if (recipient) credit(recipient, taken, "Quest transfer");
   };
 
@@ -145,13 +135,12 @@ export function settleQuests(match, round, answers, survivors, mandatoryFulfille
     if (quest) {
       const tuning = rules.quests[quest.id];
       const fulfilled = mandatory(quest) ? mandatoryFulfilled.has(key) : questSatisfied(round, state, answers, survivors, rules);
-      state.questOutcome = fulfilled ? "fulfilled" : "failed";
+      outcomes.set(key, fulfilled ? "fulfilled" : "failed");
       if (fulfilled) {
         credit(key, tuning.reward, "Quest reward");
         if (quest.id === 6) credit(quest.targets[0], tuning.reward, "Bodyguard reward");
       } else {
-        const player = players.get(key);
-        ownPoints(player, state, -Math.min(player.points, tuning.penalty), "Quest failure");
+        add(key, -Math.min(balance(key), tuning.penalty), "Quest failure");
       }
     }
     if (survivors.has(key) && !state.usedAbility && round.threats.high.includes(answers.get(key))) credit(key, rules.ai.reward, "High-risk answer");
@@ -159,27 +148,22 @@ export function settleQuests(match, round, answers, survivors, mandatoryFulfille
 
   for (const state of states.sort((a, b) => a.lock - b.lock)) {
     const { quest, key } = state;
-    if (!quest || state.questOutcome !== "fulfilled" || templates.get(quest.id).category !== 2) continue;
+    if (!quest || outcomes.get(key) !== "fulfilled" || templates.get(quest.id).category !== 2) continue;
     const matched = [...answers].filter(([other, answer]) => other !== key && answer === answers.get(key)).map(([other]) => other);
     const [a, b] = quest.targets;
     const { amount } = rules.quests[quest.id];
     switch (quest.id) {
-      case 17: withdraw(a, percentage(players.get(a).points, amount), key); break;
+      case 17: withdraw(a, percentage(balance(a), amount), key); break;
       case 18: withdraw(pick(matched, rng), amount, key); break;
       case 19: for (const other of matched.slice(0, rules.modifiers.taxTargets)) withdraw(other, amount, key); break;
       case 20: withdraw(a, amount); break;
       case 21: withdraw(a, amount, b); break;
       case 22: withdraw(a, amount, key); break;
       case 23: for (const other of quest.targets) withdraw(other, amount, key); break;
-      case 24: withdraw(a, percentage(players.get(a).points, amount, true), key); break;
+      case 24: withdraw(a, percentage(balance(a), amount, true), key); break;
     }
   }
-  for (const [key, amount, label] of credits) ownPoints(players.get(key), byKey.get(key), amount, label);
-  for (const { key, questOutcome, ledger, notices } of states) {
-    match.player(key).points = players.get(key).points;
-    const state = round.states.get(key);
-    state.questOutcome = questOutcome;
-    state.ledger.push(...ledger);
-    state.notices.push(...notices);
-  }
+  // Incoming transfers and rewards never enter another quest's theft base.
+  for (const [key, amount, label] of credits) add(key, amount, label);
+  return { outcomes, notices };
 }
