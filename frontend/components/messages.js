@@ -63,6 +63,7 @@ export const message = (code) => errors[code] || "That action couldn’t be comp
 export const reasons = {
   AI_COLLISION: "Matched Fu",
   ELIMINATED: "Eliminated",
+  BANKRUPTCY: "Eliminated due to insufficient survival points",
   ANSWER_COLLISION: "Matched another answer",
   ALLIANCE_AI_COLLISION: "Matched AI during the alliance challenge",
   EMPTY_ANSWER: "No answer at the deadline",

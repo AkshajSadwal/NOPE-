@@ -26,7 +26,7 @@ function Home({ busy, join, invite, reduced }) {
       <div className="hero-rules">
         <div><Hash size={18} /><div><strong>Pick and lock an answer</strong><span>Watch the AI risk and finish your private quest.</span></div></div>
         <div><Swords size={18} /><div><strong>Talk, bargain, and bluff</strong><span>Use points to buy abilities during the match.</span></div></div>
-        <div><Shield size={18} /><div><strong>Survive the round</strong><span>Finalists race to solve arithmetic questions.</span></div></div>
+        <div><Shield size={18} /><div><strong>Budget for survival</strong><span>By default, pay 1 PT after standard-round rewards. Earn enough to cover it before the round ends.</span></div></div>
       </div>
     </section>
     <section className="play-rail" aria-label="Play Word Survival">

@@ -61,6 +61,7 @@ export class StandardRound {
     if (this.revive) {
       const player = match.player(this.revive);
       if (!player.quit) {
+        this.pointTransactions.restoreRevivedBalance(player.key);
         player.alive = true;
         this.speak("revived", player.key, ["BRIEFING", "DISCUSSION"]);
       }
@@ -199,6 +200,11 @@ export class StandardRound {
     const now = match.clock.now();
     const revealVoiceCutoff = now + Math.max(8500, this.rules.timing.results - 500);
     const settlement = settleQuests(match, this, answers, survivors, fulfilled);
+    for (const key of settlement.value.bankrupt) {
+      reasons.set(key, "BANKRUPTCY");
+      survivors.delete(key);
+    }
+    this.bankruptcyCount = settlement.value.bankrupt.size;
     this.settled = true;
     this.results = [...answers].map(([key, answerId]) => {
       const player = match.player(key);
@@ -213,7 +219,8 @@ export class StandardRound {
         if (state.questOutcome === "fulfilled") this.speak("quest-success", key, ["REVEAL"], revealVoiceCutoff);
         if (state.questOutcome === "failed") this.speak(mandatory(state.quest) ? "survival-quest-failed" : "quest-failed",
           key, ["REVEAL"], revealVoiceCutoff);
-        if (changes.some(({ change }) => change < 0)) this.speak("point-loss", key, ["REVEAL"], revealVoiceCutoff);
+        if (changes.some(({ change, reason }) => change < 0 && reason !== "Survival cost"))
+          this.speak("point-loss", key, ["REVEAL"], revealVoiceCutoff);
         if (changes.some(({ change }) => change > 0)) this.speak("point-reward", key, ["REVEAL"], revealVoiceCutoff);
       }
       return { key, answer: this.answers.get(answerId)?.text ?? null, reason: reason === "QUEST_FAILED" ? "ELIMINATED" : reason ?? null };
@@ -468,6 +475,7 @@ export class StandardRound {
       ...(this.eventId === 30 && !this.settled && !match.result && { openQuests: participants.filter((s) => s.quest).map((s) =>
         ({ key: s.key, quest: questView(s.quest, rules) })) }),
       ...(this.settled && { results: this.results, ai: [threats.ai.text], killer: threats.killer?.text,
+        bankruptcyCount: phase === "REVEAL" ? this.bankruptcyCount : 0,
         eliminationAudio: phase === "REVEAL" ? this.eliminationAudio : null }),
       ...(state && { own: {
         answerId: state.answer, locked: Boolean(state.lock), ready: state.ready, canInput: player.alive && this.canChange(state),

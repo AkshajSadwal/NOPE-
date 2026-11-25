@@ -91,6 +91,10 @@ Epic has a configurable 5% default chance when the roster locks. It preserves th
 
 Standard rounds use selectable answers. The default flow is a six-second event spin when an event is available, a 15-second briefing, and a 90-second discussion. Locking and readiness are separate. Players start each match with 3 PT and receive one private quest per eligible round. Two survivors, or all survivors at the 11-round limit, enter the Final Duel.
 
+Players who survive the standard round's other threats pay 1 PT after quest rewards, theft, transfers and other point changes settle. A balance of 0 PT after paying survives. Below 0 PT means bankruptcy. Failed reward quests earn nothing, and failed mandatory survival quests still eliminate. A player revived after bankruptcy returns with 0 PT. Epic Mode and the Final Duel have no survival cost.
+
 After applying migrations, sign in with the authorized verified Google account at `/admin`. PostgreSQL persists validated balancing rules and revision history. Each newly locked roster reads a frozen snapshot. A forced event runs once in its first feasible standard round. Guest-only operation uses the same V2 defaults, including the environment’s ordinary and Epic event switches.
+
+Admin can enable or disable the survival cost and set its whole-point amount for newly starting matches.
 
 `/health` checks access to live configuration when PostgreSQL is configured. HTTP 503 indicates configuration is unavailable. Guest-only mode has no database readiness check.

@@ -37,8 +37,14 @@ function clients() {
   };
 }
 
-beforeEach(() => { vi.stubEnv("APP_ORIGIN", "https://nope.example"); context.db = clients()(); context.session = googleSession; });
-afterEach(() => vi.unstubAllEnvs());
+let requestTime = Date.now();
+beforeEach(() => {
+  vi.spyOn(Date, "now").mockReturnValue(requestTime += 60_001);
+  vi.stubEnv("APP_ORIGIN", "https://nope.example");
+  context.db = clients()();
+  context.session = googleSession;
+});
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 it.each([
   { session: googleSession, account: google, expected: "admin-user" },
@@ -73,10 +79,34 @@ it("rejects unauthorized, cross-origin, oversized, and invalid admin writes", as
   for (const invalid of [{ answerMode: "TYPE" }, { isAdmin: true }, { enabledEventIds: [1, 1] }, { enabledEventIds: [24] },
     { enabledEventIds: [], forcedEventId: 16 }, { ordinaryEvents: false, forcedEventId: 16 }, { extra: "a".repeat(25000) },
     { rules: { ...values.rules, questWeights: [0, 0, 0, 0, 0] } },
+    ...[0, -1, 1.5, "2"].map((survivalCostPerRound) => ({ rules: { ...values.rules, survivalCostPerRound } })),
+    { rules: { ...values.rules, survivalCostEnabled: "true" } },
     { rules: { ...values.rules, ai: { ...values.rules.ai, highPercent: 20 } } }]) {
     expect((await put({ ...values, ...invalid })).status).toBe(400);
   }
   expect(await context.db.gameConfig.findUnique()).toBeUndefined();
+});
+
+it("defaults legacy saved survival rules, drops legacy penalties and persists new admin settings", async () => {
+  const freshClient = clients();
+  context.db = freshClient();
+  const legacy = configDefaults();
+  delete legacy.rules.survivalCostEnabled;
+  delete legacy.rules.survivalCostPerRound;
+  legacy.rules.quests[3].penalty = 2;
+  await context.db.gameConfig.createMany({ data: legacy });
+  const before = await loadGameConfig(context.db);
+  expect(before.rules).toMatchObject({ survivalCostEnabled: true, survivalCostPerRound: 1 });
+  expect(before.rules.quests[3]).toHaveProperty("reward", 3);
+  expect(before.rules.quests[3]).not.toHaveProperty("penalty");
+
+  const updated = configDefaults();
+  updated.rules.survivalCostEnabled = false;
+  updated.rules.survivalCostPerRound = 4;
+  expect((await put({ ...updated, version: 1 })).status).toBe(200);
+  const reader = freshClient();
+  expect((await reader.gameConfig.findUnique()).rules).toMatchObject({ survivalCostEnabled: false, survivalCostPerRound: 4 });
+  expect((await loadGameConfig(reader)).rules).toMatchObject({ survivalCostEnabled: false, survivalCostPerRound: 4 });
 });
 
 it("saves atomically, rejects conflicting versions, and audits reset", async () => {

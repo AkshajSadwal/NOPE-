@@ -127,7 +127,7 @@ it("restores purchases and settled quest rewards after reconnect without changin
   });
   clock.tick(match.deadline - clock.now());
   await Promise.all(closing);
-  expect([host, restored, peer].map(({ room }) => room.match.points)).toEqual([5, 4, 3]);
+  expect([host, restored, peer].map(({ room }) => room.match.points)).toEqual([4, 3, 2]);
   const rewards = restored.room.match.voiceCues.filter(({ name }) => name === "point-reward");
   expect(rewards).toHaveLength(1);
   expect(peer.room.match.voiceCues.some(({ name }) => name === "point-reward")).toBe(false);
@@ -136,12 +136,12 @@ it("restores purchases and settled quest rewards after reconnect without changin
   restored.socket.disconnect();
   await disconnected;
   const settled = await player("wallet-buyer", "Buyer");
-  expect(settled.room.match).toMatchObject({ points: 4, pointRewardRevision: 1, round: {
-    own: { ledger: [{ amount: -1, label: "SAFE ZONE" }, { amount: 2, label: "Quest reward" }] },
+  expect(settled.room.match).toMatchObject({ points: 3, pointRewardRevision: 1, round: {
+    own: { ledger: [{ amount: -1, label: "SAFE ZONE" }, { amount: 2, label: "Quest reward" }, { amount: -1, label: "Survival cost" }] },
   } });
   expect(settled.room.match.voiceCues.filter(({ name }) => name === "point-reward")).toEqual(rewards);
   round.finish();
-  expect(match.view(key).points).toBe(4);
+  expect(match.view(key).points).toBe(3);
 });
 
 it("delivers authenticated chat only to its room, rejects bad inputs, and limits across reconnects", async () => {

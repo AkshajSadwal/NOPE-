@@ -53,9 +53,17 @@ it("freezes freshly published configuration at roster lock and refuses unavailab
   config.rules.general.startingPoints = 6;
   expect(await room.startPrivate(players[0].id)).toEqual({ ok: true });
   config.rules.general.startingPoints = 99;
+  config.rules.survivalCostEnabled = false;
+  config.rules.survivalCostPerRound = 4;
   expect(room.match.players.map(({ points }) => points)).toEqual([6, 6, 6]);
-  expect(room.match.rules.general.startingPoints).toBe(6);
+  expect(room.match.rules).toMatchObject({ general: { startingPoints: 6 }, survivalCostEnabled: true, survivalCostPerRound: 1 });
   expect(Object.isFrozen(room.match.rules.general)).toBe(true);
+  const nextPlayers = roster(3).map((player) => ({ ...player, id: "next-" + player.id }));
+  rooms.join(nextPlayers[0], { mode: "create", capacity: 3 });
+  const next = rooms.members.get(nextPlayers[0].id);
+  nextPlayers.slice(1).forEach((player) => rooms.join(player, { mode: "private", code: next.code }));
+  expect(await next.startPrivate(nextPlayers[0].id)).toEqual({ ok: true });
+  expect(next.match.rules).toMatchObject({ survivalCostEnabled: false, survivalCostPerRound: 4 });
   rooms.shutdown();
 });
 
@@ -103,7 +111,8 @@ it("keeps human matches safe, requires separate readiness and starts arithmetic 
   advance();
   expect(match.state).toBe("FINAL_COUNTDOWN");
   expect(match.view("p0")).not.toHaveProperty("round");
-  expect(match.view("p0").points).toBe(3);
+  expect(match.view("p0").points).toBe(2);
+  expect(match.view("p0")).not.toHaveProperty("survivalCost");
   expect(match.chatEnabled).toBe(false);
   advance();
   const q = match.view("p0").finale.question;
@@ -119,6 +128,7 @@ it("keeps human matches safe, requires separate readiness and starts arithmetic 
   expect(solve("p1", correct, "correct")).toEqual({ ok: true });
   expect(solve("p0", correct).error).toBe("QUESTION_CLOSED");
   expect(match.view("p0").finale.scores).toEqual({ p0: 0, p1: 1 });
+  expect(match.view("p0").points).toBe(2);
 });
 
 it("charges purchases once, hides the purchaser, and carries exactly one Overtime across Time Thief", () => {
@@ -151,7 +161,9 @@ it("charges purchases once, hides the purchaser, and carries exactly one Overtim
   expect(match.deadline - clock.now()).toBe(10_000);
   expect(action("p1", "purchase", { ability: 1 }).error).toBe("ABILITY_CLOSED");
   advance();
-  expect(match.player("p0").points).toBe(10);
+  expect(match.player("p0").points).toBe(9);
+  round.finish();
+  expect(match.view("p0").round.own.ledger.filter(({ label }) => label === "Survival cost")).toHaveLength(1);
 });
 
 it("cancels every quest under Blackout and compensates departing targets only once", () => {
@@ -198,9 +210,9 @@ it("offers a private rescue, preserves an initially fulfilled quest, and settles
   expect(match.state).toBe("REVEAL");
   expect(round.results[0].reason).toBeNull();
   expect(match.view("p0").round.own.questOutcome).toBe("fulfilled");
-  expect(match.player("p3").points).toBe(18);
-  expect(match.player("p2").points).toBe(15);
-  expect(match.player("p4").points).toBe(3);
+  expect(match.player("p3").points).toBe(17);
+  expect(match.player("p2").points).toBe(14);
+  expect(match.player("p4").points).toBe(2);
   const record = records.find(({ kind }) => kind === "round");
   expect(JSON.stringify(record)).not.toMatch(/questOutcome|ledger|points|SPY/u);
   round.finish();
@@ -377,10 +389,11 @@ it.each([[false, 3], [true, 3], [false, 1_000_000]])(
     match.forfeit("p4");
     clock.tick(0);
   } else advance();
-  const expected = [4, 4, 2, 1, 1].map((increase) => starting + increase);
+  const expected = [3, 3, 1, 0, 0].map((increase) => starting + increase);
   expect(match.players.map(({ points }) => points)).toEqual(expected);
   expect(match.view("p0").round.own.ledger).toEqual([
     { amount: 2, label: "Quest reward" }, { amount: 1, label: "High-risk answer" }, { amount: 1, label: "Bodyguard reward" },
+    { amount: -1, label: "Survival cost" },
   ]);
   const { voiceCues, pointRewardRevision } = match.view("p0");
   expect(pointRewardRevision).toBe(3);
@@ -392,7 +405,7 @@ it.each([[false, 3], [true, 3], [false, 1_000_000]])(
   expect(match.view("p0")).toMatchObject({ pointRewardRevision, voiceCues });
 });
 
-it("applies own penalties, lock-ordered theft and earned credits to one wallet in that order", () => {
+it("applies lock-ordered theft, earned credits and survival cost in that order", () => {
   const { match, action, advance, discussion } = game({ count: 5, tune: (rules) => { rules.general.startingPoints = 12; } });
   const round = discussion();
   round.states.get("p0").quest = quest(17, "p4");
@@ -402,8 +415,8 @@ it("applies own penalties, lock-ordered theft and earned credits to one wallet i
   action("p1", "lock");
   action("p0", "lock");
   advance();
-  expect(match.players.map(({ points }) => points)).toEqual([16, 18, 13, 13, 4]);
-  expect(match.view("p4").round.own.ledger.map(({ amount }) => amount)).toEqual([-1, -5, -3, 1]);
+  expect(match.players.map(({ points }) => points)).toEqual([15, 18, 12, 12, 3]);
+  expect(match.view("p4").round.own.ledger.map(({ amount }) => amount)).toEqual([-6, -3, 1, -1]);
 });
 
 it.each([[25, 4, 2, 0], [26, 2, 1, 1]])(
@@ -450,7 +463,7 @@ it("logs exact transaction details once in development and omits them from priva
   }
 });
 
-it("settles vault, penalties and high-risk rewards once and retains the resulting wallets", () => {
+it("settles Vault, quest rewards and high-risk rewards once and retains the resulting wallets", () => {
   const { match, action, advance, discussion } = game({ count: 5 });
   const round = discussion();
   expect(match.players.map(({ points }) => points)).toEqual([3, 3, 3, 3, 3]);
@@ -464,15 +477,15 @@ it("settles vault, penalties and high-risk rewards once and retains the resultin
   for (const key of ["p3", "p4"]) action(key, "select", { answerId: safe(round) });
   advance();
   expect(match.state).toBe("REVEAL");
-  expect(match.players.map(({ points }) => points)).toEqual([7, 2, 4, 2, 3]);
-  expect(match.view("p0").round.own.ledger.map(({ amount }) => amount)).toEqual([3, 1]);
-  expect(match.view("p3").round.own.ledger.map(({ amount }) => amount)).toEqual([-2, -1]);
+  expect(match.players.map(({ points }) => points)).toEqual([6, 1, 3, 2, 2]);
+  expect(match.view("p0").round.own.ledger.map(({ amount }) => amount)).toEqual([3, 1, -1]);
+  expect(match.view("p3").round.own.ledger).toEqual([{ amount: -2, label: "POINT VAULT" }, { amount: -1, label: "Survival cost" }]);
   expect(match.view("p3").round.own.notices).toEqual(["Point Vault blocked a quest deduction."]);
   expect(match.view("p4").round.own.notices).toEqual([]);
   round.finish();
   advance();
   expect(match.view("p3")).toMatchObject({ points: 2, round: { number: 2, own: { vault: false, ledger: [] } } });
-  expect(match.players.map(({ points }) => points)).toEqual([7, 2, 4, 2, 3]);
+  expect(match.players.map(({ points }) => points)).toEqual([6, 1, 3, 2, 2]);
 });
 
 it("does not publish or partially apply settlement when a closing balance fails validation", () => {
@@ -489,7 +502,184 @@ it("does not publish or partially apply settlement when a closing balance fails 
   match.player("p1").points = 3;
   round.finish();
   expect(match.player("p0").points).toBe(2);
-  expect(match.player("p1").points).toBe(4);
+  expect(match.player("p1").points).toBe(3);
+});
+
+it("charges survivors exactly once after a 3 PT quest reward and publishes bankruptcy without wallet details", () => {
+  const { match, action, advance, discussion } = game({ voices: loadVoices() });
+  const round = discussion();
+  const shared = safe(round);
+  const different = round.category.answers.find(({ id }) => id !== shared && id !== round.threats.ai.id &&
+    id !== round.threats.killer?.id && !round.threats.high.includes(id)).id;
+  match.player("p1").points = 1;
+  match.player("p2").points = 0;
+  match.player("p3").points = 0;
+  round.states.get("p3").quest = quest(3);
+  for (const key of ["p0", "p1", "p3"]) action(key, "select", { answerId: shared });
+  action("p2", "select", { answerId: different });
+  expect(match.view("p0")).toMatchObject({ survivalCost: 1, points: 3, round: { own: { ledger: [] } } });
+  expect(match.view("p0").round).not.toHaveProperty("bankruptcyCount");
+  advance();
+  round.finish();
+  expect(match.players.map(({ points, alive }) => [points, alive])).toEqual([[2, true], [0, true], [-1, false], [2, true]]);
+  const spectator = match.view("spectator");
+  expect(spectator.round).toMatchObject({ bankruptcyCount: 1, results: expect.arrayContaining([{ key: "p2", answer: expect.any(String), reason: "BANKRUPTCY" }]) });
+  expect(spectator.round).not.toHaveProperty("own");
+  expect(spectator).not.toHaveProperty("points");
+  expect(spectator.roster.every((player) => !("points" in player))).toBe(true);
+  const cues = match.view("p1").voiceCues.filter(({ name }) => name.startsWith("elimination-") && name !== "elimination-0");
+  expect(cues).toHaveLength(1);
+  expect(spectator.round.eliminationAudio.name).toBe(cues[0].name);
+  expect(match.view("p2").round.own.ledger).toEqual([{ amount: -1, label: "Survival cost" }]);
+  expect(match.view("p3").round.own.ledger).toEqual([
+    { amount: 3, label: "Quest reward" }, { amount: -1, label: "Survival cost" },
+  ]);
+});
+
+it.each([3, 7, 32])("failure of high-value quest %i only leaves the routine survival cost", (id) => {
+  const { match, action, advance, discussion } = game();
+  const round = discussion();
+  round.states.get("p0").quest = quest(id, "p1", "p2");
+  action("p0", "select", { answerId: safe(round) });
+  advance();
+  expect(match.view("p0")).toMatchObject({ points: 2, round: { own: {
+    questOutcome: "failed", ledger: [{ amount: -1, label: "Survival cost" }],
+  } } });
+});
+
+it("still eliminates a failed mandatory quest and charges only the surviving players", () => {
+  const { match, action, advance, discussion } = game({ tune: (rules) => { rules.abilities[3].enabled = false; } });
+  const round = discussion();
+  round.states.get("p0").quest = quest(34);
+  for (const { key } of match.players) action(key, "select", { answerId: safe(round) });
+  advance();
+  expect(match.player("p0")).toMatchObject({ points: 3, alive: false });
+  expect(match.view("p0").round.own).toMatchObject({ questOutcome: "failed", ledger: [] });
+  expect(round.results[0].reason).toBe("ELIMINATED");
+  expect(round.bankruptcyCount).toBe(0);
+});
+
+it.each([[1, 3, "AI SHIELD"], [6, 2, "POINT VAULT"], [3, 3, "SECOND CHANCE"]])(
+  "ability %i cannot prevent bankruptcy after an affordable purchase", (id, price, label) => {
+    const { match, action, advance, discussion } = game();
+    const round = discussion();
+    match.player("p0").points = price;
+    for (const key of ["p1", "p2", "p3"]) action(key, "select", { answerId: safe(round) });
+    if (id === 3) {
+      action("p0", "select", { answerId: round.threats.ai.id });
+      advance();
+      expect(match.state).toBe("RESCUE_OFFER");
+    }
+    expect(action("p0", "purchase", { ability: id })).toEqual({ ok: true });
+    expect(match.player("p0").points).toBe(0);
+    expect(action("p0", "select", { answerId: id === 1 ? round.threats.ai.id : safe(round) })).toEqual({ ok: true });
+    advance();
+    if (id === 3) expect(action("p0", "lock")).toEqual({ ok: true });
+    expect(match.state).toBe("REVEAL");
+    expect(round.results[0].reason).toBe("BANKRUPTCY");
+    expect(match.view("p0").round.own.ledger).toEqual([{ amount: -price, label }, { amount: -1, label: "Survival cost" }]);
+    expect(action("p0", "purchase", { ability: 3 })).toHaveProperty("error");
+  },
+);
+
+it.each([2, 25, 26, 37])("collects the full survival cost under event %i", (event) => {
+  const { match, action, advance, discussion } = game({ event });
+  const round = discussion();
+  expect(round.eventId).toBe(event);
+  const target = event === 2 ? [...round.states.values()].find(({ shield }) => shield).key : "p0";
+  match.player(target).points = 0;
+  for (const { key } of match.players) action(key, "select", { answerId: safe(round) });
+  advance();
+  expect(round.results.find(({ key }) => key === target).reason).toBe("BANKRUPTCY");
+  expect(match.view(target).round.own.ledger).toEqual([{ amount: -1, label: "Survival cost" }]);
+});
+
+it("charges surviving players even after Blackout cancels their quests", () => {
+  const { match, action, advance, discussion } = game({ tune: (rules) => { rules.general.startingPoints = 7; } });
+  expect(match.state).toBe("BRIEFING");
+  expect(action("p0", "purchase", { ability: 9 })).toEqual({ ok: true });
+  expect(match.view("p0").round.own.questOutcome).toBe("cancelled");
+  const round = discussion();
+  for (const { key } of match.players) action(key, "select", { answerId: safe(round) });
+  advance();
+  expect(round.results[0].reason).toBe("BANKRUPTCY");
+  expect(match.view("p0").round.own.ledger).toEqual([{ amount: -7, label: "BLACKOUT" }, { amount: -1, label: "Survival cost" }]);
+});
+
+it("charges once when Second Thoughts extends the answer window", () => {
+  const { match, action, advance, discussion } = game({ event: 23 });
+  const round = discussion();
+  action("p0", "select", { answerId: round.threats.ai.id });
+  advance();
+  expect(match.state).toBe("SECOND_THOUGHTS");
+  expect(match.view("p0")).toMatchObject({ points: 3, round: { own: { ledger: [] } } });
+  for (const { key } of match.players) action(key, "select", { answerId: safe(round) });
+  advance();
+  round.finish();
+  expect(match.view("p0")).toMatchObject({ points: 2, round: { own: { ledger: [{ amount: -1, label: "Survival cost" }] } } });
+});
+
+it.each([0, 1, 2])("bankruptcy leaves %i survivors for match progression", (count) => {
+  const { match, action, advance, discussion } = game();
+  const round = discussion();
+  for (const [index, player] of match.players.entries()) {
+    player.points = Number(index < count);
+    action(player.key, "select", { answerId: safe(round) });
+  }
+  advance();
+  expect(round.bankruptcyCount).toBe(4 - count);
+  advance();
+  if (count === 2) {
+    expect(match.state).toBe("FINAL_COUNTDOWN");
+    expect(Object.keys(match.view("p0").finale.scores)).toEqual(["p0", "p1"]);
+    expect(match.players.filter(({ alive }) => alive).map(({ key, points }) => [key, points])).toEqual([["p0", 0], ["p1", 0]]);
+  } else expect(match.result).toMatchObject(count === 0 ? { kind: "NO_WINNER", keys: [] } : { kind: "WIN", keys: ["p0"] });
+});
+
+it.each([[true, 4], [false, 0]])("honors survival cost settings (enabled %s)", (enabled, opening) => {
+  const { match, action, advance, discussion } = game({ tune: (rules) => {
+    rules.survivalCostEnabled = enabled;
+    rules.survivalCostPerRound = 4;
+  } });
+  const round = discussion();
+  match.player("p0").points = opening;
+  for (const { key } of match.players) action(key, "select", { answerId: safe(round) });
+  if (enabled) expect(match.view("p0").survivalCost).toBe(4);
+  else expect(match.view("p0")).not.toHaveProperty("survivalCost");
+  advance();
+  expect(match.player("p0")).toMatchObject({ points: 0, alive: true });
+  expect(match.view("p0").round.own.ledger).toEqual(enabled ? [{ amount: -4, label: "Survival cost" }] : []);
+});
+
+it("lets departure compensation fund the survival charge and preserves it on repeat resolution", () => {
+  const { match, action, advance, discussion } = game();
+  const round = discussion();
+  match.player("p0").points = 0;
+  round.states.get("p0").quest = quest(5, "p1");
+  match.forfeit("p1");
+  expect(match.player("p0").points).toBe(1);
+  for (const key of ["p0", "p2", "p3"]) action(key, "select", { answerId: safe(round) });
+  advance();
+  round.finish();
+  expect(match.player("p0")).toMatchObject({ points: 0, alive: true });
+  expect(match.view("p0").round.own).toMatchObject({ questOutcome: "cancelled", ledger: [
+    { amount: 1, label: "Quest target left" }, { amount: -1, label: "Survival cost" },
+  ] });
+});
+
+it("revives a bankrupt player at zero without reporting a point reward", () => {
+  const { match, action, advance, discussion } = game({ event: 1 });
+  const round = discussion();
+  match.player("p0").points = 0;
+  for (const { key } of match.players) action(key, "select", { answerId: safe(round) });
+  advance();
+  expect(match.player("p0")).toMatchObject({ alive: false, points: -1 });
+  advance();
+  advance();
+  advance();
+  expect(match.state).toBe("BRIEFING");
+  expect(match.player("p0")).toMatchObject({ alive: true, points: 0, pointRewardRevision: 0 });
+  expect(match.view("p0").round.own.ledger).toEqual([]);
 });
 
 it("retains a spent wallet through elimination and revival and replays the old purchase without charging", () => {

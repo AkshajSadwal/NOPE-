@@ -31,8 +31,9 @@
 | Human collisions | Not an elimination condition by default. A particular quest or retained event may impose a different rule, if explicitly designed and approved. |
 | AI collision | Eliminates an unprotected player. |
 | Invalid or missing answer | Eliminates the player under normal rules. |
-| Failed reward quest | No quest reward; fixed higher-value quests may deduct PT under Section 7.7; does not itself eliminate. |
+| Failed reward quest | No quest reward. Balance and survival are resolved separately. |
 | Failed survival quest | Eliminates unless the player successfully uses SECOND CHANCE to satisfy the condition. |
+| Survival cost | Each player who survives the other standard-round checks pays 1 PT after all other point transactions. A negative result eliminates them for bankruptcy. Exactly 0 PT survives. |
 | One player remains | Immediate winner. |
 | Exactly two players remain | Start the mathematics finale instead of another ordinary round. |
 | Maximum ordinary rounds | 11. After round 11, all remaining players compete simultaneously in the mathematics finale if two or more remain. |
@@ -168,7 +169,7 @@ The user accepted the previously suggested retry design, not guaranteed immunity
 - Immediately protects the player's remaining points from theft or negative manipulation caused by other players' quests for the remainder of this round.
 - Does not block their own purchases, ordinary costs, or forfeiture of a reward they did not earn.
 - Non-stackable; expires at round end.
-- A theft quest against a protected target transfers zero protected points. No consolation reward for a blocked theft (working rule). It does not block the player's own quest failure penalty.
+- A theft quest against a protected target transfers zero protected points. No consolation reward for a blocked theft (working rule). The survival cost still applies.
 
 ### 6.7 THE SPY — 3 PT
 
@@ -231,7 +232,7 @@ The edited user catalogue plus subsequent chat decisions form the baseline. Q14 
 | Total | 100% | 39 |
 
 - Exactly one private quest per living player per ordinary round; BLACKOUT cancels every quest, including the purchaser's. A reroll replaces, never stacks.
-- **Delegated design choice:** all eligible quest templates within the selected category have equal probability initially; no rarity tiers in V2.0. This is simpler to balance and test. If a category has no feasible quest, renormalize the remaining category weights proportionally. Admin-configurable quest weights, rewards, penalties and enable/disable controls are part of the expanded configuration design.
+- **Delegated design choice:** all eligible quest templates within the selected category have equal probability initially; no rarity tiers in V2.0. This is simpler to balance and test. If a category has no feasible quest, renormalize the remaining category weights proportionally. Quest weights, rewards and enable/disable controls are admin-configurable.
 - **Delegated repetition rules:** duplicate quests across different players are allowed. Avoid giving a player the same template in consecutive rounds when alternatives exist. QUEST REROLL excludes the currently assigned template, even if a different target is possible; any eligible category is allowed. Previous-round exclusion is a soft preference, not a reason to assign an impossible quest.
 - Assign specific targets from eligible other living players, using stable player numbers. Multi-target quests require distinct targets other than the owner. Exclude quests that cannot be fulfilled with the player count, answer pool, event or available history; do not reveal point balances or rankings through assignment.
 - All quest details, outcomes and ability effects remain private subject to the existing affected-player notifications, public round effects and OPEN SECRETS (public quest details/targets only). Ability use does not block a quest reward unless the quest expressly forbids it.
@@ -239,22 +240,18 @@ The edited user catalogue plus subsequent chat decisions form the baseline. Q14 
 
 ### 7.1. Cooperation quests
 
-Failure penalties follow Section 7.7.
-
 | ID | Quest | Objective | Reward |
 |---|---|---|---|
 | Q01 | PARTNERS IN CRIME | Match any other player. | +1 PT |
 | Q02 | PERFECT DUO | Match exactly one other player. | +2 PT |
-| Q03 | THE TRIO | Match exactly two other players. | +3 PT (failure: −1 PT) |
+| Q03 | THE TRIO | Match exactly two other players. | +3 PT |
 | Q04 | THE POPULAR ONE | Choose the answer selected by the most humans, with at least one match. | +2 PT |
 | Q05 | SOULMATES | Match a specifically assigned player. | +2 PT |
 | Q06 | THE BODYGUARD | Match your assigned player; both must survive. | Both +1 PT |
-| Q07 | THE ALLIANCE | Match both of your two assigned players. | +3 PT (failure: −1 PT) |
+| Q07 | THE ALLIANCE | Match both of your two assigned players. | +3 PT |
 | Q08 | UNITED WE STAND | At least half of all living players select your answer, including you. | +2 PT |
 
 ### 7.2. Deception quests
-
-Failure penalties follow Section 7.7.
 
 | ID | Quest | Objective | Reward |
 |---|---|---|---|
@@ -268,7 +265,7 @@ Failure penalties follow Section 7.7.
 
 ### 7.3. Point manipulation quests
 
-Variable/conditional transfers have no failure penalty. POINT VAULT blocks negative manipulation; deductions cannot exceed the available balance.
+POINT VAULT blocks negative manipulation. Deductions cannot exceed the available balance.
 
 | ID | Quest | Objective | Reward / Effect |
 |---|---|---|---|
@@ -283,8 +280,6 @@ Variable/conditional transfers have no failure penalty. POINT VAULT blocks negat
 
 ### 7.4. Individual challenge quests
 
-Failure penalties follow Section 7.7.
-
 | ID | Quest | Objective | Reward |
 |---|---|---|---|
 | Q25 | RISK TAKER | Select a high-risk answer and survive. | +1 PT |
@@ -294,7 +289,7 @@ Failure penalties follow Section 7.7.
 | Q29 | THE EARLY BIRD | Select your final answer within the first 15 seconds of discussion. | +1 PT |
 | Q30 | LAST RESORT | Purchase SECOND CHANCE and successfully survive. | +2 PT |
 | Q31 | THE CONTRACTOR | Select a specific answer assigned privately to you and survive. | +2 PT |
-| Q32 | HIGH STAKES | Select a high-risk answer without abilities and match at least one human. | +3 PT (failure: −1 PT) |
+| Q32 | HIGH STAKES | Select a high-risk answer without abilities and match at least one human. | +3 PT |
 
 ### 7.5. Mandatory survival quests
 
@@ -317,25 +312,19 @@ Failure results in elimination unless the player successfully rescues themselves
 - Q10/Q22/Q36 and other target-avoidance objectives require an actual valid answer by both owner and target; lack of an answer is not a different answer. Q16 requires a previously matched target still eligible; choose one privately if multiple existed. Q15 needs two distinct assigned targets plus at least one other possible match.
 - Q29 uses the time of the final accepted selection: within 15 seconds after discussion starts, with no later answer change. Q28 fails if an accepted answer is ever changed. Repeated submission of the same answer does not count as a change.
 - Q30 requires successful paid SECOND CHANCE and survival. Q31 privately assigns a feasible valid option; Q40 assigns two distinct feasible options. Mandatory quests are not assigned if their objective is impossible under known rules. Q19 chooses eligible matched targets in stable player-number order if more than three are available; Q18 chooses one eligible matched target using a server-side random choice (proposed implementation defaults).
-- **Latest same-round elimination decision:** a player eliminated during this round remains a valid target for theft and other matching quests. The quest owner can receive points from them. The user's wording also appears to allow an eliminated quest owner to receive earned points; working interpretation: completed quests pay even if their owner is eliminated in the same round, except quests explicitly requiring survival (including Q06, Q24, Q25–Q28, Q30, Q31). This interpretation should be verified if needed; it does not revive a player or change the normal +1 high-risk reward's survival requirement. Players eliminated in prior rounds cannot receive new ordinary quests or participate in matching. Retained points may matter if revived later; event interaction remains to be designed.
+- **Same-round elimination:** a player eliminated during this round remains a valid target for theft and other matching quests. Completed quests pay even if their owner is eliminated in the same round, except quests explicitly requiring survival (including Q06, Q24, Q25–Q28, Q30, Q31). The normal +1 high-risk reward still requires survival. Players eliminated in prior rounds cannot receive new quests or participate in matching until revival.
 
-### 7.7 Quest rewards and failure penalties (confirmed)
+### 7.7 Quest rewards and survival cost
 
-| Fixed reward | Failure penalty |
-| --- | ---: |
-| +1 or +2 PT | None |
-| +3 or +4 PT | −1 PT |
-| +5 PT | −2 PT |
-| Conditional/variable transfer or effect | None |
-| Mandatory survival | Elimination unless successfully rescued |
+Completed quests pay their configured reward and can stack with the ordinary high-risk reward. A failed reward quest earns no points. Failed mandatory quests still eliminate the player unless a successful SECOND CHANCE meets the condition. Cancelled quests produce no reward or elimination. Departure compensation is separate.
 
-Q03, Q07 and Q32 are the current fixed +3 PT quests and each costs 1 PT on failure. Q24 steals half rounded up; Q17 steals half rounded down. Point balances cannot become negative. POINT VAULT protects against other players' negative manipulation, not one's own failure penalty. Cancelled quests never pay, penalize or eliminate; the specific departure compensation below is an exception independent of quest rewards. A completed fixed reward may stack with the ordinary +1 high-risk reward if its separate conditions hold.
+Each player still alive after standard-round threats and quests pays the survival cost after all rewards, transfers, theft and compensation. The default is 1 PT. A balance of 0 PT after payment survives. A negative balance triggers bankruptcy before the game selects a winner or finalists. AI SHIELD, POINT VAULT, THE CHOSEN ONE and SECOND CHANCE cannot prevent bankruptcy. The cost stays fixed under INFLATION, BLACK FRIDAY, BLACKOUT and SYSTEM OFFLINE. Epic Mode and the math finale skip the cost.
 
 ### 7.8 Point manipulation and priority (confirmed policy, working transaction details)
 
 - Evaluate all quest conditions before transferring points; do not transfer at answer selection time. Apply theft and negative manipulation in ascending order of the quest owners' final server-accepted answer locks. Use the server-accepted manual lock or automatic deadline lock sequence, not the time of an editable selection. A paid SECOND CHANCE opens the lock and a subsequent final lock receives a new priority. Identical resubmission cannot change priority. Assign deterministic server sequence numbers for simultaneous automatic locks (stable player number as working tie-break).
 - Recompute each deduction using the target's then-remaining balance. E.g., two Q17 thieves targeting a balance of 12 PT: first receives 6, next receives 3, target keeps 3. Q24 rounds its own 50% deduction up. Cap any fixed deductions at available PT; never overdraw. Q20 burns deducted PT instead of awarding them; Q21 transfers to its assigned recipient. POINT VAULT blocks all hostile deductions (no consolation payout).
-- Working settlement order: take remaining balances after purchases and apply own quest failure penalties; then process hostile effects by lock priority; credit stolen transfers, positive quest rewards and high-risk rewards at settlement. Hold incoming credits out of the spendable theft base until all deductions are evaluated to avoid order-dependent re-stealing. All changes and notifications are idempotent and finalized once. This settlement ordering beyond the confirmed theft priority is a design default, subject to playtesting.
+- Settlement starts from balances after purchases and transfers. Process hostile effects by lock priority, then credit stolen transfers, quest rewards and high-risk rewards. Hold incoming credits out of the theft base until hostile deductions finish. Charge the survival cost last. All changes and notifications are idempotent and finalized once.
 - Victims get a private notification of the amount lost or manipulated, without revealing the quest owner's identity or quest details. A blocked attempt may show a generic private POINT VAULT notice. No public balance changes or theft details.
 
 ### 7.9 SECOND CHANCE and final answer resolution (confirmed)
@@ -347,7 +336,7 @@ Q03, Q07 and Q32 are the current fixed +3 PT quests and each costs 1 PT on failu
 
 ### 7.10 Player departure (confirmed)
 
-- If a specifically assigned quest target formally leaves the match, cancel every active quest related to that target, and give each affected quest owner +1 PT compensation privately. Cancel the whole multi-target quest, not merely that target. No replacement, penalty, reward, manipulation or quest-based elimination. Once per cancelled quest, even if several targets leave.
+- If a specifically assigned quest target formally leaves the match, cancel every active quest related to that target, and give each affected quest owner +1 PT compensation privately. The whole multi-target quest is cancelled and produces no replacement, reward, manipulation or quest-based elimination. Pay once per cancelled quest, even if several targets leave.
 - A temporary disconnect alone is not departure. Normal same-round elimination is not departure. BLACKOUT cancellations do not pay departure compensation; no double credit. Handle formal departures atomically before final settlement; do not retroactively undo resolved rounds.
 - Revival, reconnect and timeout specifics still require event-level review. The catalogue is selected, but final eligibility and economy need playtesting before implementation.
 
@@ -357,7 +346,7 @@ The user selected 17 retained events and seven new ones. Original IDs remain sta
 
 | ID | Event | V2.0 mechanic |
 | ---: | --- | --- |
-| 1 | THE DEAD HAVE WIFI | Randomly revive one eligible eliminated player; exact previous balance, even 0 PT. New quest and living-chat access; no eliminated-chat access while alive. No permanently departed players. Requires eligible eliminated player and at least three living players before revival. |
+| 1 | THE DEAD HAVE WIFI | Randomly revive one eligible eliminated player with their existing balance or 0 PT if they were bankrupt. They gain a new quest and living-chat access. Requires an eligible eliminated player and at least three living players before revival. Permanently departed players are ineligible. |
 | 2 | THE CHOSEN ONE | Random living player receives free AI immunity for the round. Human matches are safe by default, including matching the chosen player. Mandatory quests still apply. No ability-use flag for free immunity. |
 | 3 | THE KILLER WORD | Lock a distinct additional killer word; publicly reveal its first character. Prefer pools with shared first characters. AI SHIELD does not protect from it; SECOND CHANCE can retry. SAFE ZONE reveals an answer safe from both threats. |
 | 4 | THINK OUTSIDE THE BOX | Increase answer count by 2–10 where feasible; maintain AI risk model. |
@@ -455,8 +444,8 @@ This is the agreed quest-resolution direction with working settlement details; a
 3. Freeze normal submissions at the final discussion deadline or accepted all-locked/all-ready early finish, subject to event extensions. Evaluate preliminary elimination eligibility without revealing secrets.
 4. Offer eligible SECOND CHANCE purchases simultaneously and privately; lock remaining answers and collect retry answers.
 5. Resolve final answer snapshot, AI collision/protection, event conditions and mandatory quests. Apply the initial mandatory-quest protection in Section 7.9 and the event precedence in Section 8.
-6. Calculate quest outcomes using the final answers; apply penalties and point manipulation in final answer-lock order against remaining balances as specified in Section 7.8. Enforce POINT VAULT, nonnegative balances and no duplicate rewards.
-7. Credit eligible high-risk rewards, fixed quest rewards, transferred points and any outstanding departure compensation exactly once; issue private notices and reveal permitted public results.
+6. Calculate quest outcomes using the final answers. Apply hostile point manipulation in final answer-lock order against remaining balances as specified in Section 7.8, honoring POINT VAULT.
+7. Credit eligible high-risk rewards, fixed quest rewards, transferred points and any outstanding departure compensation exactly once. Apply the survival cost to players still alive, then mark bankrupt players eliminated and reveal the results and private ledger.
 8. Show standard results for 10 seconds, then count living players: zero = no winner; one = winner; two = Final Duel; three or more before round limit = next standard round; three or more at round limit = simultaneous mathematics finale. Revival cannot postpone an already-triggered finale.
 
 ### Server authority and private state
@@ -478,7 +467,8 @@ Proposed file layout (adapt to existing project conventions): `backend/config/ga
 | Timing | 6000ms spin, 15000ms briefing, 90000ms discussion, 30000ms overtime, 5000ms rescue decision, 15000ms rescue answers; 10000ms results; ready-based early finish enabled. |
 | AI | Two high-risk answers, 25% each, +1 PT reward, minimum 5 options; no high-risk reward after successful ability purchase. |
 | Abilities | All nine starting prices and enable flags as in Section 6; BLACKOUT initial 7, increment 1, no cooldown; shared OVERTIME maximum one. |
-| Quests | Category weights 35/20/20/15/10, per-quest weights initially equal, individual enable flags, fixed rewards/penalties and configurable conditional amounts; departure compensation 1 PT. |
+| Quests | Category weights 35/20/20/15/10, per-quest weights initially equal, individual enable flags, fixed rewards and configurable conditional amounts. Departure compensation defaults to 1 PT. |
+| Survival cost | `survivalCostEnabled` defaults to true and `survivalCostPerRound` defaults to 1 PT. Saved settings apply to new matches. |
 | Events | 24 active IDs, per-event enable flags and weights initially equal, timing/risk/cost modifiers, broker cap 3 PT, and other tunables in Section 8. |
 | Difficulty | Eleven target answer-count ranges from Section 8.2. |
 | Finale | Winning score 3, operators + − × ÷, 15s question timeout, 2s incorrect cooldown, 3s next-question countdown, editable operand ranges (Section 9). Epic: 5% match-start probability, original 15s answer window and original round cap. |
@@ -559,12 +549,12 @@ The arena renders server-authoritative deadlines, balances, eligibility, and sco
 | Endgame | One survivor wins immediately; exactly two or all survivors at round 11 enter simultaneous first-to-three arithmetic finale. |
 | Quest catalogue | 39 quests; Q14 removed; Q06 both survive; Q24 steals half rounded up. |
 | Quest assignment | 35/20/20/15/10 category weights; equal eligible template probability and repetition safeguards as delegated choices. |
-| Quest penalties | Fixed +3/+4 rewards: −1 on failure; fixed +5: −2; variable transfers: none. |
+| Quest failure and survival cost | Failed reward quests earn zero. The survival cost applies once after settlement to players still alive. |
 | Point theft priority | Earlier final answer lock first, sequential deduction of remaining balance. |
 | Same-round elimination | Valid theft target; earned points for eliminated owners interpreted as allowed unless explicitly survival-dependent (working interpretation). |
 | Quest rescue | Protect initially fulfilled survival quests from other players' retry changes; final answers for reward quests. |
 | Target leaves | Cancel related quests and privately compensate each affected quest owner +1 PT, once. |
-| Events | 24 active events; THE GAMBLER retired, seven new events selected; revival preserves exact balance. |
+| Events | 24 active events. THE GAMBLER is retired and seven new events were selected. Revival preserves the balance and restores a bankrupt balance to 0 PT. |
 | SAFE ZONE | Revealed answer safe from AI and killer word. |
 | Lock button | Irreversible manual lock except paid SECOND CHANCE; automatic lock at final answer deadline. |
 | Admin configuration | Central defaults and catalogs, persistent validated admin overrides and per-match snapshots. |
@@ -588,7 +578,7 @@ NOPE uses Node ESM, Socket.IO, Next.js, and Prisma/PostgreSQL. The standard game
 
 ### 14.2 Security and consistency
 
-Use one server-side serialized mutation path per match (or equivalent atomic state transitions). Validate identity, membership, phase, round/question ID, deadline, allowed target and affordability before any mutation. Deduplicate retries and ensure one settlement/score/purchase per accepted action; server lock sequence is authoritative. Use integer PT with safe arithmetic, no gameplay balance cap, no negative balance. Keep AI answer and private balances, quests, purchased abilities, spy results, PMs and point notices out of public broadcasts, spectator responses, replay/history and logs exposed to users. Explicit event disclosures are the only exceptions. Authorize each reconnect snapshot and private recipient on server; remove stale audience access when eliminated/revived. Preserve server auth and existing admin verification, enforce payload/rate limits and avoid HTML injection. Do not assume hidden UI is security.
+Use one server-side serialized mutation path per match (or equivalent atomic state transitions). Validate identity, membership, phase, round/question ID, deadline, allowed target and affordability before any mutation. Deduplicate retries and ensure one settlement/score/purchase per accepted action. The server lock sequence is authoritative. Use safe integer arithmetic for PT with no gameplay balance cap. Only the final survival charge may produce a negative balance, which eliminates the player. Keep AI answer and private balances, quests, purchased abilities, spy results, PMs and point notices out of public broadcasts, spectator responses, replay/history and logs exposed to users. Explicit event disclosures are the only exceptions. Authorize each reconnect snapshot and private recipient on server and remove stale audience access when eliminated or revived. Preserve server auth and existing admin verification, enforce payload/rate limits and avoid HTML injection. Do not assume hidden UI is security.
 
 ### 14.3 Data and migrations
 

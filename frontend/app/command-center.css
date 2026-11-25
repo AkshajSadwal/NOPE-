@@ -6,6 +6,8 @@
 .v2-match-status .clock { margin: 0; min-width: 0; padding: .35rem .55rem; }
 .v2-match-status .clock strong { font-size: clamp(1.1rem, 3vw, 1.6rem); }
 .v2-match-status .clock span { white-space: nowrap; }
+.v2-wallet { display: grid; gap: .12rem; }
+.v2-wallet small { font-size: .7rem; line-height: 1.2; }
 .v2-points { display: inline-flex; align-items: center; gap: .3rem; color: #ffd78b; white-space: nowrap; }
 .v2-grid { display: grid; grid-template-columns: minmax(10.75rem, .84fr) minmax(19rem, 2fr) minmax(11rem, 1.04fr); gap: .8rem; align-items: start; }
 .v2-grid.v2-simple { grid-template-columns: minmax(0, 2.5fr) minmax(11rem, 1fr); }

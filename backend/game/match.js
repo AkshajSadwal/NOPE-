@@ -330,6 +330,7 @@ export class Match {
     const roster = this.players.map(({ key, number, name, connected, alive, quit }) => ({ key, number, name, connected, alive, quit }));
     const view = { id: this.id, state, deadline: this.deadline, roster, result, roundLimit: this.roundLimit,
       variant: this.epicActive ? "epic" : "standard" };
+    if (!this.epicActive && !finale && this.rules.survivalCostEnabled) view.survivalCost = this.rules.survivalCostPerRound;
     const player = this.player(key);
     const lastAction = this.lastAction.get(key);
     if (player && !player.quit) {

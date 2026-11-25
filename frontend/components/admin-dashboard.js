@@ -158,6 +158,9 @@ export function AdminDashboard() {
             <h2 id="match-settings">Game settings</h2>
             <p className="muted">Saved changes apply when a new match starts.</p>
             {fields("general", ["startingPoints", "maxRounds", "epicPercent", "eventPercent"])}
+            <div className="admin-row"><span>Survival cost</span><Toggle label="Survival cost"
+              checked={draft.rules.survivalCostEnabled} onChange={(value) => changeRule(["survivalCostEnabled"], value)} /></div>
+            {number(["survivalCostPerRound"], "Survival cost per standard round (PT)")}
             <div className="admin-row"><span>Ready-based early finish</span><Toggle label="Ready-based early finish"
               checked={draft.rules.general.earlyFinish} onChange={(value) => changeRule(["general", "earlyFinish"], value)} /></div>
             <div className="admin-row"><span>Ordinary events</span><Toggle label="Ordinary events" checked={draft.ordinaryEvents}
@@ -224,7 +227,6 @@ export function AdminDashboard() {
               <Toggle label={title} checked={draft.rules.quests[id].enabled} onChange={(value) => changeRule(["quests", id, "enabled"], value)} />
               {number(["quests", id, "weight"], "Relative weight")}
               {category < 4 && category !== 2 && number(["quests", id, "reward"], "Reward")}
-              {category < 4 && category !== 2 && number(["quests", id, "penalty"], "Failure penalty")}
               {category === 2 && number(["quests", id, "amount"], id === 17 || id === 24 ? "Transfer percentage" : "Effect amount")}
             </details>)}
           </section>

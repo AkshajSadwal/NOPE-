@@ -35,6 +35,8 @@ const abilityDetails = {
   9: "Cancels every quest and closes the shop to the other players for this round.",
   11: "Extends the shared discussion deadline. Existing answer locks still apply.",
 };
+const survivalWarning = (cost) => "You need at least " + cost + " PT at the end of the round to survive.";
+const warnsOnPurchase = (points, price, cost) => cost > 0 && points >= price && points - price < cost;
 
 function QuestPanel({ own, name, answer, act, disabled }) {
   const quest = own?.quest;
@@ -46,7 +48,7 @@ function QuestPanel({ own, name, answer, act, disabled }) {
       {quest.choices.length > 0 && <p>Assigned · {quest.choices.map(answer).join(" / ")}</p>}
       {quest.category === 4 ? <p className="warn">Required for survival</p> :
         quest.category === 2 ? <p>{quest.effect} Configured amount · {quest.amount}{[17, 24].includes(quest.id) ? "%" : " PT"}</p> :
-          <p className="v2-points">+{quest.reward} PT{quest.penalty > 0 ? " · Failure −" + quest.penalty + " PT" : ""}</p>}
+          <p className="v2-points">+{quest.reward} PT</p>}
     </> : <p className="muted">{own?.questOutcome === "cancelled" ? "Your quest was cancelled." : "No quest available."}</p>}
     {own?.questOutcome && <p className="v2-outcome" role="status">Quest {own.questOutcome}</p>}
     {own?.canReroll && <button type="button" className="button secondary" disabled={disabled} onClick={() => act("freeReroll")}>Free reroll</button>}
@@ -57,7 +59,7 @@ function QuestPanel({ own, name, answer, act, disabled }) {
   </section>;
 }
 
-function Shop({ own, choices, targets, name, answer, act, disabled }) {
+function Shop({ own, choices, targets, name, answer, act, disabled, points, survivalCost }) {
   const [dialog, setDialog] = useState(null);
   const [target, setTarget] = useState("");
   const [option, setOption] = useState("");
@@ -81,7 +83,12 @@ function Shop({ own, choices, targets, name, answer, act, disabled }) {
       <Dialog.Portal><Dialog.Overlay className="overlay" /><Dialog.Content className="dialog panel v2-purchase"
         onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus(); }}>
         <Dialog.Title>{selected?.title}</Dialog.Title>
-        <Dialog.Description>{selected && abilityDetails[selected.id]} Cost {selected?.cost} PT.</Dialog.Description>
+        <Dialog.Description>
+          {selected && abilityDetails[selected.id]} Cost {selected?.cost} PT.
+          {selected && warnsOnPurchase(points, selected.cost, survivalCost) && <span className="warn">
+            {" "}{points === selected.cost ? "This leaves you with 0 PT. " : ""}{survivalWarning(survivalCost)}
+          </span>}
+        </Dialog.Description>
         {spy && <>
           <label>Player<select value={target} onChange={(event) => setTarget(event.target.value)}>
             <option value="">Choose a player</option>
@@ -152,10 +159,12 @@ function Results({ round, name }) {
   </section>;
 }
 
-function SpeakingFu({ audio, reduced, mouth, theme }) {
-  if (!audio.speaking && !audio.canResume) return null;
+function SpeakingFu({ audio, reduced, mouth, theme, announcement }) {
+  if (!audio.speaking && !audio.canResume && !announcement) return null;
   return <div className="v2-speaking">
-    <Robot className="roster-robot" reduced={reduced} theme={theme} mode={audio.speaking ? "SPEAKING" : "idle"} mouth={mouth} />
+    <Robot className="roster-robot" reduced={reduced} theme={theme}
+      mode={audio.speaking ? "SPEAKING" : announcement ? "SAD" : "idle"} mouth={mouth} />
+    {announcement && <p className="notice" role="status">{announcement}</p>}
     {audio.canResume && <button className="button secondary" onClick={audio.resume}>Play announcement</button>}
   </div>;
 }
@@ -207,6 +216,11 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
   const lock = () => act("lock", { window: own.window });
   const rescue = own?.rescueOffered && own.abilities.find(({ id }) => id === 3);
   const regular = !epic && !finale && !result;
+  const survivalCost = regular && me?.alive && state !== "REVEAL" ? match.survivalCost ?? 0 : 0;
+  const bankruptcyAnnouncement = round?.bankruptcyCount > 0
+    ? round.bankruptcyCount === 1 ? "Oh no… a player ran out of survival points!"
+      : "Oh no… " + round.bankruptcyCount + " players ran out of survival points!"
+    : null;
   const clockDeadline = (own?.retryUntil && !own.locked ? own.retryUntil : null) ?? match.deadline;
   const readyCount = round?.readyCount ?? 0;
   const showTab = regular && !eventPresentation && tab !== "arena";
@@ -216,16 +230,23 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
         <strong>{round ? "Round " + round.number + " of " + match.roundLimit : result ? "Match complete" : "Match"}</strong>
         {round?.phase && round.phase !== "epic" && <span className={"phase " + round.phase}>{round.phase}</span>}</div>
       <div className="v2-match-status">
-        {match.points != null && <PointBalance points={match.points} rewardRevision={match.pointRewardRevision} reduced={reduced} />}
+        {match.points != null && <div className="v2-wallet">
+          <PointBalance points={match.points} rewardRevision={match.pointRewardRevision} reduced={reduced} />
+          {survivalCost > 0 && <small className="muted">Survival cost −{survivalCost} PT</small>}
+        </div>}
         {clockDeadline != null && <Timer room={room} deadline={clockDeadline} caption={phases[state] ?? "Time remaining"} />}
       </div>
     </header>
 
+    {survivalCost > 0 && match.points < survivalCost && <p className="notice v2-feedback" role="status">
+      {match.points === 0 ? "You have 0 PT. " : ""}{survivalWarning(survivalCost)}
+    </p>}
     {error && <p className="notice v2-feedback" role="alert">{message(error)}</p>}
     <div className={"v2-grid" + (!regular ? " v2-simple" : "")}>
       {regular && <aside className="v2-private">
         <div className="v2-tab-quest"><QuestPanel own={own} {...{ name, answer, act, disabled }} /></div>
-        <div className="v2-tab-abilities"><Shop key={round?.id} own={own} {...{ choices, targets, name, answer, act, disabled }} /></div>
+        <div className="v2-tab-abilities"><Shop key={round?.id} own={own} points={match.points} survivalCost={survivalCost}
+          {...{ choices, targets, name, answer, act, disabled }} /></div>
       </aside>}
       <div className="v2-tab-arena">
         {result ? <section className="panel v2-center terminal">
@@ -266,7 +287,7 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
               {round.hints?.killerInitial && <p className="warn">Killer Word starts with <strong>{round.hints.killerInitial}</strong></p>}
               {round.hints?.safe && <p className="v2-safe">AI-safe answer · {round.hints.safe}</p>}
             </article>}
-            {!eventPresentation && <SpeakingFu {...{ audio, reduced, mouth }} />}
+            {!eventPresentation && <SpeakingFu {...{ audio, reduced, mouth }} announcement={bankruptcyAnnouncement} />}
             {state === "CATEGORY_VOTE" && <section><h1>Vote for a category</h1><div className="v2-answers">
               {round.options.map(({ id, title, count }) => <button key={id} className="button secondary" disabled={disabled || !round.canVote || !!round.ballot}
                 aria-pressed={round.ballot === id} onClick={() => act("categoryVote", { categoryId: id })}>{title} · {count} answers</button>)}
@@ -277,6 +298,9 @@ export function Arena({ room, online, connection, issue, reduced, muted, spin, c
             {state === "CURSED" && <p className="notice">An exclusive answer window is open.</p>}
             {state === "CHAT_ONLY" && <p className="notice">Answer selection is closed. Discussion is still open.</p>}
             {rescue && <div className="notice" role="status"><p>Second Chance · Retry your answer for {rescue.cost} PT.</p>
+              {warnsOnPurchase(match.points, rescue.cost, survivalCost) && <p className="warn">
+                {match.points === rescue.cost ? "This leaves you with 0 PT. " : ""}{survivalWarning(survivalCost)}
+              </p>}
               <button className="button primary" disabled={disabled || Boolean(rescue.reason)} onClick={() => act("purchase", { ability: 3 })}>Buy Second Chance</button>
               <button className="button secondary" disabled={disabled} onClick={() => act("decline")}>Decline</button></div>}
             {own?.retryUntil > 0 && <p className="notice">Choose and lock your retry answer.</p>}

@@ -45,8 +45,8 @@ export function assignQuest(match, round, player, excluded = null, balance = pla
 export function questView(quest, rules) {
   if (!quest) return null;
   const { title, objective, effect, category } = templates.get(quest.id);
-  const { reward, penalty, amount } = rules.quests[quest.id];
-  return { ...quest, targets: [...quest.targets], choices: [...quest.choices], title, objective, effect, category, reward, penalty, amount };
+  const { reward, amount } = rules.quests[quest.id];
+  return { ...quest, targets: [...quest.targets], choices: [...quest.choices], title, objective, effect, category, reward, amount };
 }
 
 export const mandatory = (quest) => quest && templates.get(quest.id).category === 4;
@@ -108,7 +108,7 @@ export function settleQuests(match, round, answers, survivors, mandatoryFulfille
   return settlement;
 }
 
-function planSettlement(match, round, answers, survivors, mandatoryFulfilled, { balance, add }) {
+function planSettlement(match, round, answers, survivors, mandatoryFulfilled, { balance, add, chargeSurvival }) {
   const { rules, rng } = match;
   const states = [...round.states.values()].filter(({ key }) => answers.has(key));
   const outcomes = new Map();
@@ -139,8 +139,6 @@ function planSettlement(match, round, answers, survivors, mandatoryFulfilled, { 
       if (fulfilled) {
         credit(key, tuning.reward, "Quest reward");
         if (quest.id === 6) credit(quest.targets[0], tuning.reward, "Bodyguard reward");
-      } else {
-        add(key, -Math.min(balance(key), tuning.penalty), "Quest failure");
       }
     }
     if (survivors.has(key) && !state.usedAbility && round.threats.high.includes(answers.get(key))) credit(key, rules.ai.reward, "High-risk answer");
@@ -165,5 +163,11 @@ function planSettlement(match, round, answers, survivors, mandatoryFulfilled, { 
   }
   // Incoming transfers and rewards never enter another quest's theft base.
   for (const [key, amount, label] of credits) add(key, amount, label);
-  return { outcomes, notices };
+  const bankrupt = new Set();
+  if (rules.survivalCostEnabled) {
+    for (const key of survivors) {
+      if (chargeSurvival(key, rules.survivalCostPerRound)) bankrupt.add(key);
+    }
+  }
+  return { outcomes, notices, bankrupt };
 }

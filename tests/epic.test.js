@@ -106,6 +106,17 @@ it("ends with no credited winner when there are no valid votes", () => {
   expect(audit.at(-1).data.stats.map(({ result }) => result)).toEqual(Array(4).fill("LOSS"));
 });
 
+it("leaves Epic wallets untouched even with the standard survival cost enabled", () => {
+  const { match, choose, advance } = game();
+  expect(match.rules.survivalCostEnabled).toBe(true);
+  for (const player of match.players) player.points = 0;
+  advance();
+  for (const { key } of match.players) choose(key, "A");
+  advance();
+  expect(match.players.every(({ points, alive }) => points === 0 && alive)).toBe(true);
+  expect(match.view("p0")).not.toHaveProperty("survivalCost");
+});
+
 it("starts a duel for two Epic finalists and awards a win when one departs", () => {
   const { match, clock } = game({ count: 2 });
   expect(match.state).toBe("FINAL_COUNTDOWN");
