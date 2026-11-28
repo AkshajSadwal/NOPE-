@@ -1,6 +1,6 @@
 # V1 archive · SECOND THOUGHTS and DANGEROUS ALLIANCE
 
-This record describes the legacy implementation. V2 changes Second Thoughts to trigger only on an AI collision and retires Dangerous Alliance. See [the V2 handoff](v2-handoff.md).
+This record describes the legacy implementation. V2 changes Second Thoughts to trigger only on an AI collision and retires Dangerous Alliance. See the [current V2 design](../NOPE-V2.0-Game-Design-v0.7.md).
 
 ## SECOND THOUGHTS · Event 23
 

@@ -1,6 +1,6 @@
 # Holographic event release verification
 
-This record includes pre-V2 gameplay checks. The [V2 handoff](v2-handoff.md) describes current match rules and acceptance checks.
+This record includes pre-V2 gameplay checks. The [current V2 design](../NOPE-V2.0-Game-Design-v0.7.md) describes match rules.
 
 ## Gameplay and animation
 

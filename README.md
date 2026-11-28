@@ -22,7 +22,6 @@ Open [the game](http://localhost:3000). The standalone Socket.IO service uses [p
 | `npm.cmd run lint` | Source lint |
 | `npm.cmd run test:smoke` | Live authentication, Socket.IO and gameplay checks |
 
-For smoke testing, scoped database setup and reset, and the manual acceptance checklist, see [V2 handoff](docs/v2-handoff.md).
 
 ## Project layout
 
@@ -62,6 +61,8 @@ npm.cmd run dev
 ```
 
 When the database is disabled, gameplay audit records go to `.local-data/`. The [native VM deployment guide](deploy/README.md) covers PostgreSQL, systemd, HTTPS, backups, and enabling Google OAuth after deployment to `your-domain.example`.
+
+Administrative APIs fail closed unless ADMIN_EMAIL is set in the server environment to the email address on an authorized, verified Google account. Use the environment file for local development and the deployment environment for the VM. The checked-in example uses a nonfunctional placeholder.
 
 ## Run the services independently
 

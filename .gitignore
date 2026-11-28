@@ -7,3 +7,22 @@ node_modules/
 backend/data/categories.json
 *.log
 coverage/
+
+# Local copies of private or obsolete planning files
+/NOPE-V2-Codex-Goal.txt
+/NOPE-V2-UI-Prototype.html
+/docs/v2-handoff.md
+
+# Local database files and exports
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.dump
+*.dump.gz
+*.backup
+
+# Local VM environment values
+/deploy/*.env
+/deploy/*.env.local

@@ -8,7 +8,7 @@
 
 The match uses a frozen roster-lock configuration and one standard engine. Standard actions, scoped chat and per-player state are routed through authenticated sockets. Quest settlement, all selected mechanics, arithmetic and the existing Epic variant are integrated with the Command Center and admin controls.
 
-Implementation and scoped verification are complete. The next action is the owner's manual acceptance run in [the V2 handoff](docs/v2-handoff.md).
+Implementation and scoped verification are complete. The next action is owner-run manual acceptance testing before release.
 
 Checks. The final Vitest run passed 80 tests. Lint and the frontend production build passed. A disposable PostgreSQL cluster verified both the legacy configuration upgrade and fresh Prisma migration history. The built app passed the live account, private duel, public discussion, reconnect and persisted-win smoke checks. A short Chrome check confirmed the three-column arena and 390 px tabs, including retained selection and the visible timer and balance.
 

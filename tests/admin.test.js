@@ -41,10 +41,17 @@ let requestTime = Date.now();
 beforeEach(() => {
   vi.spyOn(Date, "now").mockReturnValue(requestTime += 60_001);
   vi.stubEnv("APP_ORIGIN", "https://nope.example");
+  vi.stubEnv("ADMIN_EMAIL", "admin@example.invalid");
   context.db = clients()();
   context.session = googleSession;
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+
+it("fails closed when no administrator is configured", async () => {
+  vi.stubEnv("ADMIN_EMAIL", "");
+  expect(await adminIdentity(googleSession, context.db)).toBeNull();
+  expect(context.db.user.findUnique).not.toHaveBeenCalled();
+});
 
 it.each([
   { session: googleSession, account: google, expected: "admin-user" },

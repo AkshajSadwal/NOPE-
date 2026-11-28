@@ -8,4 +8,4 @@
 - **Endgame.** A pair at match start enters the Final Duel. Later survival counts are evaluated before the next round, with the configured ordinary-round cap sending all remaining survivors to the duel. Epic retains its original majority vote, tie reveal, and shared result for more than two at the starting-roster cap.
 - **Configuration.** PostgreSQL stores one validated rules document and a revision history. Every roster lock freezes its own copy. The V2 migration keeps compatible event choices and enables the seven newly selected events. Retired choices are filtered from the configuration. Existing category and audio files remain available to the server.
 
-See the [V2 design](NOPE-V2.0-Game-Design-v0.7.md) and [handoff](docs/v2-handoff.md) for the full requirements and maintenance steps.
+See the [V2 design](NOPE-V2.0-Game-Design-v0.7.md) for current rules; use the README for local setup and test commands.
