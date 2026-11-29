@@ -2,7 +2,15 @@ import { SignJWT, jwtVerify } from "jose";
 import { isIP } from "node:net";
 
 export function trustedClientAddress(value) {
-  return process.env.TRUST_PROXY === "1" && typeof value === "string" && isIP(value) ? value : null;
+  if (process.env.TRUST_PROXY !== "1" || typeof value !== "string") return null;
+  const version = isIP(value);
+  if (version === 4) return value;
+  if (version !== 6 || value.includes("%")) return null;
+  const address = new URL("http://[" + value + "]/").hostname.slice(1, -1);
+  const mapped = /^::ffff:([a-f0-9]{1,4}):([a-f0-9]{1,4})$/u.exec(address);
+  if (!mapped) return address;
+  const [high, low] = mapped.slice(1).map((word) => Number.parseInt(word, 16));
+  return [high >> 8, high & 255, low >> 8, low & 255].join(".");
 }
 
 export function limiter(maxKeys = 10000) {
@@ -35,9 +43,9 @@ export function issue(subject, audience, claims, expiration) {
     .setExpirationTime(expiration).sign(secret());
 }
 
-export async function verify(token, audience) {
+export async function verify(token, audience, now = Date.now()) {
   const { payload } = await jwtVerify(token, secret(), {
-    issuer: "word-survival", audience, algorithms: ["HS256"],
+    issuer: "word-survival", audience, algorithms: ["HS256"], currentDate: new Date(now),
   });
   if (!payload.sub) throw new Error("Missing identity");
   return payload;

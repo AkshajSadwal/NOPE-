@@ -21,6 +21,7 @@ beforeEach(async () => {
   server = realtime(http, {
     clock, settings: { ...defaults, epicEvents: false, ordinaryEvents: false },
     catalog: makeCatalog({ version: "test", categories: [] }), audit: () => {},
+    db: { user: { findUnique: async ({ where: { id } }) => ({ authVersion: 0, credentials: { userId: id } }) } },
   });
   http.listen(0, "127.0.0.1");
   await once(http, "listening");
@@ -36,6 +37,7 @@ afterEach(async () => {
 });
 
 async function player(id, name, type = "guest") {
+  if (type === "guest" && !id.startsWith("guest:")) id = "guest:" + id;
   const token = await issue(id, "socket", { name, type }, "3m");
   const socket = connectClient(origin, { autoConnect: false, reconnection: false, auth: { token }, transports: ["websocket"] });
   const actor = {
@@ -112,7 +114,7 @@ it("restores purchases and settled quest rewards after reconnect without changin
   expect(await restored.command("action", { ...request, ability: 2 })).toEqual({ error: "REQUEST_REUSED" });
   expect(restored.room.match.points).toBe(2);
 
-  const match = server.rooms.members.get("wallet-buyer").match;
+  const match = server.rooms.members.get("guest:wallet-buyer").match;
   const round = match.round;
   round.states.get(host.room.me).quest = { id: 2, targets: [], choices: [] };
   round.states.get(key).quest = { id: 5, targets: [host.room.me], choices: [] };

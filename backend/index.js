@@ -39,7 +39,7 @@ const clock = {
   set: (fn, ms) => setTimeout(fn, ms),
   clear: (timer) => clearTimeout(timer),
 };
-const { rooms, io } = realtime(http, { clock, settings: { ...defaults, voices }, catalog, audit: log.audit, readConfig });
+const { rooms, io } = realtime(http, { clock, settings: { ...defaults, voices }, catalog, audit: log.audit, readConfig, db });
 http.on("error", (error) => {
   console.error("Backend listener failed", error.code ?? error.name);
   process.exit(1);

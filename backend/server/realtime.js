@@ -3,6 +3,7 @@ import { Server } from "socket.io";
 import { z } from "zod";
 import { Rooms } from "../game/rooms.js";
 import { limiter, trustedClientAddress, verify } from "../../shared/security.js";
+import { activeAccount, SOCKET_CHECK_GRACE_MS, SOCKET_CHECK_MS, socketAuthority } from "../../shared/session-authority.js";
 import { frontendOrigin } from "../../shared/origins.js";
 import { MAX_ANSWER_LENGTH } from "../../shared/answers.js";
 import { CHAT_LIMIT } from "../../shared/chat.js";
@@ -41,12 +42,15 @@ const commands = {
   ]),
 };
 
-export function realtime(http, { clock, settings, catalog, audit, readConfig }) {
+const wallClock = { now: Date.now, set: setTimeout, clear: clearTimeout };
+
+export function realtime(http, { clock, settings, catalog, audit, readConfig, db, authorityClock = wallClock }) {
   const boot = randomUUID();
   const addresses = limiter();
   const rates = limiter();
   const sockets = new Map();
   const allowedOrigin = frontendOrigin();
+  const canUse = (socket) => socket && authorityClock.now() < socket.data.authorizedUntil;
   const io = new Server(http, {
     maxHttpBufferSize: 4096,
     serveClient: false,
@@ -62,7 +66,7 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
     clock, settings, catalog, audit, readConfig,
     publish(id, value) {
       const socket = sockets.get(id);
-      if (!socket) return;
+      if (!canUse(socket)) return;
       socket.data.stateSequence = (socket.data.stateSequence ?? 0) + 1;
       socket.emit("state", { boot, sequence: socket.data.stateSequence, room: value });
       const roomId = value?.chatScope ? value.id : null;
@@ -77,7 +81,7 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
       for (const [id, seat] of room.roster) {
         const socket = sockets.get(id);
         const scope = room.chatScope(seat.key);
-        if (socket?.data.chatRoom === room.id && socket.data.chatScope === scope &&
+        if (canUse(socket) && socket.data.chatRoom === room.id && socket.data.chatScope === scope &&
             room.chat.visible(message, scope, seat.key)) socket.emit("chat:message", message);
       }
     },
@@ -87,13 +91,19 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
     const token = socket.handshake.auth?.token;
     if (typeof token !== "string" || token.length > 2000) return next(new Error("INVALID_SESSION"));
     try {
-      const claims = await verify(token, "socket");
-      socket.data.identity = { id: claims.sub, name: claims.name, type: claims.type };
+      const now = authorityClock.now();
+      const authority = socketAuthority(await verify(token, "socket", now));
+      if (!authority || authority.expires <= now || !await stillAuthorized(authority)) throw new Error("INVALID_SESSION");
+      socket.data.authority = authority;
       next();
     } catch {
       next(new Error("INVALID_SESSION"));
     }
   });
+
+  async function stillAuthorized({ id, type, authVersion }) {
+    return type === "guest" || Boolean(await activeAccount(db, id, type, authVersion));
+  }
 
   function dispatch(identity, name, data) {
     const id = identity.id;
@@ -130,17 +140,53 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
   }
 
   io.on("connection", (socket) => {
-    const identity = socket.data.identity;
+    const authority = socket.data.authority;
+    const { id, name, type } = authority;
+    const identity = { id, name, type };
+    let refreshTimer, cutoffTimer;
+    const revoke = () => {
+      socket.data.authorizedUntil = 0;
+      socket.emit("session:expired");
+      socket.disconnect();
+    };
+    const schedule = () => {
+      const now = authorityClock.now();
+      const guest = type === "guest";
+      socket.data.authorizedUntil = Math.min(authority.expires, guest ? Infinity : now + SOCKET_CHECK_MS + SOCKET_CHECK_GRACE_MS);
+      if (!canUse(socket)) return revoke();
+      const delay = Math.min(0x7fffffff, socket.data.authorizedUntil - now);
+      cutoffTimer = authorityClock.set(() => canUse(socket) ? schedule() : revoke(), delay);
+      if (!guest && now + SOCKET_CHECK_MS < authority.expires) {
+        refreshTimer = authorityClock.set(async () => {
+          const valid = await stillAuthorized(authority).catch(() => false);
+          if (sockets.get(id) !== socket) return;
+          authorityClock.clear(cutoffTimer);
+          if (valid) schedule();
+          else revoke();
+        }, SOCKET_CHECK_MS);
+      }
+    };
     const replaced = sockets.get(identity.id);
     sockets.set(identity.id, socket);
     if (replaced) {
       replaced.emit("replaced");
       replaced.disconnect();
     }
+    socket.on("disconnect", () => {
+      authorityClock.clear(refreshTimer);
+      authorityClock.clear(cutoffTimer);
+      if (sockets.get(identity.id) === socket) {
+        sockets.delete(identity.id);
+        rooms.connection(identity.id, false);
+      }
+    });
+    schedule();
+    if (!canUse(socket)) return;
     rooms.connection(identity.id, true);
     socket.on("chat:send", (body, ack) => {
       if (typeof ack !== "function") return;
       if (sockets.get(identity.id) !== socket) return ack({ error: "SESSION_REPLACED" });
+      if (!canUse(socket)) return ack({ error: "INVALID_SESSION" });
       if (!rates(identity.id + ":chat", 4, 5000)) return ack({ error: "CHAT_RATE_LIMIT" });
       const parsed = chatMessage.safeParse(body);
       const text = parsed.success && normalizeChat(parsed.data.text);
@@ -165,6 +211,7 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
       socket.on(name, async (body, ack) => {
         if (typeof ack !== "function") return;
         if (sockets.get(identity.id) !== socket) return ack({ error: "SESSION_REPLACED" });
+        if (!canUse(socket)) return ack({ error: "INVALID_SESSION" });
         const fast = name === "draft" || name === "action";
         if (!rates(identity.id + ":" + name, fast ? 30 : 8, fast ? 1000 : 5000)) {
           return ack({ error: "RATE_LIMIT" });
@@ -178,12 +225,6 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig }) 
         }
       });
     }
-    socket.on("disconnect", () => {
-      if (sockets.get(identity.id) === socket) {
-        sockets.delete(identity.id);
-        rooms.connection(identity.id, false);
-      }
-    });
   });
   return { rooms, io };
 }

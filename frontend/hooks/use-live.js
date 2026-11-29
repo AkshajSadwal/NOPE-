@@ -50,6 +50,7 @@ export function useLive() {
         socket.current = client;
         let first = true;
         let refreshing = false;
+        let sessionExpired = false;
         let awaitingSnapshot = true;
         let lastSequence = 0;
         let presentationOffset = Infinity;
@@ -132,36 +133,55 @@ export function useLive() {
           setStatus("offline");
           setError("SESSION_REPLACED");
         });
+        client.on("session:expired", () => { sessionExpired = true; });
         client.on("disconnect", () => {
           if (!current()) return;
           authorized.current = null;
           setStatus("offline");
+          if (sessionExpired) {
+            sessionExpired = false;
+            refresh();
+          }
         });
-        client.on("connect_error", async (event) => {
+        function clearIdentity() {
+          socket.current = null;
+          authorized.current = null;
+          client.removeAllListeners();
+          client.disconnect();
+          sessionStorage.removeItem("ws-room");
+          sessionStorage.removeItem("ws-room-identity");
+          setSnapshot({ room: null, chat: null });
+          setIdentity(null);
+        }
+        async function refresh() {
+          if (!current() || refreshing) return;
+          refreshing = true;
+          try {
+            const next = await getToken();
+            if (!current()) return;
+            if (next.identity.id !== ticketIdentity.id) {
+              clearIdentity();
+              setError("IDENTITY_CHANGED");
+              return;
+            }
+            client.auth = { token: next.token };
+            client.connect();
+          } catch (failure) {
+            if (!current()) return;
+            if (failure.message === "SIGN_IN_REQUIRED") clearIdentity();
+            setError(failure.message === "SIGN_IN_REQUIRED" ? "SIGN_IN_REQUIRED" : "ACCOUNT_UNAVAILABLE");
+          } finally { refreshing = false; }
+        }
+        client.on("connect_error", (event) => {
           if (!current()) return;
           setStatus("offline");
-          if (event.message === "INVALID_SESSION" && !first && !refreshing) {
-            refreshing = true;
-            try {
-              const next = await getToken();
-              if (!current()) return;
-              if (next.identity.id !== ticketIdentity.id) {
-                socket.current = null;
-                client.removeAllListeners();
-                client.disconnect();
-                sessionStorage.removeItem("ws-room");
-                sessionStorage.removeItem("ws-room-identity");
-                authorized.current = null;
-                setSnapshot({ room: null, chat: null });
-                setIdentity(null);
-                setError("IDENTITY_CHANGED");
-                return;
-              }
-              client.auth = { token: next.token };
-              if (current()) client.connect();
-            } catch {
-              if (current()) setError("ACCOUNT_UNAVAILABLE");
-            } finally { refreshing = false; }
+          if (event.message !== "INVALID_SESSION") return;
+          if (!first) refresh();
+          else {
+            first = false;
+            clearTimeout(timeout);
+            signal.removeEventListener("abort", abort);
+            reject(Error("INVALID_SESSION"));
           }
         });
         client.connect();

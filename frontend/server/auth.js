@@ -4,7 +4,8 @@ import Google from "next-auth/providers/google";
 import argon2 from "argon2";
 import { z } from "zod";
 import { database } from "../../shared/db.js";
-import { requestAddress } from "./http.js";
+import { json, requestAddress } from "./http.js";
+import { activeAccount } from "../../shared/session-authority.js";
 import { limiter } from "../../shared/security.js";
 import { configureAuthSecret } from "../auth-environment.js";
 import { nameSchema, passwordSchema, usernameSchema } from "./account-validation.js";
@@ -45,14 +46,15 @@ const { handlers, auth } = NextAuth(() => {
       credentials: { username: {}, password: {} },
       async authorize(values, request) {
         const db = database();
-        if (!db || !throttle("address:" + requestAddress(request), 20, 60_000)) return null;
+        const address = requestAddress(request);
+        if (!db || !throttle("address:" + address, address === "direct" ? 120 : 20, 60_000)) return null;
         const input = z.object({ username: usernameSchema, password: passwordSchema }).safeParse(values);
         if (!input.success || !throttle("user:" + input.data.username, 8, 60_000)) return null;
         const credential = await db.credential.findUnique({ where: { username: input.data.username }, include: { user: true } });
         dummyHash ??= argon2.hash("Word Survival dummy credential");
         const valid = await argon2.verify(credential?.passwordHash ?? await dummyHash, input.data.password);
         if (!valid || !credential) return null;
-        return { id: credential.userId, name: credential.user.displayName };
+        return { id: credential.userId, name: credential.user.displayName, authVersion: credential.user.authVersion };
       },
     }),
     ...(googleEnabled() ? [Google] : []),
@@ -71,13 +73,25 @@ const { handlers, auth } = NextAuth(() => {
     async jwt({ token, user, account, profile }) {
       if (account?.provider === "google") {
         const entry = await googleUser(account, profile);
-        return { sub: entry.userId, name: entry.user.displayName, kind: "google" };
+        return { sub: entry.userId, name: entry.user.displayName, kind: "google", authVersion: entry.user.authVersion,
+          googleAuthTime: Number.isSafeInteger(profile.auth_time) ? profile.auth_time : undefined };
       }
-      if (user) return { sub: user.id, name: user.name, kind: "credentials" };
+      if (user) return { sub: user.id, name: user.name, kind: "credentials", authVersion: user.authVersion };
+      if (!token.sub) return null;
+      try {
+        if (!await activeAccount(database(), token.sub, token.kind, token.authVersion ?? 0)) return null;
+        delete token.authorityUnavailable;
+      } catch {
+        // Preserve the cookie during a transient database outage. Protected routes fail closed.
+        token.authorityUnavailable = true;
+      }
       return token;
     },
     session({ session, token }) {
       session.user = { id: token.sub, name: token.name, kind: token.kind };
+      session.authVersion = token.authVersion ?? 0;
+      session.googleAuthTime = token.googleAuthTime;
+      session.authorityUnavailable = token.authorityUnavailable;
       return session;
     },
   },
@@ -88,6 +102,9 @@ export { auth, handlers };
 
 export function withSession(handler) {
   // Auth.js returns a promise for the wrapper when using lazy configuration.
-  const route = auth(handler);
+  const route = auth(async (request, context) => {
+    if (request.auth?.authorityUnavailable) return json({ error: "ACCOUNT_UNAVAILABLE" }, 503);
+    return handler(request, context);
+  });
   return async (request, context) => (await route)(request, context);
 }

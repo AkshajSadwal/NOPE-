@@ -21,18 +21,28 @@ const createIdentity = withSession(async (request) => {
   const session = request.auth;
   let identity;
   let guestCookie;
+  let authorityExpiresAt;
+  const address = requestAddress(request);
   if (session?.user?.id) {
     const user = await database()?.user.findUnique({ where: { id: session.user.id }, select: { displayName: true } });
     if (!user) return json({ error: "ACCOUNT_UNAVAILABLE" }, 401);
     identity = { id: session.user.id, name: user.displayName, type: session.user.kind };
+    authorityExpiresAt = Date.parse(session.expires);
+    if (!Number.isSafeInteger(authorityExpiresAt) || authorityExpiresAt <= Date.now()) return json({ error: "SIGN_IN_REQUIRED" }, 401);
   } else {
     const previous = request.cookies.get("ws-guest")?.value;
     const guest = previous ? await verify(previous, "guest").catch(() => null) : null;
     identity = { id: guest?.sub ?? "guest:" + randomUUID(),
       name: guest?.name ?? "guest-" + randomBytes(3).toString("hex").toUpperCase(), type: "guest" };
-    if (!guest) guestCookie = await issue(identity.id, "guest", { name: identity.name }, "30d");
+    if (!guest && !rate("guest-create:" + address, address === "direct" ? 100 : 24, 60_000)) {
+      return json({ error: "RATE_LIMIT" }, 429);
+    }
+    authorityExpiresAt = (guest?.exp ?? (Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60)) * 1000;
+    if (!guest) guestCookie = await issue(identity.id, "guest", { name: identity.name }, authorityExpiresAt / 1000);
   }
-  const token = await issue(identity.id, "socket", { name: identity.name, type: identity.type }, "3m");
+  if (!rate("socket-seat:" + identity.id, 30, 60_000)) return json({ error: "RATE_LIMIT" }, 429);
+  const token = await issue(identity.id, "socket", { name: identity.name, type: identity.type, authorityExpiresAt,
+    authVersion: identity.type === "guest" ? 0 : session.authVersion }, "3m");
   const response = json({ token, socketUrl: socketOrigin(), identity });
   if (guestCookie) response.cookies.set("ws-guest", guestCookie, {
     httpOnly: true, sameSite: "lax", path: "/", secure: (process.env.APP_ORIGIN || request.url).startsWith("https:"),
@@ -43,6 +53,7 @@ const createIdentity = withSession(async (request) => {
 
 export function POST(request, context) {
   if (!originAllowed(request)) return json({ error: "REQUEST_ORIGIN" }, 403);
-  if (!rate("socket-token:" + requestAddress(request), 120, 60_000)) return json({ error: "RATE_LIMIT" }, 429);
+  const address = requestAddress(request);
+  if (!rate("socket-token:" + address, address === "direct" ? 480 : 120, 60_000)) return json({ error: "RATE_LIMIT" }, 429);
   return createIdentity(request, context);
 }
