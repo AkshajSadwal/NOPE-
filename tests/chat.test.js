@@ -213,13 +213,61 @@ it("isolates player-number PMs and eliminated chat during live delivery and reco
   expect(eliminated.histories[0].messages.map(({ text }) => text)).toEqual(["Eliminated-only chat"]);
   expect(first.messages.filter(({ scope }) => scope !== "lobby").map(({ text }) => text)).toEqual(["a private plan"]);
 });
+it("keeps public-lobby mutes private, preserves them on reconnect and restores chat on unmute", async () => {
+  const sender = await player("guest:mute-sender", "Sender");
+  const recipient = await player("account:mute-recipient", "Recipient", "credentials");
+  const observer = await player("guest:mute-observer", "Observer");
+  for (const actor of [sender, recipient, observer]) await join(actor, { mode: "public" });
+  expect(recipient.room.id).toBe(sender.room.id);
+  const initial = await sendAndReceive(sender, recipient, "Before muting");
+  const command = { roomId: sender.room.id, target: sender.room.me, muted: true };
+  const muted = once(recipient.socket, "chat:history");
+  expect(await recipient.command("chat:mute", command)).toEqual({ ok: true });
+  const [history] = await muted;
+  expect(history.muted).toEqual([sender.room.me]);
+  expect(history.messages.some(({ id }) => id === initial.id)).toBe(false);
+  const message = await sendAndReceive(sender, observer, "While muted");
+  expect(recipient.messages.some(({ id }) => id === message.id)).toBe(false);
+  expect(observer.histories.at(-1).muted).toEqual([]);
+  recipient.socket.disconnect();
+  const restored = await player("account:mute-recipient", "Recipient", "credentials");
+  expect(restored.room.me).toBe(recipient.room.me);
+  expect(restored.histories[0].muted).toEqual([sender.room.me]);
+  expect(restored.histories[0].messages.some(({ id }) => id === message.id)).toBe(false);
+  expect(await restored.command("chat:mute", { ...command, roomId: "other-room" })).toEqual({ error: "STALE_ROOM" });
+  const unmuted = once(restored.socket, "chat:history");
+  expect(await restored.command("chat:mute", { ...command, muted: false })).toEqual({ ok: true });
+  expect((await unmuted)[0].muted).toEqual([]);
+  await sendAndReceive(sender, restored, "After unmute");
+});
+
+it("scores one simultaneous correct answer and isolates a second room", async () => {
+  const [first, second, third, fourth] = await Promise.all([
+    player("race-first", "First"), player("race-second", "Second"), player("race-third", "Third"), player("race-fourth", "Fourth"),
+  ]);
+  await Promise.all([join(first, { mode: "create", capacity: 2 }), join(third, { mode: "create", capacity: 2 })]);
+  await Promise.all([join(second, { mode: "private", code: first.room.code }), join(fourth, { mode: "private", code: third.room.code })]);
+  expect(first.room.id).not.toBe(third.room.id);
+  await Promise.all([first, third].map(async (actor) => {
+    expect(await actor.command("start", { roomId: actor.room.id })).toEqual({ ok: true });
+  }));
+  const matches = [first, third].map(({ room }) => server.rooms.rooms.get(room.id).match);
+  clock.tick(matches[0].deadline - clock.now());
+  const input = { kind: "solve", questionId: matches[0].finale.question.id, answer: matches[0].finale.question.solution };
+  const submissions = await Promise.all([first, second].map((actor) => actor.command("action", { ...input, requestId: randomUUID() })));
+  expect(submissions.filter(({ ok }) => ok)).toHaveLength(1);
+  expect(submissions.filter(({ error }) => error === "QUESTION_CLOSED")).toHaveLength(1);
+  expect([...matches[0].finale.scores.values()].sort()).toEqual([0, 1]);
+  expect([...matches[1].finale.scores.values()]).toEqual([0, 0]);
+});
+
 it("caps lobby history and restores it only after a private match returns to the lobby", async () => {
   const [host, guest] = await Promise.all([player("history-host", "Host"), player("history-guest", "Guest")]);
   await join(host, { mode: "create", capacity: 2 });
   await join(guest, { mode: "private", code: host.room.code });
   const room = server.rooms.rooms.get(host.room.id);
   guest.socket.disconnect();
-  for (let i = 0; i < 102; i++) room.chat.append("Earlier message " + i, room.roster.get("history-host"));
+  for (let i = 0; i < 102; i++) room.chat.append("Earlier message " + i, room.roster.get("guest:history-host"));
   const restored = await player("history-guest", "Guest");
   expect(restored.histories[0].messages).toHaveLength(100);
   expect(restored.histories[0].messages[0].text).toBe("Earlier message 2");

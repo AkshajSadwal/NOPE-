@@ -18,7 +18,10 @@ export function useRoomChat(room, live) {
   const roomId = room?.id;
   const scope = room?.chatScope;
   const seat = room?.me && scope ? room.me + ":" + scope : null;
-  const messages = live.chat?.roomId === roomId && live.chat?.scope === scope ? live.chat?.messages ?? EMPTY : EMPTY;
+  const matchingChat = live.chat?.roomId === roomId && live.chat?.scope === scope ? live.chat : null;
+  const messages = matchingChat?.messages ?? EMPTY;
+  const muted = matchingChat?.muted ?? EMPTY;
+  const roster = room?.roster ?? EMPTY;
   const [view, setView] = useState(null);
   const current = view?.seat === seat ? view : null;
   const pending = useRef(null);
@@ -45,8 +48,13 @@ export function useRoomChat(room, live) {
     } : previous);
   }
 
+  async function mute(target, muted) {
+    const result = await live.command("chat:mute", { roomId, target, muted });
+    setView((prior) => prior?.seat && prior.seat !== seat ? prior : { ...prior, seat, error: result.error });
+  }
+
   return {
-    messages, ownSeat: room?.me, status: live.status, draft: current?.draft ?? "", scope,
+    messages, muted, roster, mute, ownSeat: room?.me, status: live.status, draft: current?.draft ?? "", scope,
     sending: current?.sending ?? false, error: current?.error, seen: current?.seen ?? 0,
     expanded: current?.expanded, eventExpanded: current?.eventExpanded,
     setExpanded: (open, compact) => update(compact ? { eventExpanded: open } : { expanded: open }),
@@ -102,10 +110,18 @@ export function RoomChat({ chat, compact = false, panel = false }) {
           className={entry.senderType === "system" ? "chat-system" : entry.senderId === chat.ownSeat ? "chat-own" : "chat-peer"}>
           <div className="chat-byline"><strong>{entry.senderName}</strong>
             {entry.recipientId && <small>Private · {entry.senderId === chat.ownSeat ? "To " + entry.recipientName : "To you"}</small>}
-            <time dateTime={new Date(entry.createdAt).toISOString()}>{clock.format(entry.createdAt)}</time></div>
+            <time dateTime={new Date(entry.createdAt).toISOString()}>{clock.format(entry.createdAt)}</time>
+            {entry.senderId && entry.senderId !== chat.ownSeat && chat.roster.some(({ key }) => key === entry.senderId) &&
+              <button type="button" className="chat-mute" disabled={!online} aria-label={"Mute " + entry.senderName}
+                onClick={() => chat.mute(entry.senderId, true)}>Mute</button>}</div>
           <p>{entry.text}</p>
         </li>)}
       </ol>
+      {chat.muted.length > 0 && <details className="chat-muted">
+        <summary>Muted players ({chat.muted.length})</summary>
+        {chat.muted.map((key) => <button key={key} type="button" className="chat-mute" disabled={!online}
+          onClick={() => chat.mute(key, false)}>Unmute {chat.roster.find((player) => player.key === key)?.name ?? "player who left"}</button>)}
+      </details>}
       {unread > 0 && <button type="button" className="room-chat-unread" onClick={jump}>{unread} new · Jump to latest</button>}
       <form className="room-chat-form" onSubmit={(event) => { event.preventDefault(); void chat.send(); }}>
         <label className="sr-only" htmlFor={id + "-message"}>Chat message</label>

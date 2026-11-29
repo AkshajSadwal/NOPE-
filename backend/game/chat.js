@@ -9,6 +9,7 @@ export function normalizeChat(text) {
 export class RoomChat {
   messages = [];
   sequence = 0;
+  #muted = new Map();
 
   constructor(id, clock, publish) {
     this.id = id;
@@ -35,8 +36,26 @@ export class RoomChat {
     this.publish(message);
   }
 
+  muted(key) { return [...(this.#muted.get(key) ?? [])]; }
+
+  mute(key, sender, enabled) {
+    const muted = this.#muted.get(key) ?? new Set();
+    if (enabled) {
+      if (muted.size >= 20 && !muted.has(sender)) return false;
+      muted.add(sender);
+      this.#muted.set(key, muted);
+    } else {
+      muted.delete(sender);
+      if (!muted.size) this.#muted.delete(key);
+    }
+    return true;
+  }
+
+  forget(key) { this.#muted.delete(key); }
+
   visible(message, scope, key) {
-    return message.scope === scope && (!message.recipientId || message.recipientId === key || message.senderId === key);
+    return message.scope === scope && !this.#muted.get(key)?.has(message.senderId) &&
+      (!message.recipientId || message.recipientId === key || message.senderId === key);
   }
 
   history(scope, key) {

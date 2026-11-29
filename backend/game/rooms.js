@@ -107,6 +107,7 @@ export class Lobby {
     if (!seat) return;
     this.clock.clear(seat.disconnectTimer);
     this.roster.delete(id);
+    this.chat.forget(seat.key);
     if (!this.roster.size) this.chat.clear();
     else if (!this.match) this.chat.append(seat.name + " left the lobby.");
     if (this.match) this.match.forfeit(seat.key, false);

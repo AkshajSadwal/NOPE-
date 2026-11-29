@@ -16,6 +16,7 @@ const round = z.object({ roundId: id });
 const action = round.extend({ requestId: id }).strict();
 const inputWindow = z.enum(["discussion", "second-thoughts", "cursed", "rescue"]);
 const chatMessage = room.extend({ text: z.string().max(CHAT_LIMIT) }).strict();
+const chatMute = room.extend({ target: id, muted: z.boolean() }).strict();
 const commands = {
   join: z.discriminatedUnion("mode", [
     z.object({ mode: z.literal("public"), code: z.string().trim().toUpperCase().regex(/^[A-F0-9]{8}$/u).optional() }),
@@ -62,6 +63,9 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig, db
       done(null, allowed && addresses(address, 200, 60_000));
     },
   });
+  function sendHistory(socket, room, scope, key) {
+    socket.emit("chat:history", { roomId: room.id, scope, messages: room.chat.history(scope, key), muted: room.chat.muted(key) });
+  }
   const rooms = new Rooms({
     clock, settings, catalog, audit, readConfig,
     publish(id, value) {
@@ -74,7 +78,7 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig, db
       if (socket.data.chatRoom === roomId && socket.data.chatScope === scope) return;
       socket.data.chatRoom = roomId;
       socket.data.chatScope = scope;
-      if (roomId) socket.emit("chat:history", { roomId, scope, messages: rooms.rooms.get(roomId).chat.history(scope, value.me) });
+      if (roomId) sendHistory(socket, rooms.rooms.get(roomId), scope, value.me);
     },
     publishChat(room, message) {
       if (!room.chatEnabled) return;
@@ -183,6 +187,26 @@ export function realtime(http, { clock, settings, catalog, audit, readConfig, db
     schedule();
     if (!canUse(socket)) return;
     rooms.connection(identity.id, true);
+    socket.on("chat:mute", (body, ack) => {
+      if (typeof ack !== "function") return;
+      if (sockets.get(id) !== socket) return ack({ error: "SESSION_REPLACED" });
+      if (!canUse(socket)) return ack({ error: "INVALID_SESSION" });
+      if (!rates(id + ":chat-mute", 12, 10_000)) return ack({ error: "RATE_LIMIT" });
+      const parsed = chatMute.safeParse(body);
+      if (!parsed.success) return ack({ error: "INVALID_REQUEST" });
+      const current = rooms.members.get(id);
+      const seat = current?.roster.get(id);
+      if (!seat?.connected || current.id !== parsed.data.roomId) return ack({ error: "STALE_ROOM" });
+      const scope = current.chatScope(seat.key);
+      if (!scope) return ack({ error: "CHAT_DISABLED" });
+      const { target, muted } = parsed.data;
+      if (target === seat.key || (muted && ![...current.roster.values()].some(({ key }) => key === target))) {
+        return ack({ error: "INVALID_CHAT_TARGET" });
+      }
+      if (!current.chat.mute(seat.key, target, muted)) return ack({ error: "CHAT_MUTE_LIMIT" });
+      sendHistory(socket, current, scope, seat.key);
+      return ack({ ok: true });
+    });
     socket.on("chat:send", (body, ack) => {
       if (typeof ack !== "function") return;
       if (sockets.get(identity.id) !== socket) return ack({ error: "SESSION_REPLACED" });

@@ -99,7 +99,7 @@ export function useLive() {
           const nextRoom = room ? { ...room, socketUrl, clientTime, presentationTime: room.now + presentationOffset } : null;
           setSnapshot((state) => ({ room: nextRoom, chat: !room?.chatScope ? null :
             !reconnect && state.chat?.roomId === room.id && state.chat.scope === room.chatScope ? state.chat :
-              { roomId: room.id, scope: room.chatScope, messages: [] } }));
+              { roomId: room.id, scope: room.chatScope, messages: [], muted: [] } }));
           if (awaitingSnapshot) {
             awaitingSnapshot = false;
             authorized.current = client;
@@ -107,10 +107,10 @@ export function useLive() {
             setStatus("online");
           }
         });
-        client.on("chat:history", ({ roomId, scope, messages }) => {
+        client.on("chat:history", ({ roomId, scope, messages, muted = [] }) => {
           if (!current()) return;
           setSnapshot((state) => state.chat?.roomId === roomId && state.chat.scope === scope
-            ? { ...state, chat: { roomId, scope, messages } } : state);
+            ? { ...state, chat: { roomId, scope, messages, muted } } : state);
         });
         client.on("chat:message", (message) => {
           if (!current()) return;

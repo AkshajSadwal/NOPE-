@@ -1,4 +1,5 @@
 export const errors = {
+  CHAT_MUTE_LIMIT: "Unmute a player before muting more players in this room.",
   INVALID_ACCOUNT_ACTION: "Check the account action and its required fields.",
   INVALID_ACCOUNT_PROOF: "The current password or account proof was incorrect.",
   GOOGLE_PROOF_REQUIRED: "Authenticate with the same Google account again and retry within five minutes.",

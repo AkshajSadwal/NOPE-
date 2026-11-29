@@ -45,6 +45,9 @@
 .chat-byline { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .15rem; font-size: .72rem; }
 .chat-own .chat-byline strong { color: var(--accent); }
 .chat-byline time { color: var(--muted); white-space: nowrap; font-size: .65rem; }
+.chat-mute { color: var(--accent); font-size: .72rem; padding: .15rem .3rem; }
+.chat-muted { margin-bottom: .45rem; color: var(--muted); font-size: .76rem; }
+.chat-muted .chat-mute { display: block; }
 .room-chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; }
 .room-chat-form input { width: 100%; min-width: 0; font-size: 1rem; }
 .room-chat-form .button { min-height: 44px; padding: .5rem .65rem; }
