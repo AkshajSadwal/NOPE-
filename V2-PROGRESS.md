@@ -1,4 +1,4 @@
-# NOPE V2.0 progress
+# Historical NOPE V2.0 development milestones
 
 - [x] Central configuration, catalogues, admin and schema
 - [x] Standard round engine and private projections
@@ -8,13 +8,13 @@
 
 The match uses a frozen roster-lock configuration and one standard engine. Standard actions, scoped chat and per-player state are routed through authenticated sockets. Quest settlement, all selected mechanics, arithmetic and the existing Epic variant are integrated with the Command Center and admin controls.
 
-Implementation and scoped verification are complete. The next action is owner-run manual acceptance testing before release.
+The initial implementation milestone completed with scoped verification. Its check counts below describe that historical source state.
 
 Checks. The final Vitest run passed 80 tests. Lint and the frontend production build passed. A disposable PostgreSQL cluster verified both the legacy configuration upgrade and fresh Prisma migration history. The built app passed the live account, private duel, public discussion, reconnect and persisted-win smoke checks. A short Chrome check confirmed the three-column arena and 390 px tabs, including retained selection and the visible timer and balance.
 
 Decisions. Two starting players enter the shared duel. Time Thief keeps its required chat-only window even when all players are ready. A voice still playing after an unusually early finish holds the locked resolving phase until the clip ends. Retained recordings with conflicting V1 instructions use text, and all existing MP3s remain in place.
 
-Production state and assets were left alone. The migration path keeps existing history and the handoff documents the optional NOPE-only reset. Live Google OAuth, the full physical-device and multiplayer matrix, latency, load, and balance remain manual acceptance checks.
+Production state and assets were left alone. The migration path retained existing history. Live Google OAuth, the full physical-device and multiplayer matrix, latency, load, and balance remain manual acceptance checks.
 
 ## State and points audit
 

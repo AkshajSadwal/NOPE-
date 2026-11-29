@@ -1,6 +1,6 @@
 # NOPE V2.0 / Word Survival
 
-NOPE is a live multiplayer word game. Choose and lock an answer, bluff in chat, complete your private quest, and spend points on abilities. Matching Fu can eliminate you. The final duel is a race to solve arithmetic.
+NOPE is a live multiplayer word game. Choose and lock an answer, bluff in chat, complete your private quest, and spend points on abilities. Matching Fu can eliminate you. The final duel is a race to solve arithmetic. V2.0 names the [game design edition](NOPE-V2.0-Game-Design-v0.7.md). The engineering package uses its own version in [package.json](package.json).
 
 ## Run locally on Windows
 
@@ -20,7 +20,10 @@ Open [the game](http://localhost:3000). The standalone Socket.IO service uses [p
 | `npm.cmd start` | Production Next.js and the standalone backend |
 | `npm.cmd test` | Game, lobby and presentation tests |
 | `npm.cmd run lint` | Source lint |
-| `npm.cmd run test:smoke` | Live authentication, Socket.IO and gameplay checks |
+| `npm.cmd run test:smoke` | Live local authentication, Socket.IO and gameplay checks |
+| `npm.cmd run audit:retention -- local` | Preview local audit expiry with an approved configured period |
+
+On a POSIX shell, use `npm` and the same script names. The [VM guide](deploy/README.md) describes Linux service setup. Production VM and physical mobile behavior require separate acceptance.
 
 
 ## Project layout
@@ -36,7 +39,7 @@ Both private and public waiting rooms show an eight-character room code plus sep
 
 ## Room chat
 
-The lobby has its own chat. Standard discussion separates living and eliminated players. Start a message with `@player2` and a space to send it privately to Player 2 in your audience. Epic and the Final Duel suspend chat. Reconnect history uses the same server authorization as live messages.
+The lobby has its own chat. Standard discussion separates living and eliminated players. Start a message with `@player2` and a space to send it privately to Player 2 in your audience. Epic and the Final Duel suspend chat. Reconnect history uses the same server authorization as live messages. Choose **Mute** on a player's message to hide their chat in that room. The same seat keeps its mute choices on reconnect until it leaves.
 
 ## Accounts, PostgreSQL and Google sign-in
 
@@ -62,25 +65,26 @@ npm.cmd run dev
 
 When the database is disabled, gameplay audit records go to `.local-data/`. The [native VM deployment guide](deploy/README.md) covers PostgreSQL, systemd, HTTPS, backups, and enabling Google OAuth after deployment to `your-domain.example`.
 
-Administrative APIs fail closed unless ADMIN_EMAIL is set in the server environment to the email address on an authorized, verified Google account. Use the environment file for local development and the deployment environment for the VM. The checked-in example uses a nonfunctional placeholder.
+Administrative APIs fail closed unless `ADMIN_EMAIL` is set in the server environment to the email address on an authorized, verified Google account. Use the environment file for local development and the deployment environment for the VM. The checked-in example uses a nonfunctional placeholder.
+
+Open **Account data and security** in your profile to export your own account data, change your password, or delete a password account after proving you know the current password. Password changes and deletion invalidate that account's sessions. A Google account uses freshly verified provider authentication when the operator has enabled it. See the app's [privacy notice](http://localhost:3000/privacy).
 
 ## Run the services independently
 
 Use `npm.cmd run dev --workspace=@word-survival/frontend` and `npm.cmd run dev --workspace=@word-survival/backend` in separate terminals. Use the corresponding `start` commands after building the frontend for production. The separate commands require matching configured socket secrets. Both read the root `.env` and honor externally provided environment variables.
 
-- **Frontend** uses `FRONTEND_HOST` and `FRONTEND_PORT` for its listener, `APP_ORIGIN` and `AUTH_URL` for its public origin, and `SOCKET_ORIGIN` for the public Socket.IO URL. The frontend signs a three-minute socket token through `/api/identity` after authenticating the account or restoring the guest cookie.
+- **Frontend** uses `FRONTEND_HOST` and `FRONTEND_PORT` for its listener, `APP_ORIGIN` and `AUTH_URL` for its public origin, and `SOCKET_ORIGIN` for the public Socket.IO URL. The frontend signs a three-minute connection ticket through `/api/identity` after authenticating the account or restoring the guest cookie. Seat authority follows the longer browser session and is checked on the backend. Account version changes revoke active sockets on their next check.
 - **Backend** uses `BACKEND_HOST` and `BACKEND_PORT` for its listener and `APP_ORIGIN` for Socket.IO polling CORS and handshake origin checks. It verifies the token signature, audience, issuer and expiration with `SOCKET_SECRET`. Browser requests send the token to Socket.IO without forwarding frontend session cookies. [Socket.IO CORS and handshake documentation](https://socket.io/docs/v4/handling-cors/)
-- **Production** sets both browser-facing origins to HTTPS and forwards WebSocket upgrades to Node. Configure the same `APP_ORIGIN`, `SOCKET_SECRET` and, for account stats, `DATABASE_URL` where used by both processes. Keep the backend to one process because active matches live in memory. Use `TRUST_PROXY=1` for frontend per-IP rate limits only behind an edge that overwrites `X-Real-IP` and blocks direct access. Frontend auth falls back to shared and per-username limits without a trusted proxy.
+- **Production** sets both browser-facing origins to HTTPS and forwards WebSocket upgrades to Node. Configure the same `APP_ORIGIN`, `SOCKET_SECRET` and, for account stats, `DATABASE_URL` where used by both processes. Keep the backend to one process because active matches live in memory. A reconnect can recover a seat on the same running process. A backend restart interrupts the match, and the UI reports the interruption. Process-local rate limits also reset at restart. Use `TRUST_PROXY=1` for frontend per-IP rate limits only behind an edge that overwrites `X-Real-IP` and blocks direct access. Frontend auth falls back to shared and per-username limits without a trusted proxy.
 - **LAN** sets both listener hosts to `0.0.0.0` and configures `APP_ORIGIN` and `SOCKET_ORIGIN` with the exact address players use, including the correct port on each.
 
 ## Replace the category catalog
 
 ```powershell
-npm.cmd run categories:seed
 npm.cmd run categories:import -- path/to/reviewed-categories.json
 ```
 
-By default the backend combines all JSON files in `backend/data/categories/` at startup. Each file uses the [versioned schema](backend/data/sample.json). Each category needs a unique ID, a title, and 1–80 canonical answers. Aliases resolve to their canonical answers after case, Unicode and whitespace normalization. The import commands still produce `backend/data/categories.json`. Set `CATEGORY_CATALOG=backend/data/categories.json` to use that import instead of the folder, or point it to another file. Restart the backend after editing category files. Set `NUMERIC_FALLBACK=0` when the curated catalog can cover the required answer counts.
+By default the backend combines all JSON files in `backend/data/categories/` at startup. Each file uses the [versioned schema](backend/data/sample.json). Each category needs a unique ID, a title, and 1–80 canonical answers. Aliases resolve to their canonical answers after case, Unicode and whitespace normalization. The manual import produces `backend/data/categories.json` unless you pass a different output file. The separate demo seed requires `ALLOW_DEMO_SEED=1` and an explicit `*.test.json` path inside the system temporary directory. Set `CATEGORY_CATALOG=backend/data/categories.json` to use that import instead of the folder, or point it to another file. Restart the backend after editing category files. Set `NUMERIC_FALLBACK=0` when the curated catalog can cover the required answer counts.
 
 Keep `backend/data/voices/` in the backend deploy and forward `/voices/*` through the public backend origin configured as `SOCKET_ORIGIN`. Browsers that block announcement autoplay show a **Play announcement** button during the clip's playback window.
 
