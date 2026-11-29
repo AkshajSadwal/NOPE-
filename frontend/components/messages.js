@@ -1,4 +1,8 @@
 export const errors = {
+  INVALID_ACCOUNT_ACTION: "Check the account action and its required fields.",
+  INVALID_ACCOUNT_PROOF: "The current password or account proof was incorrect.",
+  GOOGLE_PROOF_REQUIRED: "Authenticate with the same Google account again and retry within five minutes.",
+  GOOGLE_PROOF_UNAVAILABLE: "Google reauthentication is unavailable on this server.",
   ROOM_NOT_FOUND: "That invite code doesn’t match an open room.",
   ROOM_CLOSED: "That room is full or its match already started.",
   ALREADY_IN_ROOM: "Leave your current room before joining another invite.",

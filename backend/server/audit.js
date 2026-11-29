@@ -1,18 +1,16 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
-import { resolve } from "node:path";
+import { Prisma } from "@prisma/client";
 import { database } from "../../shared/db.js";
-import { projectRoot } from "../../shared/environment.js";
+import { auditDirectory } from "./audit-retention.js";
 
-export async function createAudit() {
-  const db = database();
+export async function createAudit({ db = database(), path = auditDirectory(), maxQueued = 4096, logger = console } = {}) {
   const pending = new Map();
-  const path = resolve(projectRoot, process.env.LOCAL_AUDIT_DIR || ".local-data");
   if (db) {
     try {
       await db.match.updateMany({ where: { status: "RUNNING" }, data: { status: "SERVER_INTERRUPTED", endedAt: new Date() } });
     } catch (error) {
-      console.error("Database recovery failed. Check DATABASE_URL and migrations.", error.code ?? error.name);
+      logger.error("Database recovery failed. Check DATABASE_URL and migrations.", error.code ?? error.name);
     }
   } else {
     await mkdir(path, { recursive: true, mode: 0o700 });
@@ -45,22 +43,37 @@ export async function createAudit() {
           status: data.result.kind, endedAt: new Date(data.ended),
           meta: { ...match.meta, result: data.result, forcedEvent: data.forcedEvent },
         } });
-        if (data.stats.length) await tx.playerResult.createMany({
-          data: data.stats.map(({ account, result }) => ({ matchId: data.id, userId: account, result })),
-          skipDuplicates: true,
-        });
+        if (data.stats.length) {
+          const accounts = data.stats.map(({ account }) => account);
+          // Keep unrelated results when an account was deleted during play. A
+          // row lock makes deletion wait for inserts it needs to cascade.
+          const present = await tx.$queryRaw`SELECT id FROM "User" WHERE id IN (${Prisma.join(accounts)}) ORDER BY id FOR KEY SHARE`;
+          const existing = new Set(present.map(({ id }) => id));
+          const results = data.stats.filter(({ account }) => existing.has(account))
+            .map(({ account, result }) => ({ matchId: data.id, userId: account, result }));
+          if (results.length) await tx.playerResult.createMany({ data: results, skipDuplicates: true });
+        }
       });
     }
   }
 
   let queued = 0;
+  const dropped = { overflow: 0, persistence: 0 };
+  const degraded = new Set();
+  const status = () => ({ queued, dropped: { ...dropped }, degraded: [...degraded] });
+  function health(reason, failed) {
+    if (failed) {
+      dropped[reason]++;
+      if (degraded.has(reason)) return;
+      degraded.add(reason);
+      logger.warn("Audit records dropped", { reason, total: dropped[reason] });
+    } else if (degraded.delete(reason)) {
+      logger.info("Audit recovered", { reason, total: dropped[reason] });
+    }
+  }
   function audit(kind, input) {
-    if (queued >= 4096) {
-      if (queued === 4096) {
-        console.error("Audit queue is full. Some records may be missing.");
-        queued++; // one sentinel above the limit until the queue drains
-        setTimeout(() => { queued--; }, 1000).unref();
-      }
+    if (queued >= maxQueued) {
+      health("overflow", true);
       return;
     }
     queued++;
@@ -68,17 +81,18 @@ export async function createAudit() {
     const key = db ? data.matchId ?? data.roomId ?? data.id : "file";
     const tail = (pending.get(key) ?? Promise.resolve())
       .then(() => write(kind, data))
-      .catch(async (error) => {
-        if (db) await write(kind, data).catch((retry) => {
-          console.error("Audit write failed", kind, key, retry.code ?? retry.name);
-        });
-        else console.error("Audit write failed", kind, error.code ?? error.name);
-      }).finally(() => {
+      .catch((error) => {
+        if (!db) throw error;
+        return write(kind, data);
+      })
+      .then(() => health("persistence", false), () => health("persistence", true))
+      .finally(() => {
         queued--;
+        if (queued <= Math.floor(maxQueued / 2)) health("overflow", false);
         if (pending.get(key) === tail) pending.delete(key);
       });
     pending.set(key, tail);
   }
 
-  return { audit, flush: () => Promise.all([...pending.values()]) };
+  return { audit, status, flush: () => Promise.all([...pending.values()]) };
 }

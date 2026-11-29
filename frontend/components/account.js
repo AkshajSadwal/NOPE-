@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { signIn, signOut } from "next-auth/react";
 import { Eye, EyeOff, LogOut, UserRound, X } from "lucide-react";
+import Link from "next/link";
 import { message } from "./messages";
 
 function redirectAfterAuth() {
@@ -19,6 +20,8 @@ export function Account({ info, close, disconnectIdle, onNameChange }) {
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState(info.user?.name ?? "");
+  const [dataAction, setDataAction] = useState("export");
+  const googleAccount = info.user?.kind === "google";
   const accountId = info.user?.id;
   const signingUp = !info.user && tab === "signup";
   useEffect(() => {
@@ -63,6 +66,48 @@ export function Account({ info, close, disconnectIdle, onNameChange }) {
         setAlert(signingUp ? "Account created. Sign in with your new credentials." : "Couldn’t sign in. Check your credentials and try again.");
       } else window.location.replace(redirectAfterAuth());
     } catch { setAlert("The account service couldn’t complete your request."); }
+    finally { setBusy(false); }
+  }
+
+  async function manageAccount(event) {
+    event.preventDefault();
+    if (!disconnectIdle()) { setAlert("Leave your room before changing accounts."); return; }
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+    setBusy(true);
+    setAlert("");
+    try {
+      const response = await fetch("/api/account", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: dataAction, ...values }) });
+      if (!response.ok) { setAlert(message((await response.json()).error)); return; }
+      if (dataAction === "export") {
+        const url = URL.createObjectURL(await response.blob());
+        const download = document.createElement("a");
+        download.href = url;
+        download.download = "nope-account.json";
+        download.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        form.reset();
+        setAlert("Account data exported.");
+      } else {
+        await signOut({ redirect: false });
+        if (dataAction === "delete") window.location.replace("/");
+        else window.location.replace("/?signin=1");
+      }
+    } catch { setAlert("The account service couldn’t complete your request."); }
+    finally { setBusy(false); }
+  }
+
+  async function confirmGoogleIdentity() {
+    if (!disconnectIdle()) { setAlert("Leave your room before changing accounts."); return; }
+    setBusy(true);
+    setAlert("");
+    try {
+      const redirectTo = new URL(redirectAfterAuth(), window.location.origin);
+      redirectTo.searchParams.set("signin", "1");
+      await signIn("google", { redirectTo: redirectTo.href }, { prompt: "select_account",
+        claims: JSON.stringify({ id_token: { auth_time: { essential: true } } }) });
+    } catch { setAlert("Google sign-in couldn’t start."); }
     finally { setBusy(false); }
   }
 
@@ -114,6 +159,29 @@ export function Account({ info, close, disconnectIdle, onNameChange }) {
       </>}
       <button className="button primary" disabled={busy}>{busy ? "Please wait…" : info.user ? "Save nickname" : signingUp ? "Create account" : "Sign in"}</button>
     </form>}
+    {info.user && <details>
+      <summary>Account data and security</summary>
+      {googleAccount && !info.googleFreshProof
+        ? <p>Account export and deletion require verified Google reauthentication, which is unavailable on this server.</p>
+        : <form key={dataAction} className="form" onSubmit={manageAccount}>
+          <label>Action<select value={dataAction} onChange={(event) => setDataAction(event.target.value)} disabled={busy}>
+            <option value="export">Export account data</option>
+            {!googleAccount && <option value="change-password">Change password</option>}
+            <option value="delete">Delete account</option>
+          </select></label>
+          {googleAccount
+            ? <button className="button secondary" type="button" disabled={busy} onClick={confirmGoogleIdentity}>Verify with Google</button>
+            : <label>Current password<input name="password" type="password" autoComplete="current-password" maxLength={128} required /></label>}
+          {dataAction === "change-password" && <label>New password<input name="newPassword" type="password"
+            autoComplete="new-password" minLength={12} maxLength={128} required /></label>}
+          {dataAction === "delete" && <label>Type DELETE to permanently remove this account and its statistics
+            <input name="confirm" autoComplete="off" pattern="DELETE" required /></label>}
+          <button className="button secondary" disabled={busy}>
+            {dataAction === "export" ? "Download my data" : dataAction === "delete" ? "Delete my account" : "Save new password"}
+          </button>
+        </form>}
+    </details>}
+    <Link href="/privacy">Privacy and account data</Link>
     {alert && <p className="inline-status" role="status">{alert}</p>}
     {info.user ? <button className="button secondary" disabled={busy} onClick={() => changeSession(false)}><LogOut size={16} /> Sign out</button>
       : info.accounts && <>

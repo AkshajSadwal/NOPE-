@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Crosshair, Hash, Radio, Settings2, Shield, Swords, UserRound, Users, X, Zap } from "lucide-react";
 import { Account } from "./account";
 import { Arena } from "./arena";
@@ -171,6 +172,6 @@ export default function Arcade() {
       </div>}
       {!room && page === "home" && <Home busy={busy || status === "connecting"} {...{ join, invite, reduced }} />}
     </main>
-    <footer><span>WORD SURVIVAL</span><span><Radio size={14} /> {status === "online" ? "Connected" : status === "connecting" ? "Connecting" : "Real-time multiplayer"}</span></footer>
+    <footer><Link href="/privacy">Privacy</Link><span><Radio size={14} /> {status === "online" ? "Connected" : status === "connecting" ? "Connecting" : "Real-time multiplayer"}</span></footer>
   </div>;
 }

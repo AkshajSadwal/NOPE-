@@ -22,7 +22,8 @@ const updateProfile = withSession(async (request) => {
   if (!rate("profile:" + session.user.id, 12, 60_000)) return json({ error: "RATE_LIMIT" }, 429);
   const name = nameSchema.safeParse((await readSmallJson(request))?.name);
   if (!name.success) return json({ error: "INVALID_NAME" }, 400);
-  const updated = await db.user.updateMany({ where: { id: session.user.id }, data: { displayName: name.data } });
+  const updated = await db.user.updateMany({ where: { id: session.user.id, authVersion: session.authVersion ?? 0 },
+    data: { displayName: name.data } });
   if (updated.count === 0) return json({ error: "SIGN_IN_REQUIRED" }, 401);
   return json({ name: name.data });
 });

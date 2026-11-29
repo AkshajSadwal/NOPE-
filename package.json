@@ -12,10 +12,11 @@
     "lint": "eslint frontend backend shared scripts tests",
     "test": "vitest run",
     "test:smoke": "node scripts/smoke.js",
+    "audit:retention": "node scripts/audit-retention.js",
     "postinstall": "prisma generate --schema backend/prisma/schema.prisma",
     "db:migrate": "prisma migrate deploy --schema backend/prisma/schema.prisma",
     "categories:import": "node backend/scripts/import-categories.js",
-    "categories:seed": "node backend/scripts/import-categories.js backend/data/sample.json"
+    "categories:seed": "node backend/scripts/import-categories.js --demo backend/data/sample.json"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
