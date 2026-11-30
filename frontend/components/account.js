@@ -10,6 +10,7 @@ function redirectAfterAuth() {
   const url = new URL(window.location.href);
   url.searchParams.delete("signin");
   url.searchParams.delete("error");
+  url.searchParams.delete("verifyGoogle");
   return url.pathname + url.search;
 }
 
@@ -103,10 +104,10 @@ export function Account({ info, close, disconnectIdle, onNameChange }) {
     setBusy(true);
     setAlert("");
     try {
-      const redirectTo = new URL(redirectAfterAuth(), window.location.origin);
-      redirectTo.searchParams.set("signin", "1");
-      await signIn("google", { redirectTo: redirectTo.href }, { prompt: "select_account",
-        claims: JSON.stringify({ id_token: { auth_time: { essential: true } } }) });
+      const response = await fetch("/api/account/google", { method: "POST" });
+      const result = await response.json();
+      if (!response.ok) { setAlert(message(result.error)); return; }
+      window.location.assign(result.url);
     } catch { setAlert("Google sign-in couldn’t start."); }
     finally { setBusy(false); }
   }

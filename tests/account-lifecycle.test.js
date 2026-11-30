@@ -82,7 +82,7 @@ it.runIf(Boolean(databaseUrl))("deletes one account and keeps peer results acros
   expect(log.status().dropped).toEqual({ overflow: 0, persistence: 0 });
 });
 
-it("gates Google recovery actions on configured and fresh provider authentication", async () => {
+it("requires a fresh Google account-action proof before export or deletion", async () => {
   const now = Date.UTC(2026, 10, 29, 8, 15);
   const owner = { user: { id: "google-test-account", kind: "google" }, authVersion: 0 };
   const account = { authVersion: 0, google: { verified: true } };
@@ -92,12 +92,12 @@ it("gates Google recovery actions on configured and fresh provider authenticatio
   try {
     await expect(applyAccountAction(db, owner, input, now)).resolves.toEqual({ error: "GOOGLE_PROOF_UNAVAILABLE" });
     vi.stubEnv("GOOGLE_FRESH_PROOF", "1");
-    for (const googleAuthTime of [undefined, now / 1000 - 300, now / 1000 + 60]) {
-      await expect(applyAccountAction(db, { ...owner, googleAuthTime }, input, now))
+    for (const googleProofAt of [undefined, String(now / 1000), now / 1000 - 300, now / 1000 + 60]) {
+      await expect(applyAccountAction(db, { ...owner, googleProofAt, googleAuthTime: now / 1000 }, input, now))
         .resolves.toEqual({ error: "GOOGLE_PROOF_REQUIRED" });
     }
     expect(db.user.deleteMany).not.toHaveBeenCalled();
-    await expect(applyAccountAction(db, { ...owner, googleAuthTime: now / 1000 - 30 }, input, now)).resolves.toEqual({ ok: true });
+    await expect(applyAccountAction(db, { ...owner, googleProofAt: now / 1000 - 30 }, input, now)).resolves.toEqual({ ok: true });
     expect(db.user.deleteMany).toHaveBeenCalledWith({ where: { id: owner.user.id, authVersion: 0 } });
   } finally { vi.unstubAllEnvs(); }
 });

@@ -5,7 +5,7 @@ import { socketOrigin } from "../../../../shared/origins.js";
 import { json, originAllowed, rate, requestAddress } from "../../../server/http";
 import { issue, verify } from "../../../../shared/security.js";
 import { adminIdentity } from "../../../server/admin-identity.js";
-import { googleFreshProofEnabled } from "../../../server/account-actions.js";
+import { googleFreshProofEnabled } from "../../../server/google-account-proof.js";
 
 // The Auth.js wrapper forwards Set-Cookie, including deletion of unreadable session chunks.
 export const GET = withSession(async (request) => {
@@ -15,7 +15,7 @@ export const GET = withSession(async (request) => {
     select: { displayName: true } }) : null;
   const user = record ? { ...sessionUser, name: record.displayName } : null;
   const canAdmin = user ? Boolean(await adminIdentity(request.auth, db).catch(() => null)) : false;
-  return json({ user, accounts: Boolean(db), google: googleEnabled(), googleFreshProof: googleFreshProofEnabled(), canAdmin });
+  return json({ user, accounts: Boolean(db), google: googleEnabled(), googleFreshProof: googleEnabled() && googleFreshProofEnabled(), canAdmin });
 });
 
 const createIdentity = withSession(async (request) => {

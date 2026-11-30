@@ -89,7 +89,10 @@ export default function Arcade() {
         setAutoInvite({ code, mode: query.get("join") === "public" ? "public" : "private" });
       }
       if (query.has("signin")) setPage("account");
-      if (query.has("error")) { setPage("account"); setError("ACCOUNT_UNAVAILABLE"); }
+      if (query.has("error")) {
+        setPage("account");
+        setError(query.get("error") === "GoogleAccountProof" ? "GOOGLE_PROOF_REQUIRED" : "ACCOUNT_UNAVAILABLE");
+      }
     });
     fetch("/api/identity", { signal: stop.signal }).then((response) => response.json())
       .then((value) => { if (!stop.signal.aborted) setInfo({ ...value, loading: false }); })

@@ -134,7 +134,7 @@ Both services must share the same PostgreSQL database. Active rooms, chat, and r
 
 ## Account proof and audit maintenance
 
-Enable `GOOGLE_FRESH_PROOF=1` only after verifying that Google returns a fresh, signed `auth_time` claim for the configured OAuth client and the same account. Validate the intended administrator separately using `ADMIN_EMAIL`. Keep unsupported password recovery and Google account actions unavailable until their proof channels are verified.
+Enable `GOOGLE_FRESH_PROOF=1` only after a staging check verifies that Google returns a fresh, signed `auth_time` claim for the configured OAuth client during **Verify with Google**. The flow must return to the same linked Google account. Check cancellation and selection of a different account before enabling it. Regular Google sign-in keeps its existing behavior. Validate the intended administrator separately using `ADMIN_EMAIL`. Keep unsupported password recovery and Google account actions unavailable until their proof channels are verified.
 
 Set `AUDIT_RETENTION_DAYS` to an approved period, then run `npm run audit:retention -- local` for JSONL or `npm run audit:retention -- database` for PostgreSQL to preview counts. Applying a reviewed batch requires `AUDIT_RETENTION_APPLY=1` and `--apply`. PostgreSQL maintenance clears detailed audit data from old closed matches and lobbies while keeping normalized player statistics and match summaries. Local cleanup processes complete UTC days. Confirm preservation and backup requirements before approving deletion.
 

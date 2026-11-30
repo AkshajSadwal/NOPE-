@@ -8,6 +8,7 @@ import { json, requestAddress } from "./http.js";
 import { activeAccount } from "../../shared/session-authority.js";
 import { limiter } from "../../shared/security.js";
 import { configureAuthSecret } from "../auth-environment.js";
+import { googleProofCookie, googleProofPath, verifyGoogleAccountCallback } from "./google-account-proof.js";
 import { nameSchema, passwordSchema, usernameSchema } from "./account-validation.js";
 
 export const googleEnabled = () => Boolean(process.env.DATABASE_URL && process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
@@ -33,10 +34,14 @@ async function googleUser(account, profile) {
   });
 }
 
-const { handlers, auth } = NextAuth(() => {
+const { handlers, auth, signIn } = NextAuth((request) => {
   // Next.js can evaluate an Auth.js route in a separate server process from the
   // workspace CLI. Ensure its secret exists at the exact point auth config runs.
   configureAuthSecret();
+  const googleCallback = request?.nextUrl?.pathname === googleProofPath;
+  const googleIntent = googleCallback ? request.cookies.get(googleProofCookie)?.value : undefined;
+  let verifyingGoogleAccount = googleIntent !== undefined;
+  let googleProof;
   return {
   secret: process.env["AUTH_SECRET"] || process.env["NEXTAUTH_SECRET"],
   session: { strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
@@ -60,21 +65,31 @@ const { handlers, auth } = NextAuth(() => {
     ...(googleEnabled() ? [Google] : []),
   ],
   callbacks: {
+    async signIn({ account, profile }) {
+      if (!verifyingGoogleAccount) return true;
+      googleProof = await verifyGoogleAccountCallback(database(), googleIntent, account, profile);
+      return googleProof ? true : "/?signin=1&error=GoogleAccountProof";
+    },
     redirect({ url, baseUrl }) {
       // NextRequest normalizes numeric loopback to localhost. Keep the configured
       // browser origin so a successful login can return to its original invite.
       const origin = new URL(process.env.AUTH_URL ?? process.env.NEXTAUTH_URL ?? baseUrl).origin;
       try {
         const target = new URL(url, origin);
-        if (target.origin === origin) return target.href;
+        if (target.origin === origin) {
+          // The return marker only restricts this callback when the browser has
+          // dropped an expired intent. A signed matching intent is still required.
+          if (googleCallback && target.searchParams.get("verifyGoogle") === "1") verifyingGoogleAccount = true;
+          return target.href;
+        }
       } catch { /* Fall back to the configured game origin. */ }
       return origin;
     },
     async jwt({ token, user, account, profile }) {
       if (account?.provider === "google") {
+        if (googleProof) return googleProof;
         const entry = await googleUser(account, profile);
-        return { sub: entry.userId, name: entry.user.displayName, kind: "google", authVersion: entry.user.authVersion,
-          googleAuthTime: Number.isSafeInteger(profile.auth_time) ? profile.auth_time : undefined };
+        return { sub: entry.userId, name: entry.user.displayName, kind: "google", authVersion: entry.user.authVersion };
       }
       if (user) return { sub: user.id, name: user.name, kind: "credentials", authVersion: user.authVersion };
       if (!token.sub) return null;
@@ -90,7 +105,7 @@ const { handlers, auth } = NextAuth(() => {
     session({ session, token }) {
       session.user = { id: token.sub, name: token.name, kind: token.kind };
       session.authVersion = token.authVersion ?? 0;
-      session.googleAuthTime = token.googleAuthTime;
+      session.googleProofAt = token.googleProofAt;
       session.authorityUnavailable = token.authorityUnavailable;
       return session;
     },
@@ -98,7 +113,7 @@ const { handlers, auth } = NextAuth(() => {
   };
 });
 
-export { auth, handlers };
+export { auth, handlers, signIn };
 
 export function withSession(handler) {
   // Auth.js returns a promise for the wrapper when using lazy configuration.

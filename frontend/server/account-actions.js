@@ -1,6 +1,7 @@
 import argon2 from "argon2";
 import { z } from "zod";
 import { passwordSchema } from "./account-validation.js";
+import { activeGoogleProof, googleFreshProofEnabled } from "./google-account-proof.js";
 
 const proof = passwordSchema.optional();
 export const accountAction = z.discriminatedUnion("action", [
@@ -8,8 +9,6 @@ export const accountAction = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("delete"), password: proof, confirm: z.literal("DELETE") }),
   z.strictObject({ action: z.literal("change-password"), password: passwordSchema, newPassword: passwordSchema }),
 ]);
-
-export const googleFreshProofEnabled = () => process.env.GOOGLE_FRESH_PROOF === "1";
 
 export async function applyAccountAction(db, session, input, now = Date.now()) {
   const id = session.user.id;
@@ -23,12 +22,9 @@ export async function applyAccountAction(db, session, input, now = Date.now()) {
   if (session.user.kind === "credentials" && account.credentials) {
     if (!input.password || !await argon2.verify(account.credentials.passwordHash, input.password)) return { error: "INVALID_ACCOUNT_PROOF" };
   } else if (session.user.kind === "google" && account.google?.verified && input.action !== "change-password") {
-    // Only the validated Google sign-in callback can set this signed session claim.
+    // Only the callback for a matching account verification can set this signed session claim.
     if (!googleFreshProofEnabled()) return { error: "GOOGLE_PROOF_UNAVAILABLE" };
-    const authTime = session.googleAuthTime * 1000;
-    if (!Number.isSafeInteger(authTime) || authTime > now + 5000 || now - authTime >= 5 * 60_000) {
-      return { error: "GOOGLE_PROOF_REQUIRED" };
-    }
+    if (!activeGoogleProof(session.googleProofAt, now)) return { error: "GOOGLE_PROOF_REQUIRED" };
   } else {
     return { error: "INVALID_ACCOUNT_PROOF" };
   }
